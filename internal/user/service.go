@@ -53,6 +53,10 @@ func (s *Service) Login(username, password string) (string, error) {
 	return token, nil
 }
 
+func (s *Service) Logout(token string) error {
+	return s.repo.ClearSessionToken(token)
+}
+
 func generateToken() string {
 	b := make([]byte, 32)
 	_, _ = rand.Read(b)

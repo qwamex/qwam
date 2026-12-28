@@ -87,7 +87,7 @@
                     window.location.href = '/login';
                 }, 1500);
             } else {
-                window.location.href = '/';
+                window.location.href = '/dashboard';
             }
         } catch (err) {
             showError('Не удалось связаться с сервером. Проверьте соединение');

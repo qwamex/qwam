@@ -6,6 +6,7 @@ import (
 	"net/http"
 
 	config "qwam/configs"
+	"qwam/internal/shared/middleware"
 	"qwam/internal/user"
 
 	_ "github.com/go-sql-driver/mysql"
@@ -33,15 +34,21 @@ func main() {
 		http.ServeFile(w, r, "templates/index.html")
 	})
 
-	mux.HandleFunc("GET /login", userHandler.LoginPage)
-	mux.HandleFunc("POST /login", userHandler.Login)
-	mux.HandleFunc("GET /register", userHandler.RegisterPage)
-	mux.HandleFunc("POST /register", userHandler.Register)
+	mux.Handle("GET /dashboard", middleware.RequireAuth(http.HandlerFunc(userHandler.Dashboard)))
+	mux.Handle("POST /logout", middleware.RequireAuth(http.HandlerFunc(userHandler.Logout)))
+
+	mux.Handle("GET /login", middleware.RequireGuest(http.HandlerFunc(userHandler.LoginPage)))
+	mux.Handle("GET /register", middleware.RequireGuest(http.HandlerFunc(userHandler.RegisterPage)))
+
+	mux.Handle("POST /login", http.HandlerFunc(userHandler.Login))
+	mux.Handle("POST /register", http.HandlerFunc(userHandler.Register))
 
 	mux.Handle("GET /static/", http.StripPrefix("/static/", http.FileServer(http.Dir("static"))))
 
+	handler := middleware.LoadUser(userRepo)(mux)
+
 	log.Printf("server started on :%s", cfg.ServerPort)
-	if err := http.ListenAndServe(":"+cfg.ServerPort, mux); err != nil {
+	if err := http.ListenAndServe(":"+cfg.ServerPort, handler); err != nil {
 		log.Fatal(err)
 	}
 }

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Личный кабинет — QWAM</title>
+    <link rel="stylesheet" href="/static/css/auth/index.css" />
+</head>
+
+<body>
+    <canvas id="waves" class="waves-canvas"></canvas>
+
+    <main class="auth-page">
+        <section class="auth-card">
+            <h1 class="auth-card__title">Личный кабинет</h1>
+            <p class="auth-card__subtitle">Вы вошли как <strong>{{.Username}}</strong></p>
+
+            <dl class="profile">
+                <div class="profile__row">
+                    <dt>ID</dt>
+                    <dd>{{.ID}}</dd>
+                </div>
+                <div class="profile__row">
+                    <dt>Имя пользователя</dt>
+                    <dd>{{.Username}}</dd>
+                </div>
+                <div class="profile__row">
+                    <dt>Роль</dt>
+                    <dd>{{.Role}}</dd>
+                </div>
+                <div class="profile__row">
+                    <dt>Создан</dt>
+                    <dd>{{.CreatedAt.Format "02.01.2006 15:04"}}</dd>
+                </div>
+            </dl>
+
+            <button class="auth-btn" id="logout-btn" type="button">Выйти</button>
+        </section>
+    </main>
+
+    <script src="/static/js/auth/waves.js"></script>
+    <script src="/static/js/auth/logout.js"></script>
+</body>
+
+</html>

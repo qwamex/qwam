@@ -6,6 +6,8 @@ import (
 	"net/http"
 	"strings"
 	"time"
+
+	"qwam/internal/shared/auth"
 )
 
 type Handler struct {
@@ -20,7 +22,6 @@ type apiResponse struct {
 	OK      bool   `json:"ok"`
 	Message string `json:"message,omitempty"`
 	Field   string `json:"field,omitempty"`
-	Token   string `json:"token,omitempty"`
 	User    string `json:"user,omitempty"`
 }
 
@@ -38,6 +39,16 @@ func (h *Handler) RegisterPage(w http.ResponseWriter, r *http.Request) {
 func (h *Handler) LoginPage(w http.ResponseWriter, r *http.Request) {
 	tmpl := template.Must(template.ParseFiles("templates/login.html"))
 	_ = tmpl.Execute(w, nil)
+}
+
+func (h *Handler) Dashboard(w http.ResponseWriter, r *http.Request) {
+	p, ok := auth.PrincipalFromContext(r.Context())
+	if !ok {
+		http.Redirect(w, r, "/login", http.StatusSeeOther)
+		return
+	}
+	tmpl := template.Must(template.ParseFiles("templates/dashboard.html"))
+	_ = tmpl.Execute(w, p)
 }
 
 func (h *Handler) Register(w http.ResponseWriter, r *http.Request) {
@@ -118,6 +129,28 @@ func (h *Handler) Login(w http.ResponseWriter, r *http.Request) {
 		Message: "Вы успешно вошли",
 		User:    username,
 	})
+}
+
+func (h *Handler) Logout(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		writeJSON(w, http.StatusMethodNotAllowed, apiResponse{OK: false, Message: "Метод не поддерживается"})
+		return
+	}
+
+	if c, err := r.Cookie("session_token"); err == nil && c.Value != "" {
+		_ = h.svc.Logout(c.Value)
+	}
+
+	http.SetCookie(w, &http.Cookie{
+		Name:     "session_token",
+		Value:    "",
+		Path:     "/",
+		MaxAge:   -1,
+		HttpOnly: true,
+		SameSite: http.SameSiteLaxMode,
+	})
+
+	writeJSON(w, http.StatusOK, apiResponse{OK: true, Message: "Вы вышли из системы"})
 }
 
 func translateError(err error) (message string, field string) {
