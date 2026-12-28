@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Регистрация — QWAM</title>
+    <link rel="stylesheet" href="/static/css/auth/index.css" />
+</head>
+
+<body>
+    <canvas id="waves" class="waves-canvas"></canvas>
+
+    <main class="auth-page">
+        <section class="auth-card">
+            <h1 class="auth-card__title">Регистрация</h1>
+            <p class="auth-card__subtitle">Создайте новый аккаунт</p>
+
+            <form class="auth-form" method="POST" action="/register">
+                <label class="auth-field">
+                    <span class="auth-field__label">Имя пользователя</span>
+                    <input class="auth-field__input" type="text" name="username" required autocomplete="username" />
+                </label>
+
+                <label class="auth-field">
+                    <span class="auth-field__label">Пароль</span>
+                    <input class="auth-field__input" type="password" name="password" required minlength="6"
+                        autocomplete="new-password" />
+                </label>
+
+                <button class="auth-btn" type="submit">Создать аккаунт</button>
+            </form>
+
+            <p class="auth-card__footer">
+                Уже есть аккаунт? <a href="/login">Войти</a>
+            </p>
+        </section>
+    </main>
+
+    <script src="/static/js/auth/waves.js"></script>
+</body>
+
+</html>
