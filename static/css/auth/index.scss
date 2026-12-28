@@ -145,3 +145,58 @@ body {
         transform: translateY(0);
     }
 }
+
+.auth-alert {
+    margin-top: 18px;
+    padding: 0;
+    font-size: 14px;
+    line-height: 1.4;
+    border-radius: var(--radius-input);
+    transition: all .2s ease;
+
+    &:empty {
+        display: none;
+    }
+
+    &--error {
+        padding: 12px 14px;
+        color: #8A1C3B;
+        background: rgba(196, 140, 179, 0.18);
+        border: 1px solid rgba(196, 140, 179, 0.55);
+    }
+
+    &--success {
+        padding: 12px 14px;
+        color: #0B5D3B;
+        background: rgba(131, 206, 166, 0.18);
+        border: 1px solid rgba(131, 206, 166, 0.55);
+    }
+}
+
+.auth-field__error {
+    font-size: 12.5px;
+    color: #A21F45;
+    min-height: 0;
+
+    &:empty {
+        display: none;
+    }
+}
+
+.auth-field__input.is-invalid {
+    border-color: #A21F45;
+    box-shadow: 0 0 0 4px rgba(162, 31, 69, 0.12);
+
+    &:focus {
+        border-color: #A21F45;
+        box-shadow: 0 0 0 4px rgba(162, 31, 69, 0.18);
+    }
+}
+
+.auth-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+    filter: none;
+    box-shadow: none;
+}

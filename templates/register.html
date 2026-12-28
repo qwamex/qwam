@@ -16,16 +16,21 @@
             <h1 class="auth-card__title">Регистрация</h1>
             <p class="auth-card__subtitle">Создайте новый аккаунт</p>
 
-            <form class="auth-form" method="POST" action="/register">
+            <div class="auth-alert" id="form-alert" role="alert" aria-live="polite"></div>
+
+            <form class="auth-form" id="register-form" method="POST" action="/register" novalidate>
                 <label class="auth-field">
                     <span class="auth-field__label">Имя пользователя</span>
-                    <input class="auth-field__input" type="text" name="username" required autocomplete="username" />
+                    <input class="auth-field__input" type="text" name="username" required
+                        autocomplete="username" />
+                    <span class="auth-field__error" data-error-for="username"></span>
                 </label>
 
                 <label class="auth-field">
                     <span class="auth-field__label">Пароль</span>
                     <input class="auth-field__input" type="password" name="password" required minlength="6"
                         autocomplete="new-password" />
+                    <span class="auth-field__error" data-error-for="password"></span>
                 </label>
 
                 <button class="auth-btn" type="submit">Создать аккаунт</button>
@@ -38,6 +43,7 @@
     </main>
 
     <script src="/static/js/auth/waves.js"></script>
+    <script src="/static/js/auth/auth.js"></script>
 </body>
 
 </html>

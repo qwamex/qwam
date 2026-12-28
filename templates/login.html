@@ -16,16 +16,21 @@
             <h1 class="auth-card__title">Вход</h1>
             <p class="auth-card__subtitle">Рады видеть вас снова</p>
 
-            <form class="auth-form" method="POST" action="/login">
+            <div class="auth-alert" id="form-alert" role="alert" aria-live="polite"></div>
+
+            <form class="auth-form" id="login-form" method="POST" action="/login" novalidate>
                 <label class="auth-field">
                     <span class="auth-field__label">Имя пользователя</span>
-                    <input class="auth-field__input" type="text" name="username" required autocomplete="username" />
+                    <input class="auth-field__input" type="text" name="username" required
+                        autocomplete="username" />
+                    <span class="auth-field__error" data-error-for="username"></span>
                 </label>
 
                 <label class="auth-field">
                     <span class="auth-field__label">Пароль</span>
                     <input class="auth-field__input" type="password" name="password" required minlength="6"
                         autocomplete="current-password" />
+                    <span class="auth-field__error" data-error-for="password"></span>
                 </label>
 
                 <button class="auth-btn" type="submit">Войти</button>
@@ -38,6 +43,7 @@
     </main>
 
     <script src="/static/js/auth/waves.js"></script>
+    <script src="/static/js/auth/auth.js"></script>
 </body>
 
 </html>
