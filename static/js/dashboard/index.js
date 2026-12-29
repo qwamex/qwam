@@ -270,9 +270,9 @@
                     return;
                 }
                 data.projects.forEach((p) => {
-                    const el = document.createElement('div');
+                    const el = document.createElement('a');
                     el.className = 'project-stub';
-                    el.setAttribute('aria-disabled', 'true');
+                    el.href = `/projects/${encodeURIComponent(p.slug)}`;
                     el.title = p.name;
                     const name = document.createElement('span');
                     name.className = 'project-stub__name';

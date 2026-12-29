@@ -105,3 +105,11 @@ func scanProjectRows(rows *sql.Rows) (*Project, error) {
 	}
 	return &p, nil
 }
+
+func (r *Repository) FindBySlug(slug string) (*Project, error) {
+	row := r.db.QueryRow(
+		`SELECT id, owner_id, name, slug, description, type, status, visibility, avatar_url, created_at, updated_at
+		 FROM projects WHERE slug = ?`, slug,
+	)
+	return scanProject(row)
+}

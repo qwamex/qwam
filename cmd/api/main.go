@@ -47,6 +47,8 @@ func main() {
 	mux.Handle("POST /login", http.HandlerFunc(userHandler.Login))
 	mux.Handle("POST /register", http.HandlerFunc(userHandler.Register))
 
+	mux.Handle("GET /projects/{slug}", middleware.RequireAuth(http.HandlerFunc(projectHandler.ProjectPage)))
+
 	mux.Handle("GET /static/", http.StripPrefix("/static/", http.FileServer(http.Dir("static"))))
 
 	mux.Handle("GET /api/slug/check", middleware.RequireAuth(http.HandlerFunc(projectHandler.CheckSlug)))

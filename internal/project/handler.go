@@ -5,6 +5,7 @@ import (
 	"net/http"
 	"strings"
 
+	"html/template"
 	"qwam/internal/shared/auth"
 )
 
@@ -105,4 +106,26 @@ func (h *Handler) List(w http.ResponseWriter, r *http.Request) {
 		OK:       true,
 		Projects: projects,
 	})
+}
+
+func (h *Handler) ProjectPage(w http.ResponseWriter, r *http.Request) {
+	p, ok := auth.PrincipalFromContext(r.Context())
+	if !ok {
+		http.Redirect(w, r, "/login", http.StatusSeeOther)
+		return
+	}
+
+	slug := r.PathValue("slug")
+	proj, err := h.svc.GetBySlug(slug)
+	if err != nil {
+		http.Error(w, "Ошибка сервера", http.StatusInternalServerError)
+		return
+	}
+	if proj == nil || proj.OwnerID != p.ID {
+		http.NotFound(w, r)
+		return
+	}
+
+	tmpl := template.Must(template.ParseFiles("templates/project.html"))
+	_ = tmpl.Execute(w, proj)
 }

@@ -76,3 +76,11 @@ func (s *Service) Create(ownerID int, name, description, projectType, visibility
 func (s *Service) ListByOwner(ownerID int) ([]*Project, error) {
 	return s.repo.ListByOwner(ownerID)
 }
+
+func (s *Service) GetBySlug(slug string) (*Project, error) {
+	slug = strings.TrimSpace(strings.ToLower(slug))
+	if slug == "" {
+		return nil, errors.New("slug required")
+	}
+	return s.repo.FindBySlug(slug)
+}
