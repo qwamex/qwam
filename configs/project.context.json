@@ -72,5 +72,36 @@
                 "placeholder": "Vite, ESLint + Prettier, Vitest, деплой на Vercel, GitHub Actions для CI"
             }
         }
+    },
+    "auth": {
+        "name": "Доступ и авторизация",
+        "description": "Роли пользователей, способы входа, хранение сессий и проверка прав",
+        "version": "1.0.0",
+        "fields": {
+            "roles": {
+                "require": true,
+                "label": "Список ролей",
+                "description": "Перечислите роли пользователей и их права. Советуем заполнять, когда логика закончена",
+                "placeholder": "guest (только просмотр), user (CRUD своих записей), admin (всё + управление пользователями)"
+            },
+            "loginMethods": {
+                "require": true,
+                "label": "Методы входа",
+                "description": "Опишите способы аутентификации: email+пароль, OAuth",
+                "placeholder": "Email + пароль (обязательно), OAuth Google и GitHub (опционально), восстановление по email"
+            },
+            "sessionStorage": {
+                "require": true,
+                "label": "Хранение сессий",
+                "description": "Где и как хранить сессию/токен: httpOnly cookie, JWT и т.п.",
+                "placeholder": "JWT: access в httpOnly cookie (15 мин), refresh в httpOnly cookie (30 дней), ротация refresh"
+            },
+            "authCheck": {
+                "require": true,
+                "label": "Где проверять доступ",
+                "description": "Уровень проверки прав: middleware (глобально на все запросы), pre-route guard (на конкретных маршрутах), на уровне компонентов/страниц, в каждом хендлере",
+                "placeholder": "Middleware проверяет JWT глобально; pre-route guard по ролям на /admin/*; на фронте — ProtectedRoute"
+            }
+        }
     }
 }
