@@ -120,3 +120,15 @@ func (r *Repository) FindBySlug(slug string) (*Project, error) {
 	)
 	return scanProject(row)
 }
+
+func (r *Repository) SaveContext(id int64, raw []byte) (*Project, error) {
+	_, err := r.db.Exec(`UPDATE projects SET context = ? WHERE id = ?`, string(raw), id)
+	if err != nil {
+		return nil, err
+	}
+	row := r.db.QueryRow(
+		`SELECT id, owner_id, name, slug, description, type, status, visibility, avatar_url, context, created_at, updated_at
+		 FROM projects WHERE id = ?`, id,
+	)
+	return scanProject(row)
+}

@@ -2,10 +2,12 @@ package project
 
 import (
 	"encoding/json"
+	"html/template"
+	"log"
 	"net/http"
 	"strings"
 
-	"html/template"
+	config "qwam/configs"
 	"qwam/internal/shared/auth"
 )
 
@@ -108,6 +110,16 @@ func (h *Handler) List(w http.ResponseWriter, r *http.Request) {
 	})
 }
 
+type SectionCard struct {
+	Key  string
+	Name string
+}
+
+type projectPageData struct {
+	Project  *Project
+	Sections []SectionCard
+}
+
 func (h *Handler) ProjectPage(w http.ResponseWriter, r *http.Request) {
 	p, ok := auth.PrincipalFromContext(r.Context())
 	if !ok {
@@ -126,6 +138,158 @@ func (h *Handler) ProjectPage(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	tmpl := template.Must(template.ParseFiles("templates/project.html"))
-	_ = tmpl.Execute(w, proj)
+	schema, err := config.LoadProjectContextSchema()
+	if err != nil {
+		log.Printf("load context schema: %v", err)
+		http.Error(w, "Ошибка конфигурации", http.StatusInternalServerError)
+		return
+	}
+
+	var cards []SectionCard
+	for _, key := range schema.SectionOrder {
+		sec := schema.Sections[key]
+		if sec == nil {
+			continue
+		}
+		cards = append(cards, SectionCard{Key: key, Name: sec.Name})
+	}
+
+	tmpl, err := template.ParseFiles("templates/project.html")
+	if err != nil {
+		log.Printf("template parse: %v", err)
+		http.Error(w, "Ошибка шаблона", http.StatusInternalServerError)
+		return
+	}
+	if err := tmpl.Execute(w, projectPageData{Project: proj, Sections: cards}); err != nil {
+		log.Printf("template execute: %v", err)
+	}
+}
+
+type contextFieldVM struct {
+	Key   string
+	Field *config.ContextField
+	Value string
+}
+
+type contextPageData struct {
+	Project    *Project
+	SectionKey string
+	Section    *config.ContextSection
+	Fields     []contextFieldVM
+}
+
+func (h *Handler) ProjectContextPage(w http.ResponseWriter, r *http.Request) {
+	p, ok := auth.PrincipalFromContext(r.Context())
+	if !ok {
+		http.Redirect(w, r, "/login", http.StatusSeeOther)
+		return
+	}
+
+	slug := r.PathValue("slug")
+	sectionKey := r.PathValue("section")
+
+	proj, err := h.svc.GetBySlug(slug)
+	if err != nil {
+		http.Error(w, "Ошибка сервера", http.StatusInternalServerError)
+		return
+	}
+	if proj == nil || proj.OwnerID != p.ID {
+		http.NotFound(w, r)
+		return
+	}
+
+	schema, err := config.LoadProjectContextSchema()
+	if err != nil {
+		log.Printf("load context schema: %v", err)
+		http.Error(w, "Ошибка конфигурации", http.StatusInternalServerError)
+		return
+	}
+
+	sec, ok := schema.Sections[sectionKey]
+	if !ok {
+		http.NotFound(w, r)
+		return
+	}
+
+	ctx := ParseContext(proj.Context)
+	var fields []contextFieldVM
+	for _, fieldKey := range schema.FieldOrder[sectionKey] {
+		field, ok := sec.Fields[fieldKey]
+		if !ok {
+			continue
+		}
+		fields = append(fields, contextFieldVM{
+			Key:   fieldKey,
+			Field: field,
+			Value: GetFieldContext(ctx, sectionKey, fieldKey),
+		})
+	}
+
+	tmpl, err := template.ParseFiles("templates/project_context.html")
+	if err != nil {
+		log.Printf("template parse: %v", err)
+		http.Error(w, "Ошибка шаблона", http.StatusInternalServerError)
+		return
+	}
+	if err := tmpl.Execute(w, contextPageData{
+		Project:    proj,
+		SectionKey: sectionKey,
+		Section:    sec,
+		Fields:     fields,
+	}); err != nil {
+		log.Printf("template execute: %v", err)
+	}
+}
+
+func (h *Handler) SaveContextField(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		writeJSON(w, http.StatusMethodNotAllowed, apiResponse{OK: false, Message: "Метод не поддерживается"})
+		return
+	}
+
+	p, ok := auth.PrincipalFromContext(r.Context())
+	if !ok {
+		writeJSON(w, http.StatusUnauthorized, apiResponse{OK: false, Message: "Требуется авторизация"})
+		return
+	}
+
+	slug := r.PathValue("slug")
+	sectionKey := r.PathValue("section")
+	fieldKey := r.PathValue("field")
+	value := r.FormValue("context")
+
+	schema, err := config.LoadProjectContextSchema()
+	if err != nil {
+		writeJSON(w, http.StatusInternalServerError, apiResponse{OK: false, Message: "Ошибка конфигурации"})
+		return
+	}
+
+	sec, ok := schema.Sections[sectionKey]
+	if !ok {
+		writeJSON(w, http.StatusNotFound, apiResponse{OK: false, Message: "Раздел не найден"})
+		return
+	}
+
+	field, ok := sec.Fields[fieldKey]
+	if !ok {
+		writeJSON(w, http.StatusNotFound, apiResponse{OK: false, Message: "Поле не найдено"})
+		return
+	}
+
+	if field.Require && strings.TrimSpace(value) == "" {
+		writeJSON(w, http.StatusBadRequest, apiResponse{OK: false, Message: "Поле обязательно для заполнения", Field: fieldKey})
+		return
+	}
+
+	if _, err := h.svc.UpdateSectionField(p.ID, slug, sectionKey, fieldKey, value); err != nil {
+		switch err.Error() {
+		case "not found":
+			writeJSON(w, http.StatusNotFound, apiResponse{OK: false, Message: "Проект не найден"})
+		default:
+			writeJSON(w, http.StatusInternalServerError, apiResponse{OK: false, Message: "Ошибка сервера"})
+		}
+		return
+	}
+
+	writeJSON(w, http.StatusOK, apiResponse{OK: true, Message: "Сохранено"})
 }

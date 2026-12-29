@@ -47,13 +47,16 @@ func main() {
 	mux.Handle("POST /login", http.HandlerFunc(userHandler.Login))
 	mux.Handle("POST /register", http.HandlerFunc(userHandler.Register))
 
-	mux.Handle("GET /projects/{slug}", middleware.RequireAuth(http.HandlerFunc(projectHandler.ProjectPage)))
-
 	mux.Handle("GET /static/", http.StripPrefix("/static/", http.FileServer(http.Dir("static"))))
 
 	mux.Handle("GET /api/slug/check", middleware.RequireAuth(http.HandlerFunc(projectHandler.CheckSlug)))
 	mux.Handle("POST /projects", middleware.RequireAuth(http.HandlerFunc(projectHandler.Create)))
 	mux.Handle("GET /api/projects", middleware.RequireAuth(http.HandlerFunc(projectHandler.List)))
+
+	mux.Handle("GET /projects/{slug}", middleware.RequireAuth(http.HandlerFunc(projectHandler.ProjectPage)))
+	mux.Handle("GET /project/{slug}", middleware.RequireAuth(http.HandlerFunc(projectHandler.ProjectPage)))
+	mux.Handle("GET /project/{slug}/context/{section}", middleware.RequireAuth(http.HandlerFunc(projectHandler.ProjectContextPage)))
+	mux.Handle("POST /project/{slug}/context/{section}/{field}", middleware.RequireAuth(http.HandlerFunc(projectHandler.SaveContextField)))
 
 	handler := middleware.LoadUser(userRepo)(mux)
 

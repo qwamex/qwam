@@ -4,14 +4,14 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{{.Name}} — QWAM</title>
+    <title>{{.Project.Name}} — QWAM</title>
     <link rel="stylesheet" href="/static/css/project/index.css" />
 </head>
 
 <body>
     <div class="proj">
         <aside class="proj__sidebar">
-            <button class="proj__new-block" type="button">+ Новый блок</button>
+            <button class="proj__new-block" type="button">+ новый блок</button>
 
             <div class="proj__blocks" id="blocks-list">
                 <button class="block-stub" type="button">Блок 1</button>
@@ -23,13 +23,22 @@
 
         <main class="proj__main">
             <header class="proj__header">
-                <h1 class="proj__title">{{.Name}}</h1>
+                <h1 class="proj__title">{{.Project.Name}}</h1>
             </header>
 
             <div class="proj__divider" role="separator"></div>
 
             <section class="proj__content">
-                <div class="proj__placeholder">Привет мир</div>
+                <div class="section-cards" id="section-cards">
+                    {{range .Sections}}
+                    <a class="section-card" href="/project/{{$.Project.Slug}}/context/{{.Key}}">
+                        <span class="section-card__name">{{.Name}}</span>
+                        <span class="section-card__arrow">→</span>
+                    </a>
+                    {{else}}
+                    <div class="proj__placeholder">Нет разделов настроек</div>
+                    {{end}}
+                </div>
             </section>
         </main>
     </div>

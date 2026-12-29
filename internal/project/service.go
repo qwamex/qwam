@@ -1,6 +1,7 @@
 package project
 
 import (
+	"encoding/json"
 	"errors"
 	"regexp"
 	"strings"
@@ -83,4 +84,22 @@ func (s *Service) GetBySlug(slug string) (*Project, error) {
 		return nil, errors.New("slug required")
 	}
 	return s.repo.FindBySlug(slug)
+}
+
+func (s *Service) UpdateSectionField(ownerID int, slug, section, field, value string) (*Project, error) {
+	p, err := s.repo.FindBySlug(slug)
+	if err != nil {
+		return nil, err
+	}
+	if p == nil || p.OwnerID != ownerID {
+		return nil, errors.New("not found")
+	}
+	ctx := ParseContext(p.Context)
+	SetFieldContext(ctx, section, field, value)
+	raw, err := json.Marshal(ctx)
+	if err != nil {
+		return nil, err
+	}
+	p.Context = json.RawMessage(raw)
+	return s.repo.SaveContext(p.ID, raw)
 }
