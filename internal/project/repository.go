@@ -2,6 +2,7 @@ package project
 
 import (
 	"database/sql"
+	"encoding/json"
 	"errors"
 )
 
@@ -38,16 +39,16 @@ func (r *Repository) Create(p *Project) (*Project, error) {
 	p.ID = id
 
 	row := r.db.QueryRow(
-		`SELECT id, owner_id, name, slug, description, type, status, visibility, avatar_url, created_at, updated_at
-		 FROM projects WHERE id = ?`, id,
+		`SELECT id, owner_id, name, slug, description, type, status, visibility, avatar_url, context, created_at, updated_at
+ 			FROM projects WHERE id = ?`, id,
 	)
 	return scanProject(row)
 }
 
 func (r *Repository) ListByOwner(ownerID int) ([]*Project, error) {
 	rows, err := r.db.Query(
-		`SELECT id, owner_id, name, slug, description, type, status, visibility, avatar_url, created_at, updated_at
-		 FROM projects WHERE owner_id = ? ORDER BY created_at DESC`, ownerID,
+		`SELECT id, owner_id, name, slug, description, type, status, visibility, avatar_url, context, created_at, updated_at
+ 			FROM projects WHERE owner_id = ? ORDER BY created_at DESC`, ownerID,
 	)
 	if err != nil {
 		return nil, err
@@ -67,8 +68,8 @@ func (r *Repository) ListByOwner(ownerID int) ([]*Project, error) {
 
 func scanProject(row *sql.Row) (*Project, error) {
 	var p Project
-	var desc, status, avatar sql.NullString
-	err := row.Scan(&p.ID, &p.OwnerID, &p.Name, &p.Slug, &desc, &p.Type, &status, &p.Visibility, &avatar, &p.CreatedAt, &p.UpdatedAt)
+	var desc, status, avatar, ctx sql.NullString
+	err := row.Scan(&p.ID, &p.OwnerID, &p.Name, &p.Slug, &desc, &p.Type, &status, &p.Visibility, &avatar, &ctx, &p.CreatedAt, &p.UpdatedAt)
 	if errors.Is(err, sql.ErrNoRows) {
 		return nil, nil
 	}
@@ -84,13 +85,16 @@ func scanProject(row *sql.Row) (*Project, error) {
 	if avatar.Valid {
 		p.AvatarURL = &avatar.String
 	}
+	if ctx.Valid {
+		p.Context = json.RawMessage(ctx.String)
+	}
 	return &p, nil
 }
 
 func scanProjectRows(rows *sql.Rows) (*Project, error) {
 	var p Project
-	var desc, status, avatar sql.NullString
-	err := rows.Scan(&p.ID, &p.OwnerID, &p.Name, &p.Slug, &desc, &p.Type, &status, &p.Visibility, &avatar, &p.CreatedAt, &p.UpdatedAt)
+	var desc, status, avatar, ctx sql.NullString
+	err := rows.Scan(&p.ID, &p.OwnerID, &p.Name, &p.Slug, &desc, &p.Type, &status, &p.Visibility, &avatar, &ctx, &p.CreatedAt, &p.UpdatedAt)
 	if err != nil {
 		return nil, err
 	}
@@ -103,12 +107,15 @@ func scanProjectRows(rows *sql.Rows) (*Project, error) {
 	if avatar.Valid {
 		p.AvatarURL = &avatar.String
 	}
+	if ctx.Valid {
+		p.Context = json.RawMessage(ctx.String)
+	}
 	return &p, nil
 }
 
 func (r *Repository) FindBySlug(slug string) (*Project, error) {
 	row := r.db.QueryRow(
-		`SELECT id, owner_id, name, slug, description, type, status, visibility, avatar_url, created_at, updated_at
+		`SELECT id, owner_id, name, slug, description, type, status, visibility, avatar_url, context, created_at, updated_at
 		 FROM projects WHERE slug = ?`, slug,
 	)
 	return scanProject(row)
