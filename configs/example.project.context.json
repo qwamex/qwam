@@ -7,7 +7,7 @@
                 "require": true,
                 "context": "Какой то текст"
             },
-            "targetAudince": {
+            "targetAudience": {
                 "require": false,
                 "context": "Какой то текст"
             },
