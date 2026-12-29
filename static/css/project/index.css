@@ -381,6 +381,11 @@ body {
   box-shadow: none;
 }
 
+.section-card--need {
+  border-color: rgba(162, 31, 69, 0.45);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.9), rgba(196, 140, 179, 0.18));
+}
+
 @media (max-width: 900px) {
   html,
   body {

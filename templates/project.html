@@ -31,7 +31,8 @@
             <section class="proj__content">
                 <div class="section-cards">
                     {{range .Cards}}
-                    <a class="section-card" href="/project/{{$.Project.Slug}}/context/{{.Key}}">
+                    <a class="section-card{{if .RequiredMissing}} section-card--need{{end}}"
+                        href="/project/{{$.Project.Slug}}/context/{{.Key}}">
                         <span class="section-card__name">{{.Name}}</span>
                         {{if .Description}}<span class="section-card__desc">{{.Description}}</span>{{end}}
                         <span class="section-card__progress">Заполнено: {{.Filled}}/{{.Total}}</span>
