@@ -5,6 +5,7 @@ import (
 	"html/template"
 	"log"
 	"net/http"
+	"sort"
 	"strings"
 
 	config "qwam/configs"
@@ -111,8 +112,14 @@ func (h *Handler) List(w http.ResponseWriter, r *http.Request) {
 }
 
 type SectionCard struct {
-	Key  string
-	Name string
+	Key             string
+	Name            string
+	Description     string
+	Filled          int
+	Total           int
+	RequiredMissing bool
+	OptionalMissing bool
+	Priority        int
 }
 
 type projectPageData struct {
@@ -145,14 +152,53 @@ func (h *Handler) ProjectPage(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	var cards []SectionCard
-	for _, key := range schema.SectionOrder {
+	ctx := ParseContext(proj.Context)
+
+	cards := make([]SectionCard, 0, len(schema.SectionOrder))
+	for idx, key := range schema.SectionOrder {
 		sec := schema.Sections[key]
 		if sec == nil {
 			continue
 		}
-		cards = append(cards, SectionCard{Key: key, Name: sec.Name})
+
+		card := SectionCard{
+			Key:         key,
+			Name:        sec.Name,
+			Description: sec.Description,
+			Total:       len(sec.Fields),
+		}
+
+		for fieldKey, field := range sec.Fields {
+			val := strings.TrimSpace(GetFieldContext(ctx, key, fieldKey))
+			if val != "" {
+				card.Filled++
+				continue
+			}
+			if field.Require {
+				card.RequiredMissing = true
+			} else {
+				card.OptionalMissing = true
+			}
+		}
+
+		switch {
+		case card.RequiredMissing:
+			card.Priority = 0
+		case card.OptionalMissing:
+			card.Priority = 1
+		default:
+			card.Priority = 2
+		}
+		_ = idx
+		cards = append(cards, card)
 	}
+
+	sort.SliceStable(cards, func(i, j int) bool {
+		if cards[i].Priority != cards[j].Priority {
+			return cards[i].Priority < cards[j].Priority
+		}
+		return i < j
+	})
 
 	tmpl, err := template.ParseFiles("templates/project.html")
 	if err != nil {
@@ -160,7 +206,13 @@ func (h *Handler) ProjectPage(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Ошибка шаблона", http.StatusInternalServerError)
 		return
 	}
-	if err := tmpl.Execute(w, projectPageData{Project: proj, Sections: cards}); err != nil {
+	if err := tmpl.Execute(w, struct {
+		Project *Project
+		Cards   []SectionCard
+	}{
+		Project: proj,
+		Cards:   cards,
+	}); err != nil {
 		log.Printf("template execute: %v", err)
 	}
 }

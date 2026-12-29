@@ -29,14 +29,13 @@
             <div class="proj__divider" role="separator"></div>
 
             <section class="proj__content">
-                <div class="section-cards" id="section-cards">
-                    {{range .Sections}}
+                <div class="section-cards">
+                    {{range .Cards}}
                     <a class="section-card" href="/project/{{$.Project.Slug}}/context/{{.Key}}">
                         <span class="section-card__name">{{.Name}}</span>
-                        <span class="section-card__arrow">→</span>
+                        {{if .Description}}<span class="section-card__desc">{{.Description}}</span>{{end}}
+                        <span class="section-card__progress">Заполнено: {{.Filled}}/{{.Total}}</span>
                     </a>
-                    {{else}}
-                    <div class="proj__placeholder">Нет разделов настроек</div>
                     {{end}}
                 </div>
             </section>

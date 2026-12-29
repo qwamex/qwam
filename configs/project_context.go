@@ -15,9 +15,10 @@ type ContextField struct {
 }
 
 type ContextSection struct {
-	Name    string                   `json:"name"`
-	Version string                   `json:"version"`
-	Fields  map[string]*ContextField `json:"fields"`
+	Name        string                   `json:"name"`
+	Description string                   `json:"description"`
+	Version     string                   `json:"version"`
+	Fields      map[string]*ContextField `json:"fields"`
 }
 
 type ProjectContextSchema struct {

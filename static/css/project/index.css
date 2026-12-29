@@ -176,15 +176,13 @@ body {
   flex-direction: column;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
   padding: 18px 20px;
   border-radius: 16px;
   border: 1px solid var(--border-soft);
   background: linear-gradient(160deg, rgba(255, 255, 255, 0.9), rgba(243, 228, 236, 0.75));
   color: var(--ink-deep);
   text-decoration: none;
-  font-size: 16px;
-  font-weight: 600;
   transition: transform 0.15s, box-shadow 0.2s, border-color 0.2s;
   min-width: 0;
 }
@@ -194,8 +192,30 @@ body {
   box-shadow: 0 14px 30px rgba(11, 27, 50, 0.16);
 }
 
-.section-card__arrow {
-  opacity: 0.6;
+.section-card__name {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.section-card__desc {
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--ink-secondary);
+  opacity: 0.75;
+  line-height: 1.35;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.section-card__progress {
+  align-self: flex-end;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  opacity: 0.7;
 }
 
 .proj__back {
