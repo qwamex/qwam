@@ -358,6 +358,7 @@ body {
 }
 
 @media (max-width: 900px) {
+
     html,
     body {
         height: auto;
@@ -389,5 +390,9 @@ body {
 
     .proj__blocks {
         overflow: visible;
+    }
+
+    .section-cards {
+        grid-template-columns: repeat(2, 1fr);
     }
 }

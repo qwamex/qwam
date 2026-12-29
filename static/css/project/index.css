@@ -389,4 +389,7 @@ body {
   .proj__blocks {
     overflow: visible;
   }
+  .section-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }/*# sourceMappingURL=index.css.map */
