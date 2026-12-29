@@ -1,0 +1,31 @@
+{
+    "scope": {
+        "name": "О проекте",
+        "version": "1.0.0",
+        "fields": {
+            "goal": {
+                "require": true,
+                "context": "Какой то текст"
+            },
+            "targetAudince": {
+                "require": false,
+                "context": "Какой то текст"
+            },
+            "borders": {
+                "require": false,
+                "context": "Какой то текст"
+            },
+            "successCriteria": {
+                "require": false,
+                "context": "Какой то текст"
+            },
+            "other": {
+                "require": false,
+                "context": "Какой то текст"
+            }
+        }
+    },
+    "stack": {
+        
+    }
+}
