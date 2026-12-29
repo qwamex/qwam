@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="ru">
+
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Личный кабинет — QWAM</title>
     <link rel="stylesheet" href="/static/css/dashboard/index.css" />
 </head>
+
 <body>
     <div class="dash">
         <aside class="dash__sidebar">
@@ -15,15 +17,8 @@
 
             <div class="dash__projects">
                 <div class="dash__projects-title">Проекты</div>
-
-                <div class="project-stub" aria-disabled="true">
-                    <span class="project-stub__name">Лендинг QWAM</span>
-                </div>
-                <div class="project-stub" aria-disabled="true">
-                    <span class="project-stub__name">Магазин кроссовок</span>
-                </div>
-                <div class="project-stub" aria-disabled="true">
-                    <span class="project-stub__name">Портфолио фотографа</span>
+                <div class="dash__projects-list" id="projects-list">
+                    <div class="project-stub project-stub--empty">Загрузка…</div>
                 </div>
             </div>
         </aside>
@@ -32,12 +27,8 @@
             <header class="dash__topbar">
                 <div class="dash__search">
                     <span class="dash__search-icon" aria-hidden="true">∑</span>
-                    <input
-                        class="dash__search-input"
-                        type="search"
-                        placeholder="Поиск по аккаунту…"
-                        aria-label="Поиск по аккаунту"
-                    />
+                    <input class="dash__search-input" type="search" placeholder="Поиск по аккаунту…"
+                        aria-label="Поиск по аккаунту" />
                 </div>
                 <button class="dash__menu-btn" id="menu-btn" type="button">Меню</button>
             </header>
@@ -48,7 +39,7 @@
                     <h1 class="dash__headline" id="random-headline">Чем займёмся сегодня?</h1>
 
                     <div class="dash__actions">
-                        <button class="action-tile" type="button">
+                        <button class="action-tile" id="create-project-btn" type="button">
                             <span class="action-tile__icon">+</span>
                             <span class="action-tile__label">Создать проект</span>
                         </button>
@@ -101,7 +92,50 @@
         </div>
     </div>
 
+    <div class="modal" id="create-project-modal" hidden>
+        <div class="modal__content modal__content--project" role="dialog" aria-modal="true" aria-label="Создать проект">
+            <button class="modal__close" id="create-project-close" type="button" aria-label="Закрыть">×</button>
+
+            <h2 class="project-form__title">Создать проект</h2>
+
+            <div class="auth-alert" id="project-form-alert" role="alert" aria-live="polite"></div>
+
+            <form class="project-form" id="create-project-form" method="POST" action="/projects" novalidate>
+                <label class="auth-field">
+                    <span class="auth-field__label">Название</span>
+                    <input class="auth-field__input" type="text" name="name" required autocomplete="off" />
+                    <span class="project-slug-hint" id="slug-hint"></span>
+                    <span class="auth-field__error" data-error-for="name"></span>
+                </label>
+
+                <label class="auth-field">
+                    <span class="auth-field__label">Описание</span>
+                    <textarea class="auth-field__input auth-field__input--textarea" name="description"
+                        rows="3"></textarea>
+                </label>
+
+                <label class="auth-field">
+                    <span class="auth-field__label">Тип проекта</span>
+                    <select class="auth-field__input auth-field__select" name="type">
+                        <option value="site">Сайт</option>
+                    </select>
+                </label>
+
+                <label class="auth-field">
+                    <span class="auth-field__label">Видимость</span>
+                    <select class="auth-field__input auth-field__select" name="visibility">
+                        <option value="private" selected>Приватный</option>
+                        <option value="public">Публичный</option>
+                    </select>
+                </label>
+
+                <button class="auth-btn" type="submit">Создать проект</button>
+            </form>
+        </div>
+    </div>
+
     <script src="/static/js/auth/logout.js"></script>
     <script src="/static/js/dashboard/index.js"></script>
 </body>
+
 </html>

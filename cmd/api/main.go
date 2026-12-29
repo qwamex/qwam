@@ -6,6 +6,7 @@ import (
 	"net/http"
 
 	config "qwam/configs"
+	"qwam/internal/project"
 	"qwam/internal/shared/middleware"
 	"qwam/internal/user"
 
@@ -27,6 +28,9 @@ func main() {
 	userRepo := user.NewRepository(db)
 	userSvc := user.NewService(userRepo)
 	userHandler := user.NewHandler(userSvc)
+	projectRepo := project.NewRepository(db)
+	projectSvc := project.NewService(projectRepo)
+	projectHandler := project.NewHandler(projectSvc)
 
 	mux := http.NewServeMux()
 
@@ -44,6 +48,10 @@ func main() {
 	mux.Handle("POST /register", http.HandlerFunc(userHandler.Register))
 
 	mux.Handle("GET /static/", http.StripPrefix("/static/", http.FileServer(http.Dir("static"))))
+
+	mux.Handle("GET /api/slug/check", middleware.RequireAuth(http.HandlerFunc(projectHandler.CheckSlug)))
+	mux.Handle("POST /projects", middleware.RequireAuth(http.HandlerFunc(projectHandler.Create)))
+	mux.Handle("GET /api/projects", middleware.RequireAuth(http.HandlerFunc(projectHandler.List)))
 
 	handler := middleware.LoadUser(userRepo)(mux)
 
