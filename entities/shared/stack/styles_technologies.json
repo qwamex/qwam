@@ -1,0 +1,520 @@
+{
+    "id": "stack@styles",
+    "type": "styles",
+    "name": "Стили",
+    "description": "Подходы к стилизации, CSS-фреймворки, компонентные библиотеки и препроцессоры",
+    "itemsLabel": "подходы к стилизации",
+    "items": [
+        {
+            "id": "tailwind",
+            "name": "Tailwind CSS",
+            "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg",
+            "color": "#06B6D4",
+            "description": "Utility-first CSS фреймворк. Быстрая сборка интерфейсов из атомарных классов",
+            "libraries": [
+                {
+                    "id": "shadcn-ui",
+                    "name": "shadcn/ui",
+                    "color": "#000000",
+                    "description": "Переиспользуемые компоненты на Radix + Tailwind"
+                },
+                {
+                    "id": "daisyui",
+                    "name": "daisyUI",
+                    "color": "#5A0EF0",
+                    "description": "Plugin-компоненты для Tailwind"
+                },
+                {
+                    "id": "headless-ui",
+                    "name": "Headless UI",
+                    "color": "#66E3CD",
+                    "description": "Не стилизованные компоненты от авторов Tailwind"
+                },
+                {
+                    "id": "radix-ui",
+                    "name": "Radix UI",
+                    "color": "#000000",
+                    "description": "Примитивы доступных компонентов"
+                },
+                {
+                    "id": "flowbite",
+                    "name": "Flowbite",
+                    "color": "#3F83F8",
+                    "description": "Готовые компоненты на Tailwind"
+                },
+                {
+                    "id": "tailwindui",
+                    "name": "Tailwind UI",
+                    "color": "#06B6D4",
+                    "description": "Официальные шаблоны от Tailwind Labs"
+                }
+            ]
+        },
+        {
+            "id": "unocss",
+            "name": "UnoCSS",
+            "icon": "",
+            "color": "#333333",
+            "description": "Мгновенный atomic CSS движок, совместимый с синтаксисом Tailwind",
+            "libraries": [
+                {
+                    "id": "unocss-preset-mini",
+                    "name": "Preset Mini",
+                    "color": "#333333",
+                    "description": "Минимальный набор утилит"
+                },
+                {
+                    "id": "unocss-preset-wind",
+                    "name": "Preset Wind",
+                    "color": "#333333",
+                    "description": "Tailwind-совместимый пресет"
+                },
+                {
+                    "id": "unocss-preset-icons",
+                    "name": "Preset Icons",
+                    "color": "#333333",
+                    "description": "Иконки как классы"
+                }
+            ]
+        },
+        {
+            "id": "scss",
+            "name": "SCSS / Sass",
+            "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sass/sass-original.svg",
+            "color": "#CC6699",
+            "description": "Мощный CSS-препроцессор с переменными, миксинами и вложенностью",
+            "libraries": [
+                {
+                    "id": "bootstrap",
+                    "name": "Bootstrap",
+                    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg",
+                    "color": "#7952B3",
+                    "description": "Популярный CSS-фреймворк"
+                },
+                {
+                    "id": "bulma",
+                    "name": "Bulma",
+                    "color": "#00D1B2",
+                    "description": "Flexbox CSS-фреймворк без JS"
+                },
+                {
+                    "id": "foundation",
+                    "name": "Foundation",
+                    "color": "#17242C",
+                    "description": "Responsive фронтенд-фреймворк от Zurb"
+                },
+                {
+                    "id": "susy",
+                    "name": "Susy",
+                    "color": "#CC6699",
+                    "description": "Сеточная система на Sass"
+                }
+            ]
+        },
+        {
+            "id": "less",
+            "name": "Less",
+            "icon": "",
+            "color": "#1D365D",
+            "description": "CSS-препроцессор с простым синтаксисом и переменными",
+            "libraries": [
+                {
+                    "id": "antd-less",
+                    "name": "Ant Design (Less)",
+                    "color": "#1677FF",
+                    "description": "Темизация Ant Design через Less"
+                },
+                {
+                    "id": "semantic-ui",
+                    "name": "Semantic UI",
+                    "color": "#00B5AD",
+                    "description": "Компонентная библиотека на Less"
+                }
+            ]
+        },
+        {
+            "id": "css-modules",
+            "name": "CSS Modules",
+            "icon": "",
+            "color": "#264DE4",
+            "description": "Локально-скоупированный CSS. Автоматическая генерация уникальных имён классов",
+            "libraries": [
+                {
+                    "id": "typed-css-modules",
+                    "name": "typed-css-modules",
+                    "color": "#3178C6",
+                    "description": "Типизация для CSS Modules"
+                },
+                {
+                    "id": "vite-css-modules",
+                    "name": "Vite CSS Modules",
+                    "color": "#646CFF",
+                    "description": "Встроенная поддержка в Vite"
+                }
+            ]
+        },
+        {
+            "id": "styled-components",
+            "name": "Styled Components",
+            "icon": "",
+            "color": "#DB7093",
+            "description": "CSS-in-JS библиотека с tagged template literals",
+            "libraries": [
+                {
+                    "id": "rebass",
+                    "name": "Rebass",
+                    "color": "#FB6E75",
+                    "description": "Примитивы UI на styled-components"
+                },
+                {
+                    "id": "xstyled",
+                    "name": "xstyled",
+                    "color": "#DB7093",
+                    "description": "Styled-components с утилитами"
+                }
+            ]
+        },
+        {
+            "id": "emotion",
+            "name": "Emotion",
+            "icon": "",
+            "color": "#D36AC2",
+            "description": "Производительный CSS-in-JS с поддержкой both string и object styles",
+            "libraries": [
+                {
+                    "id": "chakra-ui",
+                    "name": "Chakra UI",
+                    "color": "#319795",
+                    "description": "Модульная компонентная библиотека"
+                },
+                {
+                    "id": "theme-ui",
+                    "name": "Theme UI",
+                    "color": "#D36AC2",
+                    "description": "Дизайн-система на Emotion"
+                }
+            ]
+        },
+        {
+            "id": "vanilla-extract",
+            "name": "Vanilla Extract",
+            "icon": "",
+            "color": "#FFEC5C",
+            "description": "Zero-runtime CSS-in-TypeScript. Стили компилируются в обычный CSS",
+            "libraries": [
+                {
+                    "id": "sprinkles",
+                    "name": "Sprinkles",
+                    "color": "#FFEC5C",
+                    "description": "Утилитарный слой для VE"
+                },
+                {
+                    "id": "ve-spoons",
+                    "name": "Recipes",
+                    "color": "#FFEC5C",
+                    "description": "Варианты компонентов"
+                }
+            ]
+        },
+        {
+            "id": "linaria",
+            "name": "Linaria",
+            "icon": "",
+            "color": "#F3C109",
+            "description": "Zero-runtime CSS-in-JS с синтаксисом styled-components",
+            "libraries": [
+                {
+                    "id": "linaria-react",
+                    "name": "Linaria React",
+                    "color": "#F3C109",
+                    "description": "Интеграция с React"
+                }
+            ]
+        },
+        {
+            "id": "mui",
+            "name": "Material UI (MUI)",
+            "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/materialui/materialui-original.svg",
+            "color": "#007FFF",
+            "description": "Реализация Material Design для React",
+            "libraries": [
+                {
+                    "id": "mui-system",
+                    "name": "MUI System",
+                    "color": "#007FFF",
+                    "description": "Утилиты стилизации MUI"
+                },
+                {
+                    "id": "mui-base",
+                    "name": "MUI Base",
+                    "color": "#007FFF",
+                    "description": "Headless компоненты MUI"
+                },
+                {
+                    "id": "joy-ui",
+                    "name": "Joy UI",
+                    "color": "#5F6FF6",
+                    "description": "Альтернативная дизайн-система MUI"
+                }
+            ]
+        },
+        {
+            "id": "ant-design",
+            "name": "Ant Design",
+            "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/antd/antd-original.svg",
+            "color": "#1677FF",
+            "description": "Enterprise UI библиотека от Alibaba",
+            "libraries": [
+                {
+                    "id": "ant-design-icons",
+                    "name": "Ant Design Icons",
+                    "color": "#1677FF",
+                    "description": "Набор иконок AntD"
+                },
+                {
+                    "id": "ant-design-mobile",
+                    "name": "Ant Design Mobile",
+                    "color": "#1677FF",
+                    "description": "Мобильная версия AntD"
+                },
+                {
+                    "id": "ant-design-pro",
+                    "name": "Ant Design Pro",
+                    "color": "#1677FF",
+                    "description": "Шаблон для админок"
+                }
+            ]
+        },
+        {
+            "id": "mantine",
+            "name": "Mantine",
+            "icon": "",
+            "color": "#339AF0",
+            "description": "Современная React-библиотека с 100+ компонентами и хуками",
+            "libraries": [
+                {
+                    "id": "mantine-forms",
+                    "name": "@mantine/form",
+                    "color": "#339AF0",
+                    "description": "Управление формами"
+                },
+                {
+                    "id": "mantine-dates",
+                    "name": "@mantine/dates",
+                    "color": "#339AF0",
+                    "description": "Компоненты дат"
+                },
+                {
+                    "id": "mantine-notifications",
+                    "name": "@mantine/notifications",
+                    "color": "#339AF0",
+                    "description": "Система уведомлений"
+                },
+                {
+                    "id": "mantine-modals",
+                    "name": "@mantine/modals",
+                    "color": "#339AF0",
+                    "description": "Модальные окна"
+                }
+            ]
+        },
+        {
+            "id": "chakra",
+            "name": "Chakra UI",
+            "icon": "",
+            "color": "#319795",
+            "description": "Простая, модульная и доступная компонентная библиотека для React",
+            "libraries": [
+                {
+                    "id": "chakra-ui-icons",
+                    "name": "@chakra-ui/icons",
+                    "color": "#319795",
+                    "description": "Набор иконок"
+                },
+                {
+                    "id": "chakra-ui-react",
+                    "name": "@chakra-ui/react",
+                    "color": "#319795",
+                    "description": "Основной пакет"
+                }
+            ]
+        },
+        {
+            "id": "radix",
+            "name": "Radix UI",
+            "icon": "",
+            "color": "#000000",
+            "description": "Headless компоненты с фокусом на доступность и композицию",
+            "libraries": [
+                {
+                    "id": "radix-colors",
+                    "name": "@radix-ui/colors",
+                    "color": "#000000",
+                    "description": "Палитра цветов"
+                },
+                {
+                    "id": "radix-themes",
+                    "name": "@radix-ui/themes",
+                    "color": "#000000",
+                    "description": "Готовая дизайн-система"
+                },
+                {
+                    "id": "radix-primitives",
+                    "name": "@radix-ui/primitives",
+                    "color": "#000000",
+                    "description": "Базовые примитивы"
+                }
+            ]
+        },
+        {
+            "id": "headlessui",
+            "name": "Headless UI",
+            "icon": "",
+            "color": "#66E3CD",
+            "description": "Полностью не стилизованные компоненты от Tailwind Labs",
+            "libraries": [
+                {
+                    "id": "headlessui-react",
+                    "name": "@headlessui/react",
+                    "color": "#66E3CD",
+                    "description": "Версия для React"
+                },
+                {
+                    "id": "headlessui-vue",
+                    "name": "@headlessui/vue",
+                    "color": "#66E3CD",
+                    "description": "Версия для Vue"
+                }
+            ]
+        },
+        {
+            "id": "react-aria",
+            "name": "React Aria",
+            "icon": "",
+            "color": "#E12885",
+            "description": "Хуки доступности от Adobe. Headless поведение + ваш стиль",
+            "libraries": [
+                {
+                    "id": "react-aria-components",
+                    "name": "React Aria Components",
+                    "color": "#E12885",
+                    "description": "Готовые компоненты на хуках"
+                },
+                {
+                    "id": "react-stately",
+                    "name": "React Stately",
+                    "color": "#E12885",
+                    "description": "Состояние для React Aria"
+                }
+            ]
+        },
+        {
+            "id": "ark-ui",
+            "name": "Ark UI",
+            "icon": "",
+            "color": "#F4913F",
+            "description": "Headless компоненты от Chakra Team. Framework-agnostic",
+            "libraries": [
+                {
+                    "id": "ark-react",
+                    "name": "@ark-ui/react",
+                    "color": "#F4913F",
+                    "description": "Версия для React"
+                },
+                {
+                    "id": "ark-vue",
+                    "name": "@ark-ui/vue",
+                    "color": "#F4913F",
+                    "description": "Версия для Vue"
+                },
+                {
+                    "id": "ark-solid",
+                    "name": "@ark-ui/solid",
+                    "color": "#F4913F",
+                    "description": "Версия для Solid"
+                }
+            ]
+        },
+        {
+            "id": "shadcn",
+            "name": "shadcn/ui",
+            "icon": "",
+            "color": "#000000",
+            "description": "Коллекция переиспользуемых компонентов. Копируются в проект, не пакет",
+            "libraries": [
+                {
+                    "id": "shadcn-form",
+                    "name": "react-hook-form + zod",
+                    "color": "#000000",
+                    "description": "Формы с shadcn"
+                },
+                {
+                    "id": "shadcn-table",
+                    "name": "@tanstack/react-table",
+                    "color": "#000000",
+                    "description": "Таблицы с shadcn"
+                },
+                {
+                    "id": "lucide",
+                    "name": "Lucide Icons",
+                    "color": "#F56565",
+                    "description": "Иконки по умолчанию в shadcn"
+                }
+            ]
+        },
+        {
+            "id": "plain-css",
+            "name": "Plain CSS / PostCSS",
+            "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg",
+            "color": "#264DE4",
+            "description": "Чистый CSS с современными фичами и PostCSS-плагинами",
+            "libraries": [
+                {
+                    "id": "postcss",
+                    "name": "PostCSS",
+                    "color": "#DD3A0A",
+                    "description": "Трансформация CSS плагинами"
+                },
+                {
+                    "id": "autoprefixer",
+                    "name": "Autoprefixer",
+                    "color": "#DD3A0A",
+                    "description": "Авто-вендорные префиксы"
+                },
+                {
+                    "id": "postcss-preset-env",
+                    "name": "postcss-preset-env",
+                    "color": "#DD3A0A",
+                    "description": "Современные CSS-фичи"
+                },
+                {
+                    "id": "open-props",
+                    "name": "Open Props",
+                    "color": "#264DE4",
+                    "description": "CSS custom properties"
+                }
+            ]
+        },
+        {
+            "id": "panda-css",
+            "name": "Panda CSS",
+            "icon": "",
+            "color": "#F8E71C",
+            "description": "Универсальный, типобезопасный CSS-in-JS от Chakra Team",
+            "libraries": [
+                {
+                    "id": "panda-preset-react",
+                    "name": "@pandacss/preset-react",
+                    "color": "#F8E71C",
+                    "description": "Пресет для React"
+                },
+                {
+                    "id": "panda-preset-vue",
+                    "name": "@pandacss/preset-vue",
+                    "color": "#F8E71C",
+                    "description": "Пресет для Vue"
+                }
+            ]
+        }
+    ]
+}
