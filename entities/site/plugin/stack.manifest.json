@@ -29,6 +29,9 @@
             "structure": {
                 "type": "object"
             },
+            "styles_technologies": {
+                "type": "object"
+            },
             "styles": {
                 "type": "object"
             },
@@ -77,6 +80,14 @@
             "catalogRef": "stack/styles_technologies.json",
             "description": "Подход к стилизации: utility-first, CSS-in-JS, препроцессоры, готовые UI-системы",
             "placeholder": "Tailwind CSS + shadcn/ui"
+        },
+        "styles": {
+            "require": false,
+            "label": "Стили",
+            "type": "structured-stack",
+            "catalogRef": "stack/styles.json",
+            "description": "Цветовые палитры и визуальные стили проекта",
+            "placeholder": "Midnight Ocean"
         },
         "other": {
             "require": false,
