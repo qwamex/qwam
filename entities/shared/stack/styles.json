@@ -1,0 +1,44 @@
+{
+    "id": "stack@styles",
+    "type": "styles",
+    "name": "Стили",
+    "description": "Цветовые палитры и визуальные стили проекта",
+    "itemsLabel": "палитры",
+    "layout": "palette-cards",
+    "items": [
+        {
+            "id": "midnight-ocean",
+            "name": "Midnight Ocean",
+            "description": "Глубокие тёмно-синие тона с бирюзовыми акцентами. Создаёт ощущение надёжности, технологичности и спокойствия. Хорошо читается в тёмной теме.",
+            "bestFor": [
+                "SaaS",
+                "Финтех",
+                "Админ-панели",
+                "Ночные приложения",
+                "Дашборды"
+            ],
+            "colors": [
+                {
+                    "hex": "#0A1628",
+                    "name": "Deep Night"
+                },
+                {
+                    "hex": "#1E3A5F",
+                    "name": "Ocean Blue"
+                },
+                {
+                    "hex": "#2DD4BF",
+                    "name": "Teal Accent"
+                },
+                {
+                    "hex": "#64748B",
+                    "name": "Slate"
+                },
+                {
+                    "hex": "#F8FAFC",
+                    "name": "Snow"
+                }
+            ]
+        }
+    ]
+}
