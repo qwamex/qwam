@@ -1,0 +1,231 @@
+{
+    "id": "stack@hosting",
+    "type": "hosting",
+    "name": "Хостинг и деплой",
+    "description": "Платформы для размещения приложения: VPS, облачные провайдеры, serverless-платформы и статические хостинги",
+    "itemsLabel": "платформы хостинга",
+    "items": [
+        {
+            "id": "vps-dedicated",
+            "name": "VPS / Dedicated Server",
+            "icon": "",
+            "color": "#2563EB",
+            "description": "Виртуальный или выделенный сервер. Полный контроль над ОС, Docker, Nginx и всем окружением.",
+            "libraries": [
+                {
+                    "id": "hetzner",
+                    "name": "Hetzner Cloud",
+                    "color": "#D50C2D",
+                    "description": "Немецкие VPS с отличным соотношением цена/качество"
+                },
+                {
+                    "id": "digitalocean",
+                    "name": "DigitalOcean",
+                    "color": "#0080FF",
+                    "description": "Популярные дроплеты и managed Kubernetes"
+                },
+                {
+                    "id": "timeweb",
+                    "name": "Timeweb Cloud",
+                    "color": "#4A90E2",
+                    "description": "Российский облачный провайдер"
+                },
+                {
+                    "id": "selectel",
+                    "name": "Selectel",
+                    "color": "#00BFFF",
+                    "description": "Инфраструктура как сервис в РФ"
+                },
+                {
+                    "id": "yandex-cloud",
+                    "name": "Yandex Cloud",
+                    "color": "#FC3F1D",
+                    "description": "Облачная платформа Яндекса"
+                },
+                {
+                    "id": "aws-ec2",
+                    "name": "AWS EC2",
+                    "color": "#FF9900",
+                    "description": "Виртуальные машины Amazon"
+                }
+            ]
+        },
+        {
+            "id": "frontend-platforms",
+            "name": "Frontend Platforms",
+            "icon": "",
+            "color": "#000000",
+            "description": "Специализированные платформы для фронтенда: SSR, edge-рендеринг, автоматический деплой из Git.",
+            "libraries": [
+                {
+                    "id": "vercel",
+                    "name": "Vercel",
+                    "color": "#000000",
+                    "description": "Платформа от создателей Next.js"
+                },
+                {
+                    "id": "netlify",
+                    "name": "Netlify",
+                    "color": "#00C7B7",
+                    "description": "Статические сайты + serverless функции"
+                },
+                {
+                    "id": "cloudflare-pages",
+                    "name": "Cloudflare Pages",
+                    "color": "#F38020",
+                    "description": "Деплой на глобальной сети Cloudflare"
+                },
+                {
+                    "id": "github-pages",
+                    "name": "GitHub Pages",
+                    "color": "#181717",
+                    "description": "Бесплатный хостинг статики из репозитория"
+                },
+                {
+                    "id": "surge",
+                    "name": "Surge.sh",
+                    "color": "#000000",
+                    "description": "Мгновенный деплой статики из CLI"
+                }
+            ]
+        },
+        {
+            "id": "paas-containers",
+            "name": "PaaS & Containers",
+            "icon": "",
+            "color": "#7C3AED",
+            "description": "Платформы как сервис: деплой контейнеров и приложений без управления серверами.",
+            "libraries": [
+                {
+                    "id": "railway",
+                    "name": "Railway",
+                    "color": "#0B0D0E",
+                    "description": "Простой деплой из GitHub за минуты"
+                },
+                {
+                    "id": "fly-io",
+                    "name": "Fly.io",
+                    "color": "#24175B",
+                    "description": "Глобальный edge-деплой контейнеров"
+                },
+                {
+                    "id": "render",
+                    "name": "Render",
+                    "color": "#000000",
+                    "description": "Универсальная PaaS с авто-scaling"
+                },
+                {
+                    "id": "coolify",
+                    "name": "Coolify",
+                    "color": "#000000",
+                    "description": "Self-hosted альтернатива Vercel/Netlify"
+                },
+                {
+                    "id": "dokku",
+                    "name": "Dokku",
+                    "color": "#000000",
+                    "description": "Мини-Heroku на своём VPS"
+                }
+            ]
+        },
+        {
+            "id": "serverless",
+            "name": "Serverless / FaaS",
+            "icon": "",
+            "color": "#EA580C",
+            "description": "Функции как сервис: выполнение кода по запросу без постоянного сервера.",
+            "libraries": [
+                {
+                    "id": "aws-lambda",
+                    "name": "AWS Lambda",
+                    "color": "#FF9900",
+                    "description": "Serverless функции Amazon"
+                },
+                {
+                    "id": "cloudflare-workers",
+                    "name": "Cloudflare Workers",
+                    "color": "#F38020",
+                    "description": "Edge-функции на V8"
+                },
+                {
+                    "id": "supabase-edge",
+                    "name": "Supabase Edge Functions",
+                    "color": "#3ECF8E",
+                    "description": "Deno-функции в Supabase"
+                },
+                {
+                    "id": "gcp-functions",
+                    "name": "Google Cloud Functions",
+                    "color": "#4285F4",
+                    "description": "Serverless от Google"
+                }
+            ]
+        },
+        {
+            "id": "shared-hosting",
+            "name": "Shared Hosting",
+            "icon": "",
+            "color": "#059669",
+            "description": "Классический виртуальный хостинг с cPanel/ISPmanager. Подходит для PHP-сайтов и простых проектов.",
+            "libraries": [
+                {
+                    "id": "beget",
+                    "name": "Beget",
+                    "color": "#00AEEF",
+                    "description": "Надёжный российский хостинг"
+                },
+                {
+                    "id": "reg-ru",
+                    "name": "REG.RU",
+                    "color": "#0066CC",
+                    "description": "Хостинг и домены"
+                },
+                {
+                    "id": "timeweb-shared",
+                    "name": "Timeweb Shared",
+                    "color": "#4A90E2",
+                    "description": "Виртуальный хостинг Timeweb"
+                },
+                {
+                    "id": "cpanel",
+                    "name": "cPanel",
+                    "color": "#FF6C2C",
+                    "description": "Панель управления хостингом"
+                }
+            ]
+        },
+        {
+            "id": "kubernetes",
+            "name": "Kubernetes / Orc   hestration",
+            "icon": "",
+            "color": "#326CE5",
+            "description": "Оркестрация контейнеров для высоконагруженных и микросервисных систем.",
+            "libraries": [
+                {
+                    "id": "gke",
+                    "name": "GKE (Google)",
+                    "color": "#4285F4",
+                    "description": "Managed Kubernetes от Google"
+                },
+                {
+                    "id": "eks",
+                    "name": "EKS (AWS)",
+                    "color": "#FF9900",
+                    "description": "Managed Kubernetes от Amazon"
+                },
+                {
+                    "id": "aks",
+                    "name": "AKS (Azure)",
+                    "color": "#0078D4",
+                    "description": "Managed Kubernetes от Microsoft"
+                },
+                {
+                    "id": "k3s",
+                    "name": "K3s",
+                    "color": "#326CE5",
+                    "description": "Легковесный K8s для edge/VPS"
+                }
+            ]
+        }
+    ]
+}

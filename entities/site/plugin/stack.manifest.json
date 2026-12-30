@@ -35,6 +35,9 @@
             "styles": {
                 "type": "object"
             },
+            "hosting": {
+                "type": "object"
+            },
             "other": {
                 "type": "object"
             }
@@ -89,13 +92,21 @@
             "description": "Цветовые палитры и визуальные стили проекта",
             "placeholder": "Midnight Ocean"
         },
+        "hosting": {
+            "require": false,
+            "label": "Хостинг",
+            "type": "structured-stack",
+            "catalogRef": "stack/hosting.json",
+            "description": "Где размещается приложение: VPS, облачные платформы, serverless или shared-хостинг",
+            "placeholder": "Vercel для фронта + Hetzner VPS для бэка"
+        },
         "other": {
             "require": false,
             "label": "Остальное",
             "type": "structured-stack",
             "catalogRef": "stack/other.json",
-            "description": "Сборщики, тесты, линтеры, CI/CD, деплой, мониторинг, аналитика, документация и другие инструменты",
-            "placeholder": "Vite + Vitest + ESLint + GitHub Actions + Vercel"
+            "description": "Сборщики, тесты, линтеры, CI/CD, мониторинг, аналитика, документация и другие инструменты",
+            "placeholder": "Vite + Vitest + ESLint + GitHub Actions + Sentry"
         }
     },
     "extract": {
