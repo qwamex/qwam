@@ -402,43 +402,42 @@
             const fieldConfig = manifest.fields?.backend || {};
 
             app.innerHTML = `
-        <div class="section">
-            <div class="section-title">${fieldConfig.label || 'Бэкенд'}</div>
-            <div class="section-desc">${fieldConfig.description || ''}</div>
+    <div class="section">
+      <div class="section-title">${fieldConfig.label || 'Бэкенд'}</div>
+      <div class="section-desc">${fieldConfig.description || ''}</div>
+      
+      <div class="field-group">
+        <label>Описание${fieldConfig.require ? '<span class="req-mark">*</span>' : ''}</label>
+        <textarea id="backend-desc" placeholder="${fieldConfig.placeholder || ''}">${blob.backend?.description || ''}</textarea>
+      </div>
 
-            <div class="field-group">
-                <label>Описание${fieldConfig.require ? '<span class="req-mark">*</span>' : ''}</label>
-                <textarea id="backend-desc"
-                    placeholder="${fieldConfig.placeholder || ''}">${blob.backend?.description || ''}</textarea>
-            </div>
-
-            <div class="carousel" id="languages-carousel">
-                <div class="carousel-label">Выберите языки программирования</div>
-                <div class="carousel-viewport">
-                    <div class="carousel-track" id="languages-track"></div>
-                </div>
-                <div class="carousel-controls">
-                    <button class="carousel-btn" id="lang-prev">←</button>
-                    <button class="carousel-btn" id="lang-next">→</button>
-                </div>
-            </div>
-
-            <div id="selected-languages"></div>
-
-            <div class="carousel" id="libraries-carousel" style="display: none;">
-                <div class="carousel-label">Выберите библиотеки и фреймворки</div>
-                <div class="carousel-viewport">
-                    <div class="carousel-track" id="libraries-track"></div>
-                </div>
-                <div class="carousel-controls">
-                    <button class="carousel-btn" id="lib-prev">←</button>
-                    <button class="carousel-btn" id="lib-next">→</button>
-                </div>
-            </div>
-
-            <div id="selected-libraries"></div>
+      <div class="carousel" id="languages-carousel">
+        <div class="carousel-label">Выберите языки программирования</div>
+        <div class="carousel-viewport">
+          <div class="carousel-track" id="languages-track"></div>
         </div>
-        `;
+        <div class="carousel-controls">
+          <button class="carousel-btn" id="lang-prev">←</button>
+          <button class="carousel-btn" id="lang-next">→</button>
+        </div>
+      </div>
+
+      <div id="selected-languages"></div>
+
+      <div class="carousel" id="libraries-carousel" style="display: none;">
+        <div class="carousel-label">Выберите библиотеки и фреймворки</div>
+        <div class="carousel-viewport">
+          <div class="carousel-track" id="libraries-track"></div>
+        </div>
+        <div class="carousel-controls">
+          <button class="carousel-btn" id="lib-prev">←</button>
+          <button class="carousel-btn" id="lib-next">→</button>
+        </div>
+      </div>
+
+      <div id="selected-libraries"></div>
+    </div>
+  `;
 
             renderLanguagesCarousel();
             renderSelectedLanguages();
@@ -457,28 +456,31 @@
 
             for (let page = 0; page < totalPages; page++) {
                 const pageEl = document.createElement('div');
-                pageEl.className = 'carousel-page'; const start = page * itemsPerPage; const end = Math.min(start + itemsPerPage,
-                    languages.length); for (let i = start; i < end; i++) {
-                        const lang = languages[i]; const
-                            isSelected = (blob.backend?.languages || []).some(l => l.id === lang.id);
+                pageEl.className = 'carousel-page';
 
-                        const item = document.createElement('div');
-                        item.className = `carousel-item${isSelected ? ' selected' : ''}`;
-                        item.dataset.id = lang.id;
+                const start = page * itemsPerPage;
+                const end = Math.min(start + itemsPerPage, languages.length);
 
-                        const icon = lang.icon
-                            ? `<img src="${lang.icon}" alt="${lang.name}" />`
-                            : `<div class="carousel-item-icon-placeholder" style="background: ${lang.color}">${lang.name.charAt(0)}
-            </div>`;
+                for (let i = start; i < end; i++) {
+                    const lang = languages[i];
+                    const isSelected = (blob.backend?.languages || []).some(l => l.id === lang.id);
 
-                        item.innerHTML = `
-            ${icon}
-            <div class="carousel-item-name">${lang.name}</div>
-            `;
+                    const item = document.createElement('div');
+                    item.className = `carousel-item${isSelected ? ' selected' : ''}`;
+                    item.dataset.id = lang.id;
 
-                        item.addEventListener('click', () => toggleLanguage(lang.id));
-                        pageEl.appendChild(item);
-                    }
+                    const icon = lang.icon
+                        ? `<img src="${lang.icon}" alt="${lang.name}" />`
+                        : `<div class="carousel-item-icon-placeholder" style="background: ${lang.color}">${lang.name.charAt(0)}</div>`;
+
+                    item.innerHTML = `
+        ${icon}
+        <div class="carousel-item-name">${lang.name}</div>
+      `;
+
+                    item.addEventListener('click', () => toggleLanguage(lang.id));
+                    pageEl.appendChild(item);
+                }
 
                 track.appendChild(pageEl);
             }
@@ -515,32 +517,34 @@
 
             for (let page = 0; page < totalPages; page++) {
                 const pageEl = document.createElement('div');
-                pageEl.className = 'carousel-page'; const start = page * itemsPerPage; const end = Math.min(start +
-                    itemsPerPage, allLibs.length); for (let i = start; i < end; i++) {
-                        const lib = allLibs[i]; const
-                            isSelected = selectedLangs.some(lang =>
-                                (lang.libraries || []).some(l => l.id === lib.id)
-                            );
+                pageEl.className = 'carousel-page';
 
-                        const item = document.createElement('div');
-                        item.className = `carousel-item${isSelected ? ' selected' : ''}`;
-                        item.dataset.id = lib.id;
-                        item.dataset.parentId = lib.parentId;
+                const start = page * itemsPerPage;
+                const end = Math.min(start + itemsPerPage, allLibs.length);
 
-                        const icon = lib.icon
-                            ? `<img src="${lib.icon}" alt="${lib.name}" />`
-                            : `<div class="carousel-item-icon-placeholder" style="background: ${lib.color}">${lib.name.charAt(0)}
-                </div>`;
+                for (let i = start; i < end; i++) {
+                    const lib = allLibs[i];
+                    const isSelected = selectedLangs.some(lang =>
+                        (lang.libraries || []).some(l => l.id === lib.id)
+                    );
 
-                        item.innerHTML = `
-                ${icon}
-                <div class="carousel-item-name">${lib.name}</div>
-                `;
+                    const item = document.createElement('div');
+                    item.className = `carousel-item${isSelected ? ' selected' : ''}`;
+                    item.dataset.id = lib.id;
+                    item.dataset.parentId = lib.parentId;
 
-                        item.addEventListener('click', () => toggleLibrary(lib.parentId, lib.id, lib.name, lib.icon,
-                            lib.color));
-                        pageEl.appendChild(item);
-                    }
+                    const icon = lib.icon
+                        ? `<img src="${lib.icon}" alt="${lib.name}" />`
+                        : `<div class="carousel-item-icon-placeholder" style="background: ${lib.color}">${lib.name.charAt(0)}</div>`;
+
+                    item.innerHTML = `
+        ${icon}
+        <div class="carousel-item-name">${lib.name}</div>
+      `;
+
+                    item.addEventListener('click', () => toggleLibrary(lib.parentId, lib.id, lib.name, lib.icon, lib.color));
+                    pageEl.appendChild(item);
+                }
 
                 track.appendChild(pageEl);
             }
@@ -566,24 +570,24 @@
 
                 const chip = document.createElement('div');
                 chip.className = 'chip';
+                chip.dataset.langId = lang.id;
 
                 const icon = langData.icon
                     ? `<img src="${langData.icon}" alt="${langData.name}" />`
-                    : `<div class="chip-icon-placeholder" style="background: ${langData.color}">${langData.name.charAt(0)}
-                </div>`;
+                    : `<div class="chip-icon-placeholder" style="background: ${langData.color}">${langData.name.charAt(0)}</div>`;
 
                 chip.innerHTML = `
-                ${icon}
-                <span>${langData.name}</span>
-                <button class="chip-expand" data-lang-id="${lang.id}" title="Добавить комментарий">💬</button>
-                <button class="chip-remove" data-lang-id="${lang.id}" title="Удалить">×</button>
-                `;
+      ${icon}
+      <span>${langData.name}</span>
+      <button class="chip-expand" data-lang-id="${lang.id}" title="Добавить комментарий">💬</button>
+      <button class="chip-remove" data-lang-id="${lang.id}" title="Удалить">×</button>
+    `;
 
                 if (lang.comment) {
-                    const comment = document.createElement('div');
-                    comment.className = 'chip-comment';
-                    comment.textContent = lang.comment;
-                    chip.appendChild(comment);
+                    const commentDiv = document.createElement('div');
+                    commentDiv.className = 'chip-comment';
+                    commentDiv.textContent = lang.comment;
+                    chip.appendChild(commentDiv);
                 }
 
                 chipsContainer.appendChild(chip);
@@ -607,11 +611,11 @@
             }
 
             container.innerHTML = `
-                <div class="libraries-section">
-                    <div class="libraries-title">Выбранные библиотеки</div>
-                    <div class="chips-container" id="lib-chips"></div>
-                </div>
-                `;
+    <div class="libraries-section">
+      <div class="libraries-title">Выбранные библиотеки</div>
+      <div class="chips-container" id="lib-chips"></div>
+    </div>
+  `;
 
             const chipsContainer = document.getElementById('lib-chips');
 
@@ -624,19 +628,17 @@
                     : `<div class="chip-icon-placeholder" style="background: ${lib.color}">${lib.name.charAt(0)}</div>`;
 
                 chip.innerHTML = `
-                ${icon}
-                <span>${lib.name}</span>
-                <button class="chip-expand" data-lib-id="${lib.id}" data-parent-id="${lib.parentLangId}"
-                    title="Добавить комментарий">💬</button>
-                <button class="chip-remove" data-lib-id="${lib.id}" data-parent-id="${lib.parentLangId}"
-                    title="Удалить">×</button>
-                `;
+      ${icon}
+      <span>${lib.name}</span>
+      <button class="chip-expand" data-lib-id="${lib.id}" data-parent-id="${lib.parentLangId}" title="Добавить комментарий">💬</button>
+      <button class="chip-remove" data-lib-id="${lib.id}" data-parent-id="${lib.parentLangId}" title="Удалить">×</button>
+    `;
 
                 if (lib.comment) {
-                    const comment = document.createElement('div');
-                    comment.className = 'chip-comment';
-                    comment.textContent = lib.comment;
-                    chip.appendChild(comment);
+                    const commentDiv = document.createElement('div');
+                    commentDiv.className = 'chip-comment';
+                    commentDiv.textContent = lib.comment;
+                    chip.appendChild(commentDiv);
                 }
 
                 chipsContainer.appendChild(chip);
@@ -710,8 +712,79 @@
         function navigateCarousel(type, direction) {
             const state = carouselState[type];
             const newPage = state.page + direction;
-            if (newPage >= 0 && newPage < state.total) { state.page = newPage; updateCarouselPosition(type); }
+            if (newPage >= 0 && newPage < state.total) {
+                state.page = newPage;
+                updateCarouselPosition(type);
+            }
         }
+
+        function handleCommentClick(btn, type, id, parentId = null) {
+            const chip = btn.closest('.chip');
+            const existingInput = chip.querySelector('.chip-comment-input');
+            const existingCommentText = chip.querySelector('.chip-comment');
+
+            if (existingInput) {
+                existingInput.remove();
+                return;
+            }
+
+            let currentVal = '';
+            if (type === 'lang') {
+                const lang = blob.backend.languages.find(l => l.id === id);
+                if (lang) currentVal = lang.comment || '';
+            } else {
+                const lang = blob.backend.languages.find(l => l.id === parentId);
+                const lib = lang?.libraries?.find(l => l.id === id);
+                if (lib) currentVal = lib.comment || '';
+            }
+
+            if (existingCommentText) {
+                existingCommentText.remove();
+            }
+
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.className = 'chip-comment-input';
+            input.placeholder = 'Комментарий...';
+            input.value = currentVal;
+
+            input.addEventListener('input', () => {
+                if (type === 'lang') {
+                    const lang = blob.backend.languages.find(l => l.id === id);
+                    if (lang) lang.comment = input.value;
+                } else {
+                    const lang = blob.backend.languages.find(l => l.id === parentId);
+                    const lib = lang?.libraries?.find(l => l.id === id);
+                    if (lib) lib.comment = input.value;
+                }
+                debouncedChange();
+            });
+
+            input.addEventListener('blur', () => {
+                setTimeout(() => {
+                    if (!input.value.trim()) {
+                        input.remove();
+                        if (type === 'lang') renderSelectedLanguages();
+                        else renderSelectedLibraries();
+                    } else {
+                        const commentDiv = document.createElement('div');
+                        commentDiv.className = 'chip-comment';
+                        commentDiv.textContent = input.value;
+                        input.replaceWith(commentDiv);
+                    }
+                }, 100);
+            });
+
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    input.blur();
+                }
+            });
+
+            chip.appendChild(input);
+            input.focus();
+        }
+
         app.addEventListener('click', (e) => {
             const target = e.target;
 
@@ -747,49 +820,7 @@
                 blob.backend.description = e.target.value;
                 debouncedChange();
             }
-
-            if (e.target.classList.contains('chip-comment-input')) {
-                const btn = e.target.previousElementSibling || e.target.parentElement.querySelector('.chip-expand');
-                if (btn?.dataset.langId) {
-                    const lang = blob.backend.languages.find(l => l.id === btn.dataset.langId);
-                    if (lang) lang.comment = e.target.value;
-                } else if (btn?.dataset.libId) {
-                    const lang = blob.backend.languages.find(l => l.id === btn.dataset.parentId);
-                    const lib = lang?.libraries?.find(l => l.id === btn.dataset.libId);
-                    if (lib) lib.comment = e.target.value;
-                }
-                debouncedChange();
-            }
         });
-
-        function handleCommentClick(btn, type, id, parentId = null) {
-            const chip = btn.closest('.chip');
-            const existingInput = chip.querySelector('.chip-comment-input');
-
-            if (existingInput) {
-                existingInput.remove();
-                return;
-            }
-
-            const input = document.createElement('input');
-            input.type = 'text';
-            input.className = 'chip-comment-input';
-            input.placeholder = 'Комментарий...';
-
-            let currentVal = '';
-            if (type === 'lang') {
-                const lang = blob.backend.languages.find(l => l.id === id);
-                if (lang) currentVal = lang.comment || '';
-            } else {
-                const lang = blob.backend.languages.find(l => l.id === parentId);
-                const lib = lang?.libraries?.find(l => l.id === id);
-                if (lib) currentVal = lib.comment || '';
-            }
-
-            input.value = currentVal;
-            chip.appendChild(input);
-            input.focus();
-        }
 
         function recompute() {
             const fieldConfig = manifest.fields?.backend || {};
@@ -816,13 +847,13 @@
 
                 selectedLangs.forEach(lang => {
                     if (lang.comment) {
-                        contextParts.push(` ${lang.name}: ${lang.comment}`);
+                        contextParts.push(`  ${lang.name}: ${lang.comment}`);
                     }
                     if (lang.libraries && lang.libraries.length > 0) {
                         const libNames = lang.libraries.map(lib => {
                             return lib.comment ? `${lib.name} (${lib.comment})` : lib.name;
                         }).join(', ');
-                        contextParts.push(` Библиотеки ${lang.name}: ${libNames}`);
+                        contextParts.push(`  Библиотеки ${lang.name}: ${libNames}`);
                     }
                 });
             } else {
