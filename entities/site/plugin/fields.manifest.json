@@ -1,0 +1,89 @@
+{
+    "id": "setting@fields",
+    "type": "setting",
+    "author": "bulatik205",
+    "name": "Модель данных",
+    "description": "Визуальный редактор схемы базы данных: базы, таблицы и поля",
+    "version": "1.0.0",
+    "entry": "fields.html",
+    "ui": {
+        "mode": "default",
+        "title": "Модель данных",
+        "cardDescription": "Структура базы данных: таблицы и поля"
+    },
+    "dataSchema": {
+        "type": "object",
+        "properties": {
+            "databases": {
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "id": {
+                            "type": "string"
+                        },
+                        "name": {
+                            "type": "string"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "tables": {
+                            "type": "array",
+                            "items": {
+                                "type": "object",
+                                "properties": {
+                                    "id": {
+                                        "type": "string"
+                                    },
+                                    "name": {
+                                        "type": "string"
+                                    },
+                                    "description": {
+                                        "type": "string"
+                                    },
+                                    "fields": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "object",
+                                            "properties": {
+                                                "id": {
+                                                    "type": "string"
+                                                },
+                                                "name": {
+                                                    "type": "string"
+                                                },
+                                                "type": {
+                                                    "type": "string"
+                                                },
+                                                "size": {
+                                                    "type": "string"
+                                                },
+                                                "default": {
+                                                    "type": "string"
+                                                },
+                                                "nullable": {
+                                                    "type": "boolean"
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "fields": {
+        "databases": {
+            "require": false,
+            "label": "Базы данных",
+            "description": "Создайте базы данных, таблицы и опишите поля каждой таблицы"
+        }
+    },
+    "extract": {
+        "mode": "plugin"
+    }
+}
