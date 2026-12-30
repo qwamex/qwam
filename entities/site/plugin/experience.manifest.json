@@ -1,0 +1,60 @@
+{
+    "id": "setting@experience",
+    "type": "setting",
+    "author": "bulatik205",
+    "name": "Персоны и сценарии",
+    "description": "Описание целевой аудитории, ролей пользователей и их ключевых действий в продукте.",
+    "version": "1.0.0",
+    "entry": "experience.html",
+    "ui": {
+        "mode": "default",
+        "title": "Персоны",
+        "cardDescription": "Кто пользуется продуктом и какие задачи решает"
+    },
+    "dataSchema": {
+        "type": "object",
+        "properties": {
+            "personas": {
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "required": [
+                        "name",
+                        "role"
+                    ],
+                    "properties": {
+                        "id": {
+                            "type": "string"
+                        },
+                        "name": {
+                            "type": "string"
+                        },
+                        "role": {
+                            "type": "string"
+                        },
+                        "goals": {
+                            "type": "string"
+                        },
+                        "painPoints": {
+                            "type": "string"
+                        },
+                        "scenarios": {
+                            "type": "string"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "fields": {
+        "personas": {
+            "require": false,
+            "label": "Список персон",
+            "description": "Добавьте основных пользователей и опишите их цели, боли и типичные сценарии использования",
+            "placeholder": "Менеджер: хочет быстро выгружать отчеты..."
+        }
+    },
+    "extract": {
+        "mode": "plugin"
+    }
+}
