@@ -1,0 +1,112 @@
+{
+    "id": "stack@structure",
+    "type": "structure",
+    "name": "Структура",
+    "description": "Архитектурные подходы к организации кода в проекте",
+    "itemsLabel": "архитектуры",
+    "layout": "cards-1x1",
+    "items": [
+        {
+            "id": "clean-architecture",
+            "name": "Clean Architecture",
+            "description": "Архитектурный подход Роберта Мартина, разделяющий приложение на концентрические слои. Бизнес-логика изолирована от фреймворков, UI и баз данных. Зависимости направлены внутрь — к самой стабильной части.",
+            "bestFor": [
+                "Enterprise",
+                "Долгосрочные проекты",
+                "Большие команды"
+            ],
+            "layers": [
+                "Entities",
+                "Use Cases",
+                "Interface Adapters",
+                "Frameworks & Drivers"
+            ],
+            "diagram": "stack/diagrams/clean-architecture.svg"
+        },
+        {
+            "id": "mvc",
+            "name": "MVC",
+            "description": "Классическая модель Model-View-Controller. Разделяет данные (Model), интерфейс (View) и логику управления (Controller). Простая и понятная, подходит для большинства веб-приложений.",
+            "bestFor": [
+                "Веб-приложения",
+                "Быстрый старт",
+                "Небольшие команды"
+            ],
+            "layers": [
+                "Model",
+                "View",
+                "Controller"
+            ],
+            "diagram": "stack/diagrams/mvc.svg"
+        },
+        {
+            "id": "hexagonal",
+            "name": "Hexagonal (Ports & Adapters)",
+            "description": "Архитектура Алистера Коберна. Ядро приложения окружено портами (интерфейсами), а адаптеры реализуют эти порты для конкретных технологий. Позволяет легко менять БД, API или UI без изменения бизнес-логики.",
+            "bestFor": [
+                "Сложная бизнес-логика",
+                "Множество интеграций",
+                "Тестируемость"
+            ],
+            "layers": [
+                "Domain Core",
+                "Ports",
+                "Adapters",
+                "Infrastructure"
+            ],
+            "diagram": "stack/diagrams/hexagonal.svg"
+        },
+        {
+            "id": "feature-sliced",
+            "name": "Feature-Sliced Design",
+            "description": "Архитектура для фронтенда, группирующая код по фичам продукта. Каждый слой отвечает за свою абстракцию: от общих утилит (shared) до конкретных страниц (app). Упрощает навигацию и масштабирование.",
+            "bestFor": [
+                "React / Vue",
+                "Крупные SPA",
+                "Командная разработка"
+            ],
+            "layers": [
+                "app",
+                "processes",
+                "widgets",
+                "features",
+                "entities",
+                "shared"
+            ],
+            "diagram": "stack/diagrams/feature-sliced.svg"
+        },
+        {
+            "id": "layered",
+            "name": "Layered (3-Tier)",
+            "description": "Трёхуровневая архитектура: Presentation (UI), Business Logic (Service) и Data Access (Repository). Каждый слой работает только с соседним. Простая и понятная, основа многих enterprise-решений.",
+            "bestFor": [
+                "Enterprise",
+                "CRUD-приложения",
+                "Классический бэкенд"
+            ],
+            "layers": [
+                "Presentation",
+                "Business Logic",
+                "Data Access"
+            ],
+            "diagram": "stack/diagrams/layered.svg"
+        },
+        {
+            "id": "microservices",
+            "name": "Microservices",
+            "description": "Распределённая архитектура, где приложение состоит из небольших независимых сервисов. Каждый сервис отвечает за свою бизнес-область, имеет свою БД и общается через API или сообщения. Масштабируется горизонтально.",
+            "bestFor": [
+                "Высоконагруженные системы",
+                "Большие команды",
+                "Независимый деплой"
+            ],
+            "layers": [
+                "API Gateway",
+                "Services",
+                "Message Broker",
+                "Databases"
+            ],
+            "diagram": "stack/diagrams/microservices.svg"
+        }
+    ]
+}
