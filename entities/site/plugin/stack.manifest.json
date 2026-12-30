@@ -24,7 +24,7 @@
                 "type": "object"
             },
             "database": {
-                "type": "string"
+                "type": "object"
             },
             "structure": {
                 "type": "string"
@@ -57,6 +57,8 @@
         "database": {
             "require": false,
             "label": "База данных",
+            "type": "structured-stack",
+            "catalogRef": "stack/database.json",
             "description": "Опишите СУБД и способ работы с ней: PostgreSQL, MySQL и прочие",
             "placeholder": "PostgreSQL + Prisma ORM"
         },
