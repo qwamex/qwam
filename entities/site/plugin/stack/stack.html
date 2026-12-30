@@ -140,6 +140,45 @@
             margin-left: 4px;
         }
 
+        .theme-toggle-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 18px;
+            margin-bottom: 16px;
+            border-radius: 12px;
+            background: rgba(131, 166, 206, 0.08);
+            border: 1px solid var(--border);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .theme-toggle-row:hover {
+            background: rgba(131, 166, 206, 0.14);
+        }
+
+        .theme-toggle-row input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--accent-strong);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .theme-toggle-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--fg);
+            cursor: pointer;
+        }
+
+        .theme-toggle-hint {
+            font-size: 12px;
+            color: var(--fg);
+            opacity: 0.65;
+            margin-top: 2px;
+        }
+
         .carousel {
             position: relative;
             margin-bottom: 24px;
@@ -269,6 +308,166 @@
             cursor: not-allowed;
         }
 
+        .palette-carousel .carousel-page {
+            grid-template-columns: 1fr;
+            padding: 0;
+        }
+
+        .palette-card {
+            width: 100%;
+            border-radius: 16px;
+            border: 2px solid var(--border);
+            background: #fff;
+            padding: 24px;
+            cursor: pointer;
+            transition: all 0.25s;
+            position: relative;
+        }
+
+        .palette-card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 12px 32px rgba(13, 30, 76, 0.12);
+            transform: translateY(-2px);
+        }
+
+        .palette-card.is-selected {
+            border-color: var(--accent-strong);
+            background: rgba(196, 140, 179, 0.04);
+            box-shadow: 0 0 0 3px rgba(196, 140, 179, 0.18);
+        }
+
+        .palette-card.is-selected::before {
+            content: "✓";
+            position: absolute;
+            top: 14px;
+            right: 16px;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--accent-strong);
+            color: #fff;
+            font-size: 14px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .palette-card__name {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--fg);
+            margin-bottom: 8px;
+            line-height: 1.2;
+        }
+
+        .palette-card__desc {
+            font-size: 14px;
+            color: var(--fg);
+            opacity: 0.8;
+            line-height: 1.5;
+            margin-bottom: 16px;
+        }
+
+        .palette-card__best-for {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--fg);
+            opacity: 0.6;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .palette-card__tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 20px;
+        }
+
+        .palette-card__tag {
+            padding: 4px 10px;
+            border-radius: 12px;
+            background: rgba(131, 166, 206, 0.15);
+            color: var(--fg);
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .palette-colors {
+            display: flex;
+            align-items: center;
+            gap: 0;
+            padding: 8px 0;
+            flex-wrap: wrap;
+        }
+
+        .palette-color-oval {
+            width: 72px;
+            height: 48px;
+            border-radius: 999px;
+            margin-left: -14px;
+            cursor: pointer;
+            position: relative;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 2px solid #fff;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+        }
+
+        .palette-color-oval:first-child {
+            margin-left: 0;
+        }
+
+        .palette-color-oval:hover {
+            transform: translateY(-6px) scale(1.08);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            z-index: 10;
+        }
+
+        .palette-color-oval:active {
+            transform: translateY(-2px) scale(1.02);
+        }
+
+        .palette-color-oval .tooltip {
+            position: absolute;
+            bottom: calc(100% + 8px);
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--fg);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 8px;
+            border-radius: 6px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.15s;
+        }
+
+        .palette-color-oval .tooltip::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 4px solid transparent;
+            border-top-color: var(--fg);
+        }
+
+        .palette-color-oval:hover .tooltip {
+            opacity: 1;
+        }
+
+        .palette-color-oval.copied .tooltip {
+            background: #0B5D3B;
+        }
+
+        .palette-color-oval.copied .tooltip::after {
+            border-top-color: #0B5D3B;
+        }
+
         .chips-container {
             display: flex;
             flex-wrap: wrap;
@@ -288,7 +487,6 @@
             font-weight: 500;
             position: relative;
             transition: all 0.2s;
-            flex-wrap: wrap;
         }
 
         .chip:hover {
@@ -321,7 +519,6 @@
             background: rgba(162, 31, 69, 0.15);
             color: #A21F45;
             font-size: 14px;
-            line-height: 1;
             cursor: pointer;
             display: flex;
             align-items: center;
@@ -510,14 +707,22 @@
             .card-1x1 {
                 grid-template-columns: 1fr;
             }
+
+            .carousel-page {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .palette-color-oval {
+                width: 56px;
+                height: 38px;
+                margin-left: -10px;
+            }
         }
     </style>
 </head>
 
 <body>
-
     <div id="app"></div>
-
     <script>
         const app = document.getElementById('app');
         let manifest = {};
@@ -527,9 +732,7 @@
         let initialized = false;
         let debounceTimer = null;
 
-        function send(msg) {
-            parent.postMessage(msg, '*');
-        }
+        function send(msg) { parent.postMessage(msg, '*'); }
 
         async function loadCatalog(catalogRef) {
             try {
@@ -550,7 +753,8 @@
                     if (!carouselState[key]) {
                         carouselState[key] = {
                             items: { page: 0, total: 0 },
-                            libs: { page: 0, total: 0 }
+                            libs: { page: 0, total: 0 },
+                            palette: { page: 0, total: 0 }
                         };
                     }
                 }
@@ -566,18 +770,29 @@
             }
         }
 
+        function initBlobForSection(sectionKey, catalog) {
+            if (!blob[sectionKey]) {
+                if (catalog.layout === 'cards-1x1') {
+                    blob[sectionKey] = { selected: [] };
+                } else if (catalog.layout === 'palette-cards') {
+                    blob[sectionKey] = { selected: [], themeToggle: true };
+                } else {
+                    blob[sectionKey] = { description: '', items: [] };
+                }
+            }
+            if (catalog.layout === 'palette-cards' && blob[sectionKey].themeToggle === undefined) {
+                blob[sectionKey].themeToggle = true;
+            }
+        }
+
         function render() {
             app.innerHTML = '';
             const fields = manifest.fields || {};
-
             for (const [sectionKey, config] of Object.entries(fields)) {
                 if (!config.catalogRef) continue;
                 const catalog = catalogs[sectionKey];
                 if (!catalog) continue;
-
-                if (!blob[sectionKey]) {
-                    blob[sectionKey] = catalog.layout === 'cards-1x1' ? { selected: [] } : { description: '', items: [] };
-                }
+                initBlobForSection(sectionKey, catalog);
 
                 const section = document.createElement('div');
                 section.className = 'section is-collapsed';
@@ -585,14 +800,19 @@
 
                 if (catalog.layout === 'cards-1x1') {
                     section.innerHTML = renderCards1x1Section(sectionKey, config, catalog);
+                } else if (catalog.layout === 'palette-cards') {
+                    section.innerHTML = renderPaletteSection(sectionKey, config, catalog);
                 } else {
                     section.innerHTML = renderStandardSection(sectionKey, config, catalog);
                 }
-
                 app.appendChild(section);
 
                 if (catalog.layout === 'cards-1x1') {
                     renderSelectedCards1x1(sectionKey, catalog);
+                } else if (catalog.layout === 'palette-cards') {
+                    renderThemeToggle(sectionKey);
+                    renderPaletteCards(sectionKey, catalog);
+                    renderSelectedPalettes(sectionKey, catalog);
                 } else {
                     renderItemsCarousel(sectionKey, catalog);
                     renderSelectedItems(sectionKey, catalog);
@@ -639,8 +859,7 @@
         </div>
       </div>
       <div id="selected-${sectionKey}-libs"></div>
-    </div>
-  `;
+    </div>`;
         }
 
         function renderCards1x1Section(sectionKey, config, catalog) {
@@ -655,28 +874,192 @@
     <div class="section-content">
       <div class="cards-1x1-grid" id="${sectionKey}-cards-grid"></div>
       <div id="selected-${sectionKey}"></div>
-    </div>
-  `;
+    </div>`;
+        }
+
+        function renderPaletteSection(sectionKey, config, catalog) {
+            return `
+    <button class="section-header" type="button">
+      <div class="section-title-group">
+        <div class="section-title">${config.label || sectionKey}</div>
+        <div class="section-desc">${config.description || ''}</div>
+      </div>
+      <div class="toggle-icon">▼</div>
+    </button>
+    <div class="section-content">
+      <div id="${sectionKey}-theme-toggle-container"></div>
+      <div class="carousel palette-carousel" id="${sectionKey}-palette-carousel">
+        <div class="carousel-label">Выберите палитры</div>
+        <div class="carousel-viewport">
+          <div class="carousel-track" id="${sectionKey}-palette-track"></div>
+        </div>
+        <div class="carousel-controls">
+          <button class="carousel-btn" id="${sectionKey}-palette-prev" type="button">←</button>
+          <button class="carousel-btn" id="${sectionKey}-palette-next" type="button">→</button>
+        </div>
+      </div>
+      <div id="selected-${sectionKey}"></div>
+    </div>`;
+        }
+
+        function renderThemeToggle(sectionKey) {
+            const container = document.getElementById(`${sectionKey}-theme-toggle-container`);
+            if (!container) return;
+            const checked = blob[sectionKey]?.themeToggle !== false;
+            container.innerHTML = `
+    <label class="theme-toggle-row" for="${sectionKey}-theme-toggle">
+      <input type="checkbox" id="${sectionKey}-theme-toggle" ${checked ? 'checked' : ''} />
+      <div>
+        <div class="theme-toggle-label">Закладывать смену тем в стили изначально</div>
+        <div class="theme-toggle-hint">Светлая / тёмная тема, системная тема, кастомные темы</div>
+      </div>
+    </label>`;
+            const cb = document.getElementById(`${sectionKey}-theme-toggle`);
+            cb.addEventListener('change', () => {
+                blob[sectionKey].themeToggle = cb.checked;
+                debouncedChange();
+            });
+        }
+
+        function renderPaletteCards(sectionKey, catalog) {
+            const track = document.getElementById(`${sectionKey}-palette-track`);
+            if (!track) return;
+            const items = catalog.items || [];
+            const itemsPerPage = 1;
+            const totalPages = Math.ceil(items.length / itemsPerPage);
+            carouselState[sectionKey].palette.total = totalPages;
+            track.innerHTML = '';
+            const selectedIds = (blob[sectionKey]?.selected || []).map(s => s.id);
+
+            for (let page = 0; page < totalPages; page++) {
+                const pageEl = document.createElement('div');
+                pageEl.className = 'carousel-page';
+                const start = page * itemsPerPage;
+                const end = Math.min(start + itemsPerPage, items.length);
+                for (let i = start; i < end; i++) {
+                    const item = items[i];
+                    const isSelected = selectedIds.includes(item.id);
+                    const card = document.createElement('div');
+                    card.className = `palette-card${isSelected ? ' is-selected' : ''}`;
+                    card.dataset.itemId = item.id;
+
+                    const tagsHtml = (item.bestFor || []).map(t => `<span class="palette-card__tag">${t}</span>`).join('');
+                    const colorsHtml = (item.colors || []).map(c => `
+        <div class="palette-color-oval" style="background: ${c.hex}" data-hex="${c.hex}" data-name="${c.name}">
+          <div class="tooltip">${c.name}<br/>${c.hex}</div>
+        </div>
+      `).join('');
+
+                    card.innerHTML = `
+        <div class="palette-card__name">${item.name}</div>
+        <div class="palette-card__desc">${item.description}</div>
+        <div class="palette-card__best-for">Лучше подходит для</div>
+        <div class="palette-card__tags">${tagsHtml}</div>
+        <div class="palette-colors">${colorsHtml}</div>
+      `;
+
+                    card.addEventListener('click', (e) => {
+                        if (e.target.closest('.palette-color-oval')) return;
+                        togglePalette(sectionKey, item.id);
+                    });
+
+                    card.querySelectorAll('.palette-color-oval').forEach(oval => {
+                        oval.addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            copyColor(oval.dataset.hex, oval);
+                        });
+                    });
+
+                    pageEl.appendChild(card);
+                }
+                track.appendChild(pageEl);
+            }
+            updateCarouselPosition(sectionKey, 'palette');
+        }
+
+        async function copyColor(hex, ovalEl) {
+            try {
+                await navigator.clipboard.writeText(hex);
+                ovalEl.classList.add('copied');
+                const tooltip = ovalEl.querySelector('.tooltip');
+                if (tooltip) tooltip.innerHTML = `Скопировано!<br/>${hex}`;
+                setTimeout(() => {
+                    ovalEl.classList.remove('copied');
+                    if (tooltip) tooltip.innerHTML = `${ovalEl.dataset.name}<br/>${hex}`;
+                }, 1200);
+            } catch (err) {
+                console.error('Copy failed:', err);
+            }
+        }
+
+        function renderSelectedPalettes(sectionKey, catalog) {
+            const container = document.getElementById(`selected-${sectionKey}`);
+            if (!container) return;
+            const selected = blob[sectionKey]?.selected || [];
+            if (selected.length === 0) {
+                container.innerHTML = '<div class="empty-state">Выберите палитру из списка выше</div>';
+                return;
+            }
+            container.innerHTML = `<div class="chips-container" id="${sectionKey}-chips"></div>`;
+            const chipsContainer = document.getElementById(`${sectionKey}-chips`);
+            selected.forEach(sel => {
+                const item = catalog.items.find(i => i.id === sel.id);
+                if (!item) return;
+                const chip = document.createElement('div');
+                chip.className = 'chip';
+                const miniColors = (item.colors || []).slice(0, 3).map(c =>
+                    `<div style="width:14px;height:14px;border-radius:50%;background:${c.hex};border:1px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,0.15)"></div>`
+                ).join('');
+                chip.innerHTML = `
+      <div style="display:flex;gap:2px;align-items:center">${miniColors}</div>
+      <span>${item.name}</span>
+      <button class="chip-expand" data-section="${sectionKey}" data-item-id="${sel.id}" title="Комментарий">💬</button>
+      <button class="chip-remove" data-section="${sectionKey}" data-item-id="${sel.id}" title="Удалить">×</button>
+    `;
+                if (sel.comment) {
+                    const commentDiv = document.createElement('div');
+                    commentDiv.className = 'chip-comment';
+                    commentDiv.textContent = sel.comment;
+                    chip.appendChild(commentDiv);
+                }
+                chipsContainer.appendChild(chip);
+            });
+        }
+
+        function togglePalette(sectionKey, itemId) {
+            if (!blob[sectionKey]) blob[sectionKey] = { selected: [], themeToggle: true };
+            const catalog = catalogs[sectionKey];
+            if (!catalog) return;
+            const selected = blob[sectionKey].selected || [];
+            const idx = selected.findIndex(s => s.id === itemId);
+            if (idx >= 0) {
+                selected.splice(idx, 1);
+            } else {
+                const itemData = catalog.items.find(i => i.id === itemId);
+                if (itemData) {
+                    selected.push({ id: itemId, name: itemData.name, comment: '' });
+                }
+            }
+            blob[sectionKey].selected = selected;
+            renderPaletteCards(sectionKey, catalog);
+            renderSelectedPalettes(sectionKey, catalog);
+            debouncedChange();
         }
 
         function renderSelectedCards1x1(sectionKey, catalog) {
             const grid = document.getElementById(`${sectionKey}-cards-grid`);
             const selectedContainer = document.getElementById(`selected-${sectionKey}`);
             if (!grid || !selectedContainer) return;
-
             const items = catalog.items || [];
             const selectedIds = (blob[sectionKey]?.selected || []).map(s => s.id);
-
             grid.innerHTML = '';
             items.forEach(item => {
                 const isSelected = selectedIds.includes(item.id);
                 const card = document.createElement('div');
                 card.className = `card-1x1${isSelected ? ' is-selected' : ''}`;
                 card.dataset.itemId = item.id;
-
                 const tagsHtml = (item.bestFor || []).map(t => `<span class="card-1x1__tag">${t}</span>`).join('');
                 const layersHtml = (item.layers || []).map(l => `<li class="card-1x1__layer">${l}</li>`).join('');
-
                 card.innerHTML = `
       <div class="card-1x1__visual">
         <img class="card-1x1__diagram" src="/shared-assets/${item.diagram}" alt="${item.name}" />
@@ -686,48 +1069,35 @@
         <div class="card-1x1__desc">${item.description}</div>
         <div class="card-1x1__tags">${tagsHtml}</div>
         ${layersHtml ? `<ul class="card-1x1__layers">${layersHtml}</ul>` : ''}
-      </div>
-    `;
-
+      </div>`;
                 card.addEventListener('click', () => toggleCard1x1(sectionKey, item.id));
                 grid.appendChild(card);
             });
-
             renderSelectedChips1x1(sectionKey, catalog);
         }
 
         function renderSelectedChips1x1(sectionKey, catalog) {
             const container = document.getElementById(`selected-${sectionKey}`);
             if (!container) return;
-
             const selected = blob[sectionKey]?.selected || [];
-            if (selected.length === 0) {
-                container.innerHTML = '';
-                return;
-            }
-
+            if (selected.length === 0) { container.innerHTML = ''; return; }
             container.innerHTML = `<div class="chips-container" id="${sectionKey}-chips"></div>`;
             const chipsContainer = document.getElementById(`${sectionKey}-chips`);
-
             selected.forEach(sel => {
                 const item = catalog.items.find(i => i.id === sel.id);
                 if (!item) return;
-
                 const chip = document.createElement('div');
                 chip.className = 'chip';
                 chip.innerHTML = `
       <span>${item.name}</span>
       <button class="chip-expand" data-section="${sectionKey}" data-item-id="${sel.id}" title="Комментарий">💬</button>
-      <button class="chip-remove" data-section="${sectionKey}" data-item-id="${sel.id}" title="Удалить">×</button>
-    `;
-
+      <button class="chip-remove" data-section="${sectionKey}" data-item-id="${sel.id}" title="Удалить">×</button>`;
                 if (sel.comment) {
                     const commentDiv = document.createElement('div');
                     commentDiv.className = 'chip-comment';
                     commentDiv.textContent = sel.comment;
                     chip.appendChild(commentDiv);
                 }
-
                 chipsContainer.appendChild(chip);
             });
         }
@@ -736,23 +1106,13 @@
             if (!blob[sectionKey]) blob[sectionKey] = { selected: [] };
             const catalog = catalogs[sectionKey];
             if (!catalog) return;
-
             const selected = blob[sectionKey].selected || [];
             const idx = selected.findIndex(s => s.id === itemId);
-
-            if (idx >= 0) {
-                selected.splice(idx, 1);
-            } else {
+            if (idx >= 0) { selected.splice(idx, 1); }
+            else {
                 const itemData = catalog.items.find(i => i.id === itemId);
-                if (itemData) {
-                    selected.push({
-                        id: itemId,
-                        name: itemData.name,
-                        comment: ''
-                    });
-                }
+                if (itemData) selected.push({ id: itemId, name: itemData.name, comment: '' });
             }
-
             blob[sectionKey].selected = selected;
             renderSelectedCards1x1(sectionKey, catalog);
             debouncedChange();
@@ -761,42 +1121,31 @@
         function renderItemsCarousel(sectionKey, catalog) {
             const track = document.getElementById(`${sectionKey}-items-track`);
             if (!track) return;
-
             const items = catalog.items || [];
             const itemsPerPage = 9;
             const totalPages = Math.ceil(items.length / itemsPerPage);
             carouselState[sectionKey].items.total = totalPages;
-
             track.innerHTML = '';
-
             for (let page = 0; page < totalPages; page++) {
                 const pageEl = document.createElement('div');
                 pageEl.className = 'carousel-page';
-
                 const start = page * itemsPerPage;
                 const end = Math.min(start + itemsPerPage, items.length);
-
                 const blobItems = blob[sectionKey]?.items || [];
-
                 for (let i = start; i < end; i++) {
                     const item = items[i];
                     const isSelected = blobItems.some(bi => bi.id === item.id);
-
                     const itemEl = document.createElement('div');
                     itemEl.className = `carousel-item${isSelected ? ' selected' : ''}`;
-
                     const icon = item.icon
                         ? `<img src="${item.icon}" alt="${item.name}" />`
                         : `<div class="carousel-item-icon-placeholder" style="background: ${item.color}">${item.name.charAt(0)}</div>`;
-
                     itemEl.innerHTML = `${icon}<div class="carousel-item-name">${item.name}</div>`;
                     itemEl.addEventListener('click', () => toggleItem(sectionKey, item.id));
                     pageEl.appendChild(itemEl);
                 }
-
                 track.appendChild(pageEl);
             }
-
             updateCarouselPosition(sectionKey, 'items');
         }
 
@@ -804,100 +1153,68 @@
             const carousel = document.getElementById(`${sectionKey}-libs-carousel`);
             const track = document.getElementById(`${sectionKey}-libs-track`);
             if (!carousel || !track) return;
-
             const blobItems = blob[sectionKey]?.items || [];
-            if (blobItems.length === 0) {
-                carousel.style.display = 'none';
-                return;
-            }
-
+            if (blobItems.length === 0) { carousel.style.display = 'none'; return; }
             carousel.style.display = 'block';
-
             const allLibs = [];
             blobItems.forEach(blobItem => {
                 const catalogItem = catalog.items.find(i => i.id === blobItem.id);
                 if (catalogItem && catalogItem.libraries) {
-                    catalogItem.libraries.forEach(lib => {
-                        allLibs.push({ ...lib, parentId: blobItem.id });
-                    });
+                    catalogItem.libraries.forEach(lib => { allLibs.push({ ...lib, parentId: blobItem.id }); });
                 }
             });
-
             const itemsPerPage = 9;
             const totalPages = Math.ceil(allLibs.length / itemsPerPage);
             carouselState[sectionKey].libs.total = totalPages;
-
             track.innerHTML = '';
-
             for (let page = 0; page < totalPages; page++) {
                 const pageEl = document.createElement('div');
                 pageEl.className = 'carousel-page';
-
                 const start = page * itemsPerPage;
                 const end = Math.min(start + itemsPerPage, allLibs.length);
-
                 for (let i = start; i < end; i++) {
                     const lib = allLibs[i];
                     const blobItem = blobItems.find(bi => bi.id === lib.parentId);
                     const isSelected = blobItem?.libraries?.some(l => l.id === lib.id);
-
                     const itemEl = document.createElement('div');
                     itemEl.className = `carousel-item${isSelected ? ' selected' : ''}`;
-
                     const icon = lib.icon
                         ? `<img src="${lib.icon}" alt="${lib.name}" />`
                         : `<div class="carousel-item-icon-placeholder" style="background: ${lib.color}">${lib.name.charAt(0)}</div>`;
-
                     itemEl.innerHTML = `${icon}<div class="carousel-item-name">${lib.name}</div>`;
                     itemEl.addEventListener('click', () => toggleLib(sectionKey, lib.parentId, lib.id));
                     pageEl.appendChild(itemEl);
                 }
-
                 track.appendChild(pageEl);
             }
-
             updateCarouselPosition(sectionKey, 'libs');
         }
 
         function renderSelectedItems(sectionKey, catalog) {
             const container = document.getElementById(`selected-${sectionKey}`);
             if (!container) return;
-
             const blobItems = blob[sectionKey]?.items || [];
-
-            if (blobItems.length === 0) {
-                container.innerHTML = '<div class="empty-state">Выберите из списка выше</div>';
-                return;
-            }
-
+            if (blobItems.length === 0) { container.innerHTML = '<div class="empty-state">Выберите из списка выше</div>'; return; }
             container.innerHTML = `<div class="chips-container" id="${sectionKey}-chips"></div>`;
             const chipsContainer = document.getElementById(`${sectionKey}-chips`);
-
             blobItems.forEach(blobItem => {
                 const catalogItem = catalog.items.find(i => i.id === blobItem.id);
                 if (!catalogItem) return;
-
                 const chip = document.createElement('div');
                 chip.className = 'chip';
-
                 const icon = catalogItem.icon
                     ? `<img src="${catalogItem.icon}" alt="${catalogItem.name}" />`
                     : `<div class="chip-icon-placeholder" style="background: ${catalogItem.color}">${catalogItem.name.charAt(0)}</div>`;
-
                 chip.innerHTML = `
-      ${icon}
-      <span>${catalogItem.name}</span>
+      ${icon}<span>${catalogItem.name}</span>
       <button class="chip-expand" data-section="${sectionKey}" data-item-id="${blobItem.id}" title="Комментарий">💬</button>
-      <button class="chip-remove" data-section="${sectionKey}" data-item-id="${blobItem.id}" title="Удалить">×</button>
-    `;
-
+      <button class="chip-remove" data-section="${sectionKey}" data-item-id="${blobItem.id}" title="Удалить">×</button>`;
                 if (blobItem.comment) {
                     const commentDiv = document.createElement('div');
                     commentDiv.className = 'chip-comment';
                     commentDiv.textContent = blobItem.comment;
                     chip.appendChild(commentDiv);
                 }
-
                 chipsContainer.appendChild(chip);
             });
         }
@@ -905,52 +1222,34 @@
         function renderSelectedLibs(sectionKey, catalog) {
             const container = document.getElementById(`selected-${sectionKey}-libs`);
             if (!container) return;
-
             const blobItems = blob[sectionKey]?.items || [];
             const allSelectedLibs = [];
-
             blobItems.forEach(blobItem => {
-                (blobItem.libraries || []).forEach(lib => {
-                    allSelectedLibs.push({ ...lib, parentItemId: blobItem.id });
-                });
+                (blobItem.libraries || []).forEach(lib => { allSelectedLibs.push({ ...lib, parentItemId: blobItem.id }); });
             });
-
-            if (allSelectedLibs.length === 0) {
-                container.innerHTML = '';
-                return;
-            }
-
+            if (allSelectedLibs.length === 0) { container.innerHTML = ''; return; }
             container.innerHTML = `
     <div class="libraries-section">
       <div class="libraries-title">Выбранные библиотеки</div>
       <div class="chips-container" id="${sectionKey}-libs-chips"></div>
-    </div>
-  `;
-
+    </div>`;
             const chipsContainer = document.getElementById(`${sectionKey}-libs-chips`);
-
             allSelectedLibs.forEach(lib => {
                 const chip = document.createElement('div');
                 chip.className = 'chip';
-
                 const icon = lib.icon
                     ? `<img src="${lib.icon}" alt="${lib.name}" />`
                     : `<div class="chip-icon-placeholder" style="background: ${lib.color}">${lib.name.charAt(0)}</div>`;
-
                 chip.innerHTML = `
-      ${icon}
-      <span>${lib.name}</span>
+      ${icon}<span>${lib.name}</span>
       <button class="chip-expand" data-section="${sectionKey}" data-lib-id="${lib.id}" data-parent-id="${lib.parentItemId}" title="Комментарий">💬</button>
-      <button class="chip-remove" data-section="${sectionKey}" data-lib-id="${lib.id}" data-parent-id="${lib.parentItemId}" title="Удалить">×</button>
-    `;
-
+      <button class="chip-remove" data-section="${sectionKey}" data-lib-id="${lib.id}" data-parent-id="${lib.parentItemId}" title="Удалить">×</button>`;
                 if (lib.comment) {
                     const commentDiv = document.createElement('div');
                     commentDiv.className = 'chip-comment';
                     commentDiv.textContent = lib.comment;
                     chip.appendChild(commentDiv);
                 }
-
                 chipsContainer.appendChild(chip);
             });
         }
@@ -959,26 +1258,14 @@
             if (!blob[sectionKey]) blob[sectionKey] = { description: '', items: [] };
             const catalog = catalogs[sectionKey];
             if (!catalog) return;
-
             const items = blob[sectionKey].items || [];
             const idx = items.findIndex(i => i.id === itemId);
-
-            if (idx >= 0) {
-                items.splice(idx, 1);
-            } else {
+            if (idx >= 0) { items.splice(idx, 1); }
+            else {
                 const itemData = catalog.items.find(i => i.id === itemId);
-                if (itemData) {
-                    items.push({
-                        id: itemId,
-                        name: itemData.name,
-                        comment: '',
-                        libraries: []
-                    });
-                }
+                if (itemData) items.push({ id: itemId, name: itemData.name, comment: '', libraries: [] });
             }
-
             blob[sectionKey].items = items;
-
             renderItemsCarousel(sectionKey, catalog);
             renderSelectedItems(sectionKey, catalog);
             renderLibsCarousel(sectionKey, catalog);
@@ -990,30 +1277,17 @@
             if (!blob[sectionKey]) return;
             const catalog = catalogs[sectionKey];
             if (!catalog) return;
-
             const items = blob[sectionKey].items || [];
             const item = items.find(i => i.id === itemId);
             if (!item) return;
-
             if (!item.libraries) item.libraries = [];
-
             const idx = item.libraries.findIndex(l => l.id === libId);
-            if (idx >= 0) {
-                item.libraries.splice(idx, 1);
-            } else {
+            if (idx >= 0) { item.libraries.splice(idx, 1); }
+            else {
                 const itemData = catalog.items.find(i => i.id === itemId);
                 const libData = itemData?.libraries?.find(l => l.id === libId);
-                if (libData) {
-                    item.libraries.push({
-                        id: libId,
-                        name: libData.name,
-                        icon: libData.icon,
-                        color: libData.color,
-                        comment: ''
-                    });
-                }
+                if (libData) item.libraries.push({ id: libId, name: libData.name, icon: libData.icon, color: libData.color, comment: '' });
             }
-
             renderLibsCarousel(sectionKey, catalog);
             renderSelectedLibs(sectionKey, catalog);
             debouncedChange();
@@ -1024,10 +1298,8 @@
             const state = carouselState[sectionKey]?.[type];
             if (!track || !state) return;
             track.style.transform = `translateX(-${state.page * 100}%)`;
-
             const prevBtn = document.getElementById(`${sectionKey}-${type}-prev`);
             const nextBtn = document.getElementById(`${sectionKey}-${type}-next`);
-
             if (prevBtn) prevBtn.disabled = state.page === 0;
             if (nextBtn) nextBtn.disabled = state.page >= state.total - 1;
         }
@@ -1046,15 +1318,9 @@
             const chip = btn.closest('.chip');
             const existingInput = chip.querySelector('.chip-comment-input');
             const existingCommentText = chip.querySelector('.chip-comment');
-
-            if (existingInput) {
-                existingInput.remove();
-                return;
-            }
-
+            if (existingInput) { existingInput.remove(); return; }
             let currentVal = '';
             const items = blob[sectionKey]?.items || [];
-
             if (type === 'item') {
                 const item = items.find(i => i.id === id);
                 if (item) currentVal = item.comment || '';
@@ -1063,15 +1329,12 @@
                 const lib = item?.libraries?.find(l => l.id === id);
                 if (lib) currentVal = lib.comment || '';
             }
-
             if (existingCommentText) existingCommentText.remove();
-
             const input = document.createElement('input');
             input.type = 'text';
             input.className = 'chip-comment-input';
             input.placeholder = 'Комментарий...';
             input.value = currentVal;
-
             input.addEventListener('input', () => {
                 if (type === 'item') {
                     const item = items.find(i => i.id === id);
@@ -1083,14 +1346,13 @@
                 }
                 debouncedChange();
             });
-
             input.addEventListener('blur', () => {
                 setTimeout(() => {
                     const catalog = catalogs[sectionKey];
                     if (!input.value.trim()) {
                         input.remove();
-                        renderSelectedItems(sectionKey, catalog);
-                        renderSelectedLibs(sectionKey, catalog);
+                        if (catalog.layout === 'palette-cards') renderSelectedPalettes(sectionKey, catalog);
+                        else { renderSelectedItems(sectionKey, catalog); renderSelectedLibs(sectionKey, catalog); }
                     } else {
                         const commentDiv = document.createElement('div');
                         commentDiv.className = 'chip-comment';
@@ -1099,59 +1361,57 @@
                     }
                 }, 100);
             });
-
-            input.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter') input.blur();
-            });
-
+            input.addEventListener('keydown', (e) => { if (e.key === 'Enter') input.blur(); });
             chip.appendChild(input);
             input.focus();
         }
 
         app.addEventListener('click', (e) => {
             const target = e.target;
-
             if (target.matches('.section-header')) {
                 const section = target.closest('.section');
                 if (section) section.classList.toggle('is-collapsed');
                 return;
             }
-
             if (target.matches('.chip-remove[data-item-id]')) {
-                toggleItem(target.dataset.section, target.dataset.itemId);
+                const sectionKey = target.dataset.section;
+                const catalog = catalogs[sectionKey];
+                if (catalog?.layout === 'palette-cards') {
+                    togglePalette(sectionKey, target.dataset.itemId);
+                } else {
+                    toggleItem(sectionKey, target.dataset.itemId);
+                }
                 return;
             }
-
             if (target.matches('.chip-remove[data-lib-id]')) {
                 toggleLib(target.dataset.section, target.dataset.parentId, target.dataset.libId);
                 return;
             }
-
             if (target.matches('.chip-expand[data-item-id]')) {
                 handleCommentClick(target, target.dataset.section, 'item', target.dataset.itemId);
                 return;
             }
-
             if (target.matches('.chip-expand[data-lib-id]')) {
                 handleCommentClick(target, target.dataset.section, 'lib', target.dataset.libId, target.dataset.parentId);
                 return;
             }
-
             if (target.id && target.id.endsWith('-items-prev')) {
-                navigateCarousel(target.id.replace('-items-prev', ''), 'items', -1);
-                return;
+                navigateCarousel(target.id.replace('-items-prev', ''), 'items', -1); return;
             }
             if (target.id && target.id.endsWith('-items-next')) {
-                navigateCarousel(target.id.replace('-items-next', ''), 'items', 1);
-                return;
+                navigateCarousel(target.фйцццццid.replace('-items-next', ''), 'items', 1); return;
             }
             if (target.id && target.id.endsWith('-libs-prev')) {
-                navigateCarousel(target.id.replace('-libs-prev', ''), 'libs', -1);
-                return;
+                navigateCarousel(target.id.replace('-libs-prev', ''), 'libs', -1); return;
             }
             if (target.id && target.id.endsWith('-libs-next')) {
-                navigateCarousel(target.id.replace('-libs-next', ''), 'libs', 1);
-                return;
+                navigateCarousel(target.id.replace('-libs-next', ''), 'libs', 1); return;
+            }
+            if (target.id && target.id.endsWith('-palette-prev')) {
+                navigateCarousel(target.id.replace('-palette-prev', ''), 'palette', -1); return;
+            }
+            if (target.id && target.id.endsWith('-palette-next')) {
+                navigateCarousel(target.id.replace('-palette-next', ''), 'palette', 1); return;
             }
         });
 
@@ -1169,38 +1429,62 @@
             let total = 0;
             const missing = [];
             const contextParts = [];
-
             const fields = manifest.fields || {};
             for (const [sectionKey, config] of Object.entries(fields)) {
                 if (!config.catalogRef) continue;
                 const catalog = catalogs[sectionKey];
                 if (!catalog) continue;
-
                 total++;
                 const section = blob[sectionKey] || {};
-                const items = section.items || [];
 
+                if (catalog.layout === 'palette-cards') {
+                    const selected = section.selected || [];
+                    const themeToggle = section.themeToggle !== false;
+                    if (selected.length > 0 || themeToggle) {
+                        filled++;
+                        const parts = [];
+                        if (themeToggle) parts.push('смена тем: да');
+                        if (selected.length > 0) parts.push(`палитры: ${selected.map(s => s.name).join(', ')}`);
+                        contextParts.push(`${config.label} — ${parts.join('; ')}`);
+                        selected.forEach(sel => {
+                            if (sel.comment) contextParts.push(`  ${sel.name}: ${sel.comment}`);
+                        });
+                    } else if (config.require) {
+                        missing.push(sectionKey);
+                    }
+                    continue;
+                }
+
+                if (catalog.layout === 'cards-1x1') {
+                    const selected = section.selected || [];
+                    if (selected.length > 0) {
+                        filled++;
+                        contextParts.push(`${config.label}: ${selected.map(s => s.name).join(', ')}`);
+                        selected.forEach(sel => {
+                            if (sel.comment) contextParts.push(`  ${sel.name}: ${sel.comment}`);
+                        });
+                    } else if (config.require) {
+                        missing.push(sectionKey);
+                    }
+                    continue;
+                }
+
+                const items = section.items || [];
                 if (section.description?.trim()) {
                     filled++;
                     contextParts.push(`${config.label}: ${section.description.trim()}`);
                 } else if (config.require) {
                     missing.push(sectionKey);
                 }
-
                 if (items.length > 0) {
                     filled++;
                     total++;
                     const names = items.map(i => i.name).join(', ');
                     contextParts.push(`  ${config.label} — выбрано: ${names}`);
-
                     items.forEach(item => {
-                        if (item.comment) {
-                            contextParts.push(`    ${item.name}: ${item.comment}`);
-                        }
+                        if (item.comment) contextParts.push(`    ${item.name}: ${item.comment}`);
                         if (item.libraries && item.libraries.length > 0) {
-                            const libNames = item.libraries.map(lib => {
-                                return lib.comment ? `${lib.name} (${lib.comment})` : lib.name;
-                            }).join(', ');
+                            const libNames = item.libraries.map(lib => lib.comment ? `${lib.name} (${lib.comment})` : lib.name).join(', ');
                             contextParts.push(`    Библиотеки ${item.name}: ${libNames}`);
                         }
                     });
@@ -1208,9 +1492,7 @@
                     total++;
                 }
             }
-
             const valid = missing.length === 0 && filled > 0;
-
             send({
                 type: 'status',
                 status: { valid, filled, total, missing },
@@ -1221,7 +1503,6 @@
         function debouncedChange() {
             if (!initialized) return;
             if (debounceTimer) clearTimeout(debounceTimer);
-
             debounceTimer = setTimeout(() => {
                 send({ type: 'change', blob: { ...blob } });
                 recompute();
@@ -1231,7 +1512,6 @@
         window.addEventListener('message', async (e) => {
             const msg = e.data;
             if (!msg || typeof msg !== 'object') return;
-
             switch (msg.type) {
                 case 'init':
                     if (typeof msg.manifest === 'string') {
@@ -1239,21 +1519,16 @@
                     } else if (typeof msg.manifest === 'object') {
                         manifest = msg.manifest;
                     }
-
                     blob = msg.blob || {};
                     migrateBlob();
-
                     await loadAllCatalogs();
-
                     initialized = true;
                     render();
                     recompute();
-
                     setTimeout(() => {
                         send({ type: 'resize', height: document.body.scrollHeight + 40 });
                     }, 100);
                     break;
-
                 case 'theme-change':
                     const root = document.documentElement;
                     if (msg.theme) {
@@ -1262,11 +1537,9 @@
                         root.style.setProperty('--radius', msg.theme.radius || '14px');
                     }
                     break;
-
                 case 'request-status':
                     recompute();
                     break;
-
                 case 'reset':
                     blob = {};
                     render();
