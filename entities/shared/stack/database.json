@@ -1,0 +1,468 @@
+{
+    "id": "stack@database",
+    "type": "database",
+    "name": "Базы данных",
+    "description": "Системы управления базами данных и инструменты работы с ними",
+    "itemsLabel": "СУБД",
+    "items": [
+        {
+            "id": "postgresql",
+            "name": "PostgreSQL",
+            "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg",
+            "color": "#336791",
+            "description": "Мощная объектно-реляционная СУБД",
+            "libraries": [
+                {
+                    "id": "prisma",
+                    "name": "Prisma",
+                    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/prisma/prisma-original.svg",
+                    "color": "#2D3748",
+                    "description": "Next-generation ORM"
+                },
+                {
+                    "id": "typeorm",
+                    "name": "TypeORM",
+                    "icon": "",
+                    "color": "#FE0803",
+                    "description": "ORM для TypeScript и JavaScript"
+                },
+                {
+                    "id": "sequelize",
+                    "name": "Sequelize",
+                    "icon": "",
+                    "color": "#52B0E7",
+                    "description": "ORM для Node.js"
+                },
+                {
+                    "id": "gorm",
+                    "name": "GORM",
+                    "icon": "",
+                    "color": "#00ADD8",
+                    "description": "ORM библиотека для Go"
+                },
+                {
+                    "id": "sqlx",
+                    "name": "sqlx",
+                    "icon": "",
+                    "color": "#336791",
+                    "description": "Расширения для database/sql"
+                },
+                {
+                    "id": "pgx",
+                    "name": "pgx",
+                    "icon": "",
+                    "color": "#336791",
+                    "description": "PostgreSQL driver и toolkit"
+                }
+            ]
+        },
+        {
+            "id": "mysql",
+            "name": "MySQL",
+            "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg",
+            "color": "#4479A1",
+            "description": "Популярная реляционная СУБД",
+            "libraries": [
+                {
+                    "id": "prisma-mysql",
+                    "name": "Prisma",
+                    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/prisma/prisma-original.svg",
+                    "color": "#2D3748",
+                    "description": "Next-generation ORM"
+                },
+                {
+                    "id": "typeorm-mysql",
+                    "name": "TypeORM",
+                    "icon": "",
+                    "color": "#FE0803",
+                    "description": "ORM для TypeScript"
+                },
+                {
+                    "id": "gorm-mysql",
+                    "name": "GORM",
+                    "icon": "",
+                    "color": "#00ADD8",
+                    "description": "ORM для Go"
+                },
+                {
+                    "id": "mysql2",
+                    "name": "mysql2",
+                    "icon": "",
+                    "color": "#4479A1",
+                    "description": "Быстрый MySQL драйвер для Node.js"
+                },
+                {
+                    "id": "sqlalchemy-mysql",
+                    "name": "SQLAlchemy",
+                    "icon": "",
+                    "color": "#D71F00",
+                    "description": "Python SQL toolkit"
+                },
+                {
+                    "id": "doctrine-mysql",
+                    "name": "Doctrine",
+                    "icon": "",
+                    "color": "#FC6A31",
+                    "description": "PHP ORM"
+                }
+            ]
+        },
+        {
+            "id": "sqlite",
+            "name": "SQLite",
+            "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sqlite/sqlite-original.svg",
+            "color": "#003B57",
+            "description": "Легковесная встраиваемая СУБД",
+            "libraries": [
+                {
+                    "id": "better-sqlite3",
+                    "name": "better-sqlite3",
+                    "icon": "",
+                    "color": "#003B57",
+                    "description": "Синхронный SQLite3 для Node.js"
+                },
+                {
+                    "id": "sql.js",
+                    "name": "sql.js",
+                    "icon": "",
+                    "color": "#003B57",
+                    "description": "SQLite в WebAssembly"
+                },
+                {
+                    "id": "libsql",
+                    "name": "libSQL",
+                    "icon": "",
+                    "color": "#003B57",
+                    "description": "Форк SQLite от Turso"
+                },
+                {
+                    "id": "turso",
+                    "name": "Turso",
+                    "icon": "",
+                    "color": "#22C55E",
+                    "description": "Serverless SQLite платформа"
+                },
+                {
+                    "id": "drizzle-sqlite",
+                    "name": "Drizzle ORM",
+                    "icon": "",
+                    "color": "#C5F74F",
+                    "description": "TypeScript ORM для SQLite"
+                },
+                {
+                    "id": "kysely-sqlite",
+                    "name": "Kysely",
+                    "icon": "",
+                    "color": "#003B57",
+                    "description": "Type-safe SQL query builder"
+                }
+            ]
+        },
+        {
+            "id": "mongodb",
+            "name": "MongoDB",
+            "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg",
+            "color": "#47A248",
+            "description": "Документоориентированная NoSQL СУБД",
+            "libraries": [
+                {
+                    "id": "mongoose",
+                    "name": "Mongoose",
+                    "icon": "",
+                    "color": "#880000",
+                    "description": "ODM для MongoDB и Node.js"
+                },
+                {
+                    "id": "prisma-mongo",
+                    "name": "Prisma",
+                    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/prisma/prisma-original.svg",
+                    "color": "#2D3748",
+                    "description": "Next-generation ORM"
+                },
+                {
+                    "id": "mongodb-driver",
+                    "name": "MongoDB Driver",
+                    "icon": "",
+                    "color": "#47A248",
+                    "description": "Официальный драйвер"
+                },
+                {
+                    "id": "mongoid",
+                    "name": "Mongoid",
+                    "icon": "",
+                    "color": "#47A248",
+                    "description": "ODM фреймворк для Ruby"
+                },
+                {
+                    "id": "mongoengine",
+                    "name": "MongoEngine",
+                    "icon": "",
+                    "color": "#47A248",
+                    "description": "Document-Object Mapper для Python"
+                },
+                {
+                    "id": "mgo",
+                    "name": "mgo/v2",
+                    "icon": "",
+                    "color": "#47A248",
+                    "description": "Rich MongoDB driver for Go"
+                }
+            ]
+        },
+        {
+            "id": "redis",
+            "name": "Redis",
+            "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redis/redis-original.svg",
+            "color": "#DC382D",
+            "description": "In-memory хранилище структур данных",
+            "libraries": [
+                {
+                    "id": "ioredis",
+                    "name": "ioredis",
+                    "icon": "",
+                    "color": "#DC382D",
+                    "description": "Продвинутый Redis клиент для Node.js"
+                },
+                {
+                    "id": "redis-go",
+                    "name": "go-redis",
+                    "icon": "",
+                    "color": "#DC382D",
+                    "description": "Redis client для Go"
+                },
+                {
+                    "id": "predis",
+                    "name": "Predis",
+                    "icon": "",
+                    "color": "#DC382D",
+                    "description": "PHP client для Redis"
+                },
+                {
+                    "id": "redis-py",
+                    "name": "redis-py",
+                    "icon": "",
+                    "color": "#DC382D",
+                    "description": "Python client для Redis"
+                },
+                {
+                    "id": "lettuce",
+                    "name": "Lettuce",
+                    "icon": "",
+                    "color": "#DC382D",
+                    "description": "Java Redis client"
+                },
+                {
+                    "id": "upstash",
+                    "name": "Upstash",
+                    "icon": "",
+                    "color": "#FF6B6B",
+                    "description": "Serverless Redis платформа"
+                }
+            ]
+        },
+        {
+            "id": "supabase",
+            "name": "Supabase",
+            "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/supabase/supabase-original.svg",
+            "color": "#3ECF8E",
+            "description": "Open source Firebase альтернатива на PostgreSQL",
+            "libraries": [
+                {
+                    "id": "supabase-js",
+                    "name": "Supabase JS",
+                    "icon": "",
+                    "color": "#3ECF8E",
+                    "description": "JavaScript клиент"
+                },
+                {
+                    "id": "supabase-go",
+                    "name": "Supabase Go",
+                    "icon": "",
+                    "color": "#3ECF8E",
+                    "description": "Go клиент"
+                },
+                {
+                    "id": "supabase-py",
+                    "name": "Supabase Py",
+                    "icon": "",
+                    "color": "#3ECF8E",
+                    "description": "Python клиент"
+                },
+                {
+                    "id": "supabase-dart",
+                    "name": "Supabase Dart",
+                    "icon": "",
+                    "color": "#3ECF8E",
+                    "description": "Dart/Flutter клиент"
+                },
+                {
+                    "id": "supabase-swift",
+                    "name": "Supabase Swift",
+                    "icon": "",
+                    "color": "#3ECF8E",
+                    "description": "Swift клиент"
+                },
+                {
+                    "id": "postgrest",
+                    "name": "PostgREST",
+                    "icon": "",
+                    "color": "#3ECF8E",
+                    "description": "REST API для PostgreSQL"
+                }
+            ]
+        },
+        {
+            "id": "firebase",
+            "name": "Firebase",
+            "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg",
+            "color": "#FFCA28",
+            "description": "Платформа от Google для разработки приложений",
+            "libraries": [
+                {
+                    "id": "firebase-js",
+                    "name": "Firebase JS SDK",
+                    "icon": "",
+                    "color": "#FFCA28",
+                    "description": "JavaScript SDK"
+                },
+                {
+                    "id": "flutter-fire",
+                    "name": "FlutterFire",
+                    "icon": "",
+                    "color": "#FFCA28",
+                    "description": "Firebase для Flutter"
+                },
+                {
+                    "id": "firestore",
+                    "name": "Cloud Firestore",
+                    "icon": "",
+                    "color": "#FFCA28",
+                    "description": "NoSQL документная БД"
+                },
+                {
+                    "id": "realtime-db",
+                    "name": "Realtime Database",
+                    "icon": "",
+                    "color": "#FFCA28",
+                    "description": "JSON дерево в реальном времени"
+                },
+                {
+                    "id": "firebase-admin",
+                    "name": "Firebase Admin",
+                    "icon": "",
+                    "color": "#FFCA28",
+                    "description": "Admin SDK для серверов"
+                },
+                {
+                    "id": "firestore-orm",
+                    "name": "SwiftyFirestore",
+                    "icon": "",
+                    "color": "#FFCA28",
+                    "description": "ORM для Firestore в Swift"
+                }
+            ]
+        },
+        {
+            "id": "dynamodb",
+            "name": "DynamoDB",
+            "icon": "",
+            "color": "#4053D6",
+            "description": "Managed NoSQL база данных от AWS",
+            "libraries": [
+                {
+                    "id": "aws-sdk-js",
+                    "name": "AWS SDK JS",
+                    "icon": "",
+                    "color": "#4053D6",
+                    "description": "JavaScript SDK для AWS"
+                },
+                {
+                    "id": "dynamodb-toolbox",
+                    "name": "DynamoDB Toolbox",
+                    "icon": "",
+                    "color": "#4053D6",
+                    "description": "Инструменты для DynamoDB"
+                },
+                {
+                    "id": "dator",
+                    "name": "Dator",
+                    "icon": "",
+                    "color": "#4053D6",
+                    "description": "Data access layer для DynamoDB"
+                },
+                {
+                    "id": "vogels",
+                    "name": "Vogels",
+                    "icon": "",
+                    "color": "#4053D6",
+                    "description": "DynamoDB ORM для Node.js"
+                },
+                {
+                    "id": "dynalite",
+                    "name": "Dynalite",
+                    "icon": "",
+                    "color": "#4053D6",
+                    "description": "Локальный DynamoDB для тестов"
+                },
+                {
+                    "id": "serverless-dynamodb",
+                    "name": "Serverless Plugin",
+                    "icon": "",
+                    "color": "#4053D6",
+                    "description": "Plugin для Serverless Framework"
+                }
+            ]
+        },
+        {
+            "id": "cassandra",
+            "name": "Cassandra",
+            "icon": "",
+            "color": "#1287B1",
+            "description": "Распределенная NoSQL СУБД для больших данных",
+            "libraries": [
+                {
+                    "id": "cassandra-driver-js",
+                    "name": "Node.js Driver",
+                    "icon": "",
+                    "color": "#1287B1",
+                    "description": "Официальный драйвер для Node.js"
+                },
+                {
+                    "id": "gocql",
+                    "name": "gocql",
+                    "icon": "",
+                    "color": "#1287B1",
+                    "description": "CQL driver для Go"
+                },
+                {
+                    "id": "cassandra-python",
+                    "name": "Python Driver",
+                    "icon": "",
+                    "color": "#1287B1",
+                    "description": "Официальный драйвер для Python"
+                },
+                {
+                    "id": "php-cassandra",
+                    "name": "PHP Extension",
+                    "icon": "",
+                    "color": "#1287B1",
+                    "description": "Native extension для PHP"
+                },
+                {
+                    "id": "datastax-java",
+                    "name": "Java Driver",
+                    "icon": "",
+                    "color": "#1287B1",
+                    "description": "Driver от DataStax"
+                },
+                {
+                    "id": "scylla",
+                    "name": "ScyllaDB",
+                    "icon": "",
+                    "color": "#666666",
+                    "description": "Cassandra-compatible СУБД"
+                }
+            ]
+        }
+    ]
+}
