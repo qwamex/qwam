@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Стек технологий</title>
+    <style>
+        body { font-family: system-ui, sans-serif; padding: 20px; color: #0D1E4C; background: #fff; }
+        textarea { width: 100%; min-height: 160px; }
+        button { margin-top: 8px; }
+    </style>
+</head>
+
+<body>
+    <h3>Плагин-заглушка</h3>
+    <p>Это тестовый плагин. Он показывает, что протокол работает.</p>
+    <textarea id="goal" placeholder="Введите что-нибудь..."></textarea>
+    <div>
+        <button id="save" type="button">Сохранить</button>
+        <button id="reset" type="button">Сбросить</button>
+    </div>
+    <script>
+        const goal = document.getElementById('goal');
+        let blob = {};
+        let initialized = false;
+
+        function send(msg) {
+            parent.postMessage(msg, '*');
+        }
+
+        function recompute() {
+            const val = goal.value || '';
+            const filled = val.trim() ? 1 : 0;
+            send({
+                type: 'status',
+                status: { valid: !!val.trim(), filled, total: 1, missing: val.trim() ? [] : ['goal'] },
+                context: val.trim() ? 'Цель: ' + val : ''
+            });
+        }
+
+        let t = null;
+        function debouncedChange() {
+            if (!initialized) return;
+            if (t) clearTimeout(t);
+            t = setTimeout(() => {
+                blob = { goal: goal.value };
+                send({ type: 'change', blob });
+                recompute();
+            }, 300);
+        }
+
+        goal.addEventListener('input', debouncedChange);
+
+        document.getElementById('save').addEventListener('click', () => {
+            blob = { goal: goal.value };
+            send({ type: 'change', blob });
+            recompute();
+            send({ type: 'notify', level: 'info', text: 'Сохранено' });
+        });
+
+        document.getElementById('reset').addEventListener('click', () => {
+            send({ type: 'reset', requestId: 'reset-1' });
+        });
+
+        window.addEventListener('message', (e) => {
+            const msg = e.data;
+            if (!msg || typeof msg !== 'object') return;
+            if (msg.type === 'init') {
+                initialized = true;
+                blob = msg.blob || {};
+                goal.value = blob.goal || '';
+            }
+            if (msg.type === 'request-status') {
+                recompute();
+            }
+            if (msg.type === 'reset-ack') {
+                goal.value = '';
+                blob = {};
+                recompute();
+            }
+            if (msg.type === 'theme-change') {
+                const theme = msg.theme || {};
+                if (theme.bg) document.body.style.background = theme.bg;
+                if (theme.fg) document.body.style.color = theme.fg;
+            }
+        });
+
+        send({ type: 'resize', height: 420 });
+        send({ type: 'ready', protocolVersion: 1 });
+    </script>
+</body>
+
+</html>
