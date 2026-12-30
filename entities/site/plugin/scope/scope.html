@@ -4,89 +4,224 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>О проекте</title>
+    <title>Настройка Scope</title>
     <style>
-        body { font-family: system-ui, sans-serif; padding: 20px; color: #0D1E4C; background: #fff; }
-        textarea { width: 100%; min-height: 160px; }
-        button { margin-top: 8px; }
+        :root {
+            --bg: #ffffff;
+            --fg: #0D1E4C;
+            --border: rgba(13, 30, 76, 0.12);
+            --radius: 14px;
+            --font: system-ui, sans-serif;
+        }
+
+        body {
+            font-family: var(--font);
+            padding: 24px;
+            color: var(--fg);
+            background: var(--bg);
+            margin: 0;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .desc {
+            font-size: 12px;
+            color: var(--fg);
+            opacity: 0.7;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        textarea,
+        input {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: var(--radius);
+            border: 1.5px solid var(--border);
+            background: #fff;
+            color: var(--fg);
+            font-family: inherit;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            box-sizing: border-box;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        textarea:focus,
+        input:focus {
+            border-color: #83A6CE;
+            box-shadow: 0 0 0 4px rgba(131, 166, 206, 0.22);
+        }
+
+        .req-mark {
+            color: #A21F45;
+            margin-left: 4px;
+        }
     </style>
 </head>
 
 <body>
-    <h3>Плагин-заглушка</h3>
-    <p>Это тестовый плагин. Он показывает, что протокол работает.</p>
-    <textarea id="goal" placeholder="Введите что-нибудь..."></textarea>
-    <div>
-        <button id="save" type="button">Сохранить</button>
-        <button id="reset" type="button">Сбросить</button>
-    </div>
+
+    <div id="form-container"></div>
+
     <script>
-        const goal = document.getElementById('goal');
+        const container = document.getElementById('form-container');
+        let manifest = {};
         let blob = {};
         let initialized = false;
+        let debounceTimer = null;
 
         function send(msg) {
             parent.postMessage(msg, '*');
         }
 
+        function renderForm() {
+            container.innerHTML = '';
+            const fields = manifest.fields || {};
+
+            for (const [key, config] of Object.entries(fields)) {
+                const group = document.createElement('div');
+                group.className = 'form-group';
+
+                const label = document.createElement('label');
+                label.textContent = config.label || key;
+                if (config.require) {
+                    const mark = document.createElement('span');
+                    mark.className = 'req-mark';
+                    mark.textContent = '*';
+                    label.appendChild(mark);
+                }
+                group.appendChild(label);
+
+                if (config.description) {
+                    const desc = document.createElement('div');
+                    desc.className = 'desc';
+                    desc.textContent = config.description;
+                    group.appendChild(desc);
+                }
+
+                const input = document.createElement('textarea');
+                input.name = key;
+                input.placeholder = config.placeholder || '';
+                input.value = blob[key] || '';
+
+                input.addEventListener('input', () => {
+                    blob[key] = input.value;
+                    debouncedChange();
+                });
+
+                group.appendChild(input);
+                container.appendChild(group);
+            }
+        }
+
         function recompute() {
-            const val = goal.value || '';
-            const filled = val.trim() ? 1 : 0;
+            const fields = manifest.fields || {};
+            let filled = 0;
+            let total = 0;
+            const missing = [];
+            const contextParts = [];
+
+            for (const [key, config] of Object.entries(fields)) {
+                total++;
+                const val = (blob[key] || '').trim();
+                if (val) {
+                    filled++;
+                    contextParts.push(`${config.label}: ${val}`);
+                } else if (config.require) {
+                    missing.push(key);
+                }
+            }
+
+            const valid = missing.length === 0 && filled > 0;
+
             send({
                 type: 'status',
-                status: { valid: !!val.trim(), filled, total: 1, missing: val.trim() ? [] : ['goal'] },
-                context: val.trim() ? 'Цель: ' + val : ''
+                status: {
+                    valid,
+                    filled,
+                    total,
+                    missing
+                },
+                context: contextParts.join('\n\n')
             });
         }
 
-        let t = null;
         function debouncedChange() {
             if (!initialized) return;
-            if (t) clearTimeout(t);
-            t = setTimeout(() => {
-                blob = { goal: goal.value };
-                send({ type: 'change', blob });
+            if (debounceTimer) clearTimeout(debounceTimer);
+
+            debounceTimer = setTimeout(() => {
+                send({ type: 'change', blob: { ...blob } });
                 recompute();
             }, 300);
         }
 
-        goal.addEventListener('input', debouncedChange);
-
-        document.getElementById('save').addEventListener('click', () => {
-            blob = { goal: goal.value };
-            send({ type: 'change', blob });
-            recompute();
-            send({ type: 'notify', level: 'info', text: 'Сохранено' });
-        });
-
-        document.getElementById('reset').addEventListener('click', () => {
-            send({ type: 'reset', requestId: 'reset-1' });
-        });
-
         window.addEventListener('message', (e) => {
             const msg = e.data;
             if (!msg || typeof msg !== 'object') return;
-            if (msg.type === 'init') {
-                initialized = true;
-                blob = msg.blob || {};
-                goal.value = blob.goal || '';
-            }
-            if (msg.type === 'request-status') {
-                recompute();
-            }
-            if (msg.type === 'reset-ack') {
-                goal.value = '';
-                blob = {};
-                recompute();
-            }
-            if (msg.type === 'theme-change') {
-                const theme = msg.theme || {};
-                if (theme.bg) document.body.style.background = theme.bg;
-                if (theme.fg) document.body.style.color = theme.fg;
+
+            switch (msg.type) {
+                case 'init':
+                    if (typeof msg.manifest === 'string') {
+                        try {
+                            manifest = JSON.parse(msg.manifest);
+                        } catch (err) {
+                            console.error('Failed to parse manifest:', err);
+                            manifest = {};
+                        }
+                    } else if (typeof msg.manifest === 'object') {
+                        manifest = msg.manifest;
+                    } else {
+                        manifest = {};
+                    }
+
+                    blob = msg.blob || {};
+                    initialized = true;
+                    renderForm();
+                    recompute();
+
+                    setTimeout(() => {
+                        send({ type: 'resize', height: document.body.scrollHeight + 40 });
+                    }, 100);
+                    break;
+
+                case 'theme-change':
+                    const root = document.documentElement;
+                    if (msg.theme) {
+                        root.style.setProperty('--bg', msg.theme.bg || '#fff');
+                        root.style.setProperty('--fg', msg.theme.fg || '#0D1E4C');
+                        root.style.setProperty('--radius', msg.theme.radius || '14px');
+                    }
+                    break;
+
+                case 'request-status':
+                    recompute();
+                    break;
+
+                case 'reset':
+                    blob = {};
+                    renderForm();
+                    recompute();
+                    send({ type: 'reset-ack', requestId: msg.requestId });
+                    break;
             }
         });
 
-        send({ type: 'resize', height: 420 });
         send({ type: 'ready', protocolVersion: 1 });
     </script>
 </body>
