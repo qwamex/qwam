@@ -3,6 +3,7 @@
     const frame = document.getElementById('plugin-frame');
     const initEl = document.getElementById('plugin-init');
     const notifications = document.getElementById('plugin-notifications');
+
     if (!shell || !frame || !initEl) return;
 
     const pluginKey = shell.dataset.pluginKey;
@@ -16,6 +17,7 @@
     }
 
     let initSent = false;
+    let saveQueue = Promise.resolve();
 
     function postToPlugin(msg) {
         if (!frame.contentWindow) return;
@@ -33,7 +35,7 @@
             ...options,
         }).then(async (res) => {
             let data = null;
-            try { data = await res.json(); } catch {}
+            try { data = await res.json(); } catch { }
             if (!res.ok) {
                 const err = new Error((data && data.message) || `HTTP ${res.status}`);
                 err.status = res.status;
@@ -67,22 +69,28 @@
         postToPlugin(initialPayload || { type: 'init', pluginKey, blob: {} });
     }
 
+    function enqueueSave(task) {
+        saveQueue = saveQueue.then(() => task()).catch(err => {
+            console.error("Save error:", err);
+            notify('error', 'Ошибка сохранения');
+        });
+    }
+
     async function handleChange(msg) {
-        try {
+        enqueueSave(async () => {
             const res = await api('/blob', {
                 method: 'POST',
                 body: JSON.stringify({ blob: msg.blob ?? {} }),
             });
+
             if (msg.requestId) {
                 postToPlugin({ type: 'change-ack', requestId: msg.requestId, blobHash: res.blobHash });
             }
-        } catch (e) {
-            postToPlugin({ type: 'error', message: e.message || 'Не удалось сохранить', recoverable: true });
-        }
+        });
     }
 
     async function handleStatus(msg) {
-        try {
+        enqueueSave(async () => {
             await api('/status', {
                 method: 'POST',
                 body: JSON.stringify({
@@ -90,9 +98,7 @@
                     context: msg.context || '',
                 }),
             });
-        } catch (e) {
-            postToPlugin({ type: 'error', message: e.message || 'Не удалось сохранить статус', recoverable: true });
-        }
+        });
     }
 
     async function handleReset(msg) {
@@ -153,7 +159,6 @@
     }
 
     window.addEventListener('message', onMessage);
-
     frame.addEventListener('load', () => {
         if (!initSent) sendInitOnce();
     });
