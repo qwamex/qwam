@@ -5,7 +5,8 @@
         "scope": "plugin/scope.manifest.json",
         "stack": "plugin/stack.manifest.json",
         "experience": "plugin/experience.manifest.json",
-        "security": "plugin/security.manifest.json"
+        "security": "plugin/security.manifest.json",
+        "fields": "plugin/fields.manifest.json"
     },
     "entities": {
         "stack:": "entities/stack.json"
