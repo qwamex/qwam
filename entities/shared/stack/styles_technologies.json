@@ -1,6 +1,6 @@
 {
-    "id": "stack@styles",
-    "type": "styles",
+    "id": "stack@styles_technologies",
+    "type": "styles_technologies",
     "name": "Стили",
     "description": "Подходы к стилизации, CSS-фреймворки, компонентные библиотеки и препроцессоры",
     "itemsLabel": "подходы к стилизации",
