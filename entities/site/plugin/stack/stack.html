@@ -6,87 +6,899 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Стек технологий</title>
     <style>
-        body { font-family: system-ui, sans-serif; padding: 20px; color: #0D1E4C; background: #fff; }
-        textarea { width: 100%; min-height: 160px; }
-        button { margin-top: 8px; }
+        :root {
+            --bg: #ffffff;
+            --fg: #0D1E4C;
+            --border: rgba(13, 30, 76, 0.12);
+            --radius: 14px;
+            --font: system-ui, sans-serif;
+            --accent: #83A6CE;
+            --accent-strong: #C48CB3;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font);
+            padding: 24px;
+            color: var(--fg);
+            background: var(--bg);
+            line-height: 1.5;
+        }
+
+        .section {
+            margin-bottom: 32px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--fg);
+        }
+
+        .section-desc {
+            font-size: 13px;
+            color: var(--fg);
+            opacity: 0.7;
+            margin-bottom: 16px;
+        }
+
+        .field-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .desc {
+            font-size: 12px;
+            color: var(--fg);
+            opacity: 0.7;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        textarea,
+        input[type="text"] {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: var(--radius);
+            border: 1.5px solid var(--border);
+            background: #fff;
+            color: var(--fg);
+            font-family: inherit;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        textarea:focus,
+        input[type="text"]:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(131, 166, 206, 0.22);
+        }
+
+        .req-mark {
+            color: #A21F45;
+            margin-left: 4px;
+        }
+
+        /* Carousel */
+        .carousel {
+            position: relative;
+            margin-bottom: 24px;
+        }
+
+        .carousel-label {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--fg);
+            opacity: 0.85;
+        }
+
+        .carousel-viewport {
+            overflow: hidden;
+            border-radius: 12px;
+        }
+
+        .carousel-track {
+            display: flex;
+            transition: transform 0.3s ease;
+        }
+
+        .carousel-page {
+            flex-shrink: 0;
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            padding: 4px;
+        }
+
+        .carousel-item {
+            aspect-ratio: 1 / 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px;
+            border-radius: 12px;
+            border: 2px solid var(--border);
+            background: #fff;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+            position: relative;
+        }
+
+        .carousel-item:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(13, 30, 76, 0.12);
+        }
+
+        .carousel-item.selected {
+            border-color: var(--accent-strong);
+            background: rgba(196, 140, 179, 0.08);
+        }
+
+        .carousel-item.selected::after {
+            content: "✓";
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--accent-strong);
+            color: #fff;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .carousel-item img {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+        }
+
+        .carousel-item-icon-placeholder {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .carousel-item-name {
+            font-size: 12px;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        .carousel-controls {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 12px;
+        }
+
+        .carousel-btn {
+            width: 48%;
+            height: 36px;
+            border: none;
+            background: transparent;
+            color: var(--fg);
+            font-size: 20px;
+            cursor: pointer;
+            opacity: 0.5;
+            transition: opacity 0.2s;
+        }
+
+        .carousel-btn:hover:not(:disabled) {
+            opacity: 1;
+        }
+
+        .carousel-btn:disabled {
+            opacity: 0.2;
+            cursor: not-allowed;
+        }
+
+        /* Chips */
+        .chips-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .chip {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 20px;
+            border: 1.5px solid var(--border);
+            background: #fff;
+            font-size: 13px;
+            font-weight: 500;
+            position: relative;
+            transition: all 0.2s;
+        }
+
+        .chip:hover {
+            border-color: var(--accent);
+        }
+
+        .chip img {
+            width: 20px;
+            height: 20px;
+            object-fit: contain;
+        }
+
+        .chip-icon-placeholder {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .chip-remove {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(162, 31, 69, 0.15);
+            color: #A21F45;
+            font-size: 14px;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+
+        .chip-remove:hover {
+            background: rgba(162, 31, 69, 0.3);
+        }
+
+        .chip-expand {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(131, 166, 206, 0.2);
+            color: var(--accent);
+            font-size: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+
+        .chip-expand:hover {
+            background: rgba(131, 166, 206, 0.4);
+        }
+
+        .chip-comment {
+            margin-top: 8px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            background: rgba(131, 166, 206, 0.08);
+            font-size: 12px;
+            color: var(--fg);
+            opacity: 0.85;
+        }
+
+        .chip-comment-input {
+            width: 100%;
+            padding: 6px 10px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: #fff;
+            font-size: 12px;
+            font-family: inherit;
+            outline: none;
+            margin-top: 6px;
+        }
+
+        .chip-comment-input:focus {
+            border-color: var(--accent);
+        }
+
+        .libraries-section {
+            margin-top: 20px;
+            padding: 16px;
+            border-radius: 12px;
+            background: rgba(131, 166, 206, 0.05);
+            border: 1px dashed var(--border);
+        }
+
+        .libraries-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--fg);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 24px;
+            color: var(--fg);
+            opacity: 0.5;
+            font-size: 13px;
+        }
     </style>
 </head>
 
 <body>
-    <h3>Плагин-заглушка</h3>
-    <p>Это тестовый плагин. Он показывает, что протокол работает.</p>
-    <textarea id="goal" placeholder="Введите что-нибудь..."></textarea>
-    <div>
-        <button id="save" type="button">Сохранить</button>
-        <button id="reset" type="button">Сбросить</button>
-    </div>
+
+    <div id="app"></div>
+
     <script>
-        const goal = document.getElementById('goal');
+        const app = document.getElementById('app');
+        let manifest = {};
         let blob = {};
+        let catalog = null;
         let initialized = false;
+        let debounceTimer = null;
+
+        let carouselState = {
+            languages: { page: 0, total: 0 },
+            libraries: { page: 0, total: 0 }
+        };
 
         function send(msg) {
             parent.postMessage(msg, '*');
         }
 
-        function recompute() {
-            const val = goal.value || '';
-            const filled = val.trim() ? 1 : 0;
-            send({
-                type: 'status',
-                status: { valid: !!val.trim(), filled, total: 1, missing: val.trim() ? [] : ['goal'] },
-                context: val.trim() ? 'Цель: ' + val : ''
+        async function loadCatalog(catalogRef) {
+            try {
+                const res = await fetch(`/shared-assets/${catalogRef}`);
+                if (!res.ok) throw new Error('Failed to load catalog');
+                return await res.json();
+            } catch (err) {
+                console.error('Catalog load error:', err);
+                return null;
+            }
+        }
+
+        function render() {
+            if (!catalog) {
+                app.innerHTML = '<div class="empty-state">Загрузка каталога...</div>';
+                return;
+            }
+
+            const fieldConfig = manifest.fields?.backend || {};
+
+            app.innerHTML = `
+        <div class="section">
+            <div class="section-title">${fieldConfig.label || 'Бэкенд'}</div>
+            <div class="section-desc">${fieldConfig.description || ''}</div>
+
+            <div class="field-group">
+                <label>Описание${fieldConfig.require ? '<span class="req-mark">*</span>' : ''}</label>
+                <textarea id="backend-desc"
+                    placeholder="${fieldConfig.placeholder || ''}">${blob.backend?.description || ''}</textarea>
+            </div>
+
+            <div class="carousel" id="languages-carousel">
+                <div class="carousel-label">Выберите языки программирования</div>
+                <div class="carousel-viewport">
+                    <div class="carousel-track" id="languages-track"></div>
+                </div>
+                <div class="carousel-controls">
+                    <button class="carousel-btn" id="lang-prev">←</button>
+                    <button class="carousel-btn" id="lang-next">→</button>
+                </div>
+            </div>
+
+            <div id="selected-languages"></div>
+
+            <div class="carousel" id="libraries-carousel" style="display: none;">
+                <div class="carousel-label">Выберите библиотеки и фреймворки</div>
+                <div class="carousel-viewport">
+                    <div class="carousel-track" id="libraries-track"></div>
+                </div>
+                <div class="carousel-controls">
+                    <button class="carousel-btn" id="lib-prev">←</button>
+                    <button class="carousel-btn" id="lib-next">→</button>
+                </div>
+            </div>
+
+            <div id="selected-libraries"></div>
+        </div>
+        `;
+
+            renderLanguagesCarousel();
+            renderSelectedLanguages();
+            renderLibrariesCarousel();
+            renderSelectedLibraries();
+        }
+
+        function renderLanguagesCarousel() {
+            const track = document.getElementById('languages-track');
+            const languages = catalog.languages || [];
+            const itemsPerPage = 9;
+            const totalPages = Math.ceil(languages.length / itemsPerPage);
+            carouselState.languages.total = totalPages;
+
+            track.innerHTML = '';
+
+            for (let page = 0; page < totalPages; page++) {
+                const pageEl = document.createElement('div');
+                pageEl.className = 'carousel-page'; const start = page * itemsPerPage; const end = Math.min(start + itemsPerPage,
+                    languages.length); for (let i = start; i < end; i++) {
+                        const lang = languages[i]; const
+                            isSelected = (blob.backend?.languages || []).some(l => l.id === lang.id);
+
+                        const item = document.createElement('div');
+                        item.className = `carousel-item${isSelected ? ' selected' : ''}`;
+                        item.dataset.id = lang.id;
+
+                        const icon = lang.icon
+                            ? `<img src="${lang.icon}" alt="${lang.name}" />`
+                            : `<div class="carousel-item-icon-placeholder" style="background: ${lang.color}">${lang.name.charAt(0)}
+            </div>`;
+
+                        item.innerHTML = `
+            ${icon}
+            <div class="carousel-item-name">${lang.name}</div>
+            `;
+
+                        item.addEventListener('click', () => toggleLanguage(lang.id));
+                        pageEl.appendChild(item);
+                    }
+
+                track.appendChild(pageEl);
+            }
+
+            updateCarouselPosition('languages');
+        }
+
+        function renderLibrariesCarousel() {
+            const selectedLangs = blob.backend?.languages || [];
+            if (selectedLangs.length === 0) {
+                document.getElementById('libraries-carousel').style.display = 'none';
+                return;
+            }
+
+            document.getElementById('libraries-carousel').style.display = 'block';
+
+            const track = document.getElementById('libraries-track');
+            const allLibs = [];
+
+            selectedLangs.forEach(lang => {
+                const langData = catalog.languages.find(l => l.id === lang.id);
+                if (langData && langData.libraries) {
+                    langData.libraries.forEach(lib => {
+                        allLibs.push({ ...lib, parentId: lang.id, parentName: langData.name });
+                    });
+                }
+            });
+
+            const itemsPerPage = 9;
+            const totalPages = Math.ceil(allLibs.length / itemsPerPage);
+            carouselState.libraries.total = totalPages;
+
+            track.innerHTML = '';
+
+            for (let page = 0; page < totalPages; page++) {
+                const pageEl = document.createElement('div');
+                pageEl.className = 'carousel-page'; const start = page * itemsPerPage; const end = Math.min(start +
+                    itemsPerPage, allLibs.length); for (let i = start; i < end; i++) {
+                        const lib = allLibs[i]; const
+                            isSelected = selectedLangs.some(lang =>
+                                (lang.libraries || []).some(l => l.id === lib.id)
+                            );
+
+                        const item = document.createElement('div');
+                        item.className = `carousel-item${isSelected ? ' selected' : ''}`;
+                        item.dataset.id = lib.id;
+                        item.dataset.parentId = lib.parentId;
+
+                        const icon = lib.icon
+                            ? `<img src="${lib.icon}" alt="${lib.name}" />`
+                            : `<div class="carousel-item-icon-placeholder" style="background: ${lib.color}">${lib.name.charAt(0)}
+                </div>`;
+
+                        item.innerHTML = `
+                ${icon}
+                <div class="carousel-item-name">${lib.name}</div>
+                `;
+
+                        item.addEventListener('click', () => toggleLibrary(lib.parentId, lib.id, lib.name, lib.icon,
+                            lib.color));
+                        pageEl.appendChild(item);
+                    }
+
+                track.appendChild(pageEl);
+            }
+
+            updateCarouselPosition('libraries');
+        }
+
+        function renderSelectedLanguages() {
+            const container = document.getElementById('selected-languages');
+            const selectedLangs = blob.backend?.languages || [];
+
+            if (selectedLangs.length === 0) {
+                container.innerHTML = '<div class="empty-state">Выберите хотя бы один язык</div>';
+                return;
+            }
+
+            container.innerHTML = '<div class="chips-container" id="lang-chips"></div>';
+            const chipsContainer = document.getElementById('lang-chips');
+
+            selectedLangs.forEach(lang => {
+                const langData = catalog.languages.find(l => l.id === lang.id);
+                if (!langData) return;
+
+                const chip = document.createElement('div');
+                chip.className = 'chip';
+
+                const icon = langData.icon
+                    ? `<img src="${langData.icon}" alt="${langData.name}" />`
+                    : `<div class="chip-icon-placeholder" style="background: ${langData.color}">${langData.name.charAt(0)}
+                </div>`;
+
+                chip.innerHTML = `
+                ${icon}
+                <span>${langData.name}</span>
+                <button class="chip-expand" data-lang-id="${lang.id}" title="Добавить комментарий">💬</button>
+                <button class="chip-remove" data-lang-id="${lang.id}" title="Удалить">×</button>
+                `;
+
+                if (lang.comment) {
+                    const comment = document.createElement('div');
+                    comment.className = 'chip-comment';
+                    comment.textContent = lang.comment;
+                    chip.appendChild(comment);
+                }
+
+                chipsContainer.appendChild(chip);
             });
         }
 
-        let t = null;
+        function renderSelectedLibraries() {
+            const container = document.getElementById('selected-libraries');
+            const selectedLangs = blob.backend?.languages || [];
+
+            const allSelectedLibs = [];
+            selectedLangs.forEach(lang => {
+                (lang.libraries || []).forEach(lib => {
+                    allSelectedLibs.push({ ...lib, parentLangId: lang.id });
+                });
+            });
+
+            if (allSelectedLibs.length === 0) {
+                container.innerHTML = '';
+                return;
+            }
+
+            container.innerHTML = `
+                <div class="libraries-section">
+                    <div class="libraries-title">Выбранные библиотеки</div>
+                    <div class="chips-container" id="lib-chips"></div>
+                </div>
+                `;
+
+            const chipsContainer = document.getElementById('lib-chips');
+
+            allSelectedLibs.forEach(lib => {
+                const chip = document.createElement('div');
+                chip.className = 'chip';
+
+                const icon = lib.icon
+                    ? `<img src="${lib.icon}" alt="${lib.name}" />`
+                    : `<div class="chip-icon-placeholder" style="background: ${lib.color}">${lib.name.charAt(0)}</div>`;
+
+                chip.innerHTML = `
+                ${icon}
+                <span>${lib.name}</span>
+                <button class="chip-expand" data-lib-id="${lib.id}" data-parent-id="${lib.parentLangId}"
+                    title="Добавить комментарий">💬</button>
+                <button class="chip-remove" data-lib-id="${lib.id}" data-parent-id="${lib.parentLangId}"
+                    title="Удалить">×</button>
+                `;
+
+                if (lib.comment) {
+                    const comment = document.createElement('div');
+                    comment.className = 'chip-comment';
+                    comment.textContent = lib.comment;
+                    chip.appendChild(comment);
+                }
+
+                chipsContainer.appendChild(chip);
+            });
+        }
+
+        function toggleLanguage(langId) {
+            if (!blob.backend) blob.backend = { description: '', languages: [] };
+
+            const idx = blob.backend.languages.findIndex(l => l.id === langId);
+            if (idx >= 0) {
+                blob.backend.languages.splice(idx, 1);
+            } else {
+                const langData = catalog.languages.find(l => l.id === langId);
+                if (langData) {
+                    blob.backend.languages.push({
+                        id: langId,
+                        name: langData.name,
+                        comment: '',
+                        libraries: []
+                    });
+                }
+            }
+
+            renderLanguagesCarousel();
+            renderSelectedLanguages();
+            renderLibrariesCarousel();
+            renderSelectedLibraries();
+            debouncedChange();
+        }
+
+        function toggleLibrary(parentId, libId, libName, libIcon, libColor) {
+            if (!blob.backend) return;
+
+            const lang = blob.backend.languages.find(l => l.id === parentId);
+            if (!lang) return;
+
+            if (!lang.libraries) lang.libraries = [];
+
+            const idx = lang.libraries.findIndex(l => l.id === libId);
+            if (idx >= 0) {
+                lang.libraries.splice(idx, 1);
+            } else {
+                lang.libraries.push({
+                    id: libId,
+                    name: libName,
+                    icon: libIcon,
+                    color: libColor,
+                    comment: ''
+                });
+            }
+
+            renderLibrariesCarousel();
+            renderSelectedLibraries();
+            debouncedChange();
+        }
+
+        function updateCarouselPosition(type) {
+            const track = document.getElementById(`${type}-track`);
+            const state = carouselState[type];
+            if (!track) return;
+            track.style.transform = `translateX(-${state.page * 100}%)`;
+
+            const prevBtn = document.getElementById(`${type === 'languages' ? 'lang' : 'lib'}-prev`);
+            const nextBtn = document.getElementById(`${type === 'languages' ? 'lang' : 'lib'}-next`);
+
+            if (prevBtn) prevBtn.disabled = state.page === 0;
+            if (nextBtn) nextBtn.disabled = state.page >= state.total - 1;
+        }
+
+        function navigateCarousel(type, direction) {
+            const state = carouselState[type];
+            const newPage = state.page + direction;
+            if (newPage >= 0 && newPage < state.total) { state.page = newPage; updateCarouselPosition(type); }
+        }
+        app.addEventListener('click', (e) => {
+            const target = e.target;
+
+            if (target.matches('.chip-remove[data-lang-id]')) {
+                toggleLanguage(target.dataset.langId);
+                return;
+            }
+
+            if (target.matches('.chip-remove[data-lib-id]')) {
+                toggleLibrary(target.dataset.parentId, target.dataset.libId, '', '', '');
+                return;
+            }
+
+            if (target.matches('.chip-expand[data-lang-id]')) {
+                handleCommentClick(target, 'lang', target.dataset.langId);
+                return;
+            }
+
+            if (target.matches('.chip-expand[data-lib-id]')) {
+                handleCommentClick(target, 'lib', target.dataset.libId, target.dataset.parentId);
+                return;
+            }
+
+            if (target.id === 'lang-prev') navigateCarousel('languages', -1);
+            if (target.id === 'lang-next') navigateCarousel('languages', 1);
+            if (target.id === 'lib-prev') navigateCarousel('libraries', -1);
+            if (target.id === 'lib-next') navigateCarousel('libraries', 1);
+        });
+
+        app.addEventListener('input', (e) => {
+            if (e.target.id === 'backend-desc') {
+                if (!blob.backend) blob.backend = { description: '', languages: [] };
+                blob.backend.description = e.target.value;
+                debouncedChange();
+            }
+
+            if (e.target.classList.contains('chip-comment-input')) {
+                const btn = e.target.previousElementSibling || e.target.parentElement.querySelector('.chip-expand');
+                if (btn?.dataset.langId) {
+                    const lang = blob.backend.languages.find(l => l.id === btn.dataset.langId);
+                    if (lang) lang.comment = e.target.value;
+                } else if (btn?.dataset.libId) {
+                    const lang = blob.backend.languages.find(l => l.id === btn.dataset.parentId);
+                    const lib = lang?.libraries?.find(l => l.id === btn.dataset.libId);
+                    if (lib) lib.comment = e.target.value;
+                }
+                debouncedChange();
+            }
+        });
+
+        function handleCommentClick(btn, type, id, parentId = null) {
+            const chip = btn.closest('.chip');
+            const existingInput = chip.querySelector('.chip-comment-input');
+
+            if (existingInput) {
+                existingInput.remove();
+                return;
+            }
+
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.className = 'chip-comment-input';
+            input.placeholder = 'Комментарий...';
+
+            let currentVal = '';
+            if (type === 'lang') {
+                const lang = blob.backend.languages.find(l => l.id === id);
+                if (lang) currentVal = lang.comment || '';
+            } else {
+                const lang = blob.backend.languages.find(l => l.id === parentId);
+                const lib = lang?.libraries?.find(l => l.id === id);
+                if (lib) currentVal = lib.comment || '';
+            }
+
+            input.value = currentVal;
+            chip.appendChild(input);
+            input.focus();
+        }
+
+        function recompute() {
+            const fieldConfig = manifest.fields?.backend || {};
+            const backend = blob.backend || {};
+
+            let filled = 0;
+            let total = 1;
+            const missing = [];
+            const contextParts = [];
+
+            if (backend.description?.trim()) {
+                filled++;
+                contextParts.push(`Описание: ${backend.description.trim()}`);
+            } else if (fieldConfig.require) {
+                missing.push('description');
+            }
+
+            const selectedLangs = backend.languages || [];
+            if (selectedLangs.length > 0) {
+                filled++;
+                total++;
+                const langNames = selectedLangs.map(l => l.name).join(', ');
+                contextParts.push(`Языки: ${langNames}`);
+
+                selectedLangs.forEach(lang => {
+                    if (lang.comment) {
+                        contextParts.push(` ${lang.name}: ${lang.comment}`);
+                    }
+                    if (lang.libraries && lang.libraries.length > 0) {
+                        const libNames = lang.libraries.map(lib => {
+                            return lib.comment ? `${lib.name} (${lib.comment})` : lib.name;
+                        }).join(', ');
+                        contextParts.push(` Библиотеки ${lang.name}: ${libNames}`);
+                    }
+                });
+            } else {
+                total++;
+            }
+
+            const valid = missing.length === 0 && filled > 0;
+
+            send({
+                type: 'status',
+                status: { valid, filled, total, missing },
+                context: contextParts.join('\n')
+            });
+        }
+
         function debouncedChange() {
             if (!initialized) return;
-            if (t) clearTimeout(t);
-            t = setTimeout(() => {
-                blob = { goal: goal.value };
-                send({ type: 'change', blob });
+            if (debounceTimer) clearTimeout(debounceTimer);
+
+            debounceTimer = setTimeout(() => {
+                send({ type: 'change', blob: { ...blob } });
                 recompute();
             }, 300);
         }
 
-        goal.addEventListener('input', debouncedChange);
-
-        document.getElementById('save').addEventListener('click', () => {
-            blob = { goal: goal.value };
-            send({ type: 'change', blob });
-            recompute();
-            send({ type: 'notify', level: 'info', text: 'Сохранено' });
-        });
-
-        document.getElementById('reset').addEventListener('click', () => {
-            send({ type: 'reset', requestId: 'reset-1' });
-        });
-
-        window.addEventListener('message', (e) => {
+        window.addEventListener('message', async (e) => {
             const msg = e.data;
             if (!msg || typeof msg !== 'object') return;
-            if (msg.type === 'init') {
-                initialized = true;
-                blob = msg.blob || {};
-                goal.value = blob.goal || '';
-            }
-            if (msg.type === 'request-status') {
-                recompute();
-            }
-            if (msg.type === 'reset-ack') {
-                goal.value = '';
-                blob = {};
-                recompute();
-            }
-            if (msg.type === 'theme-change') {
-                const theme = msg.theme || {};
-                if (theme.bg) document.body.style.background = theme.bg;
-                if (theme.fg) document.body.style.color = theme.fg;
+
+            switch (msg.type) {
+                case 'init':
+                    if (typeof msg.manifest === 'string') {
+                        try { manifest = JSON.parse(msg.manifest); } catch { manifest = {}; }
+                    } else if (typeof msg.manifest === 'object') {
+                        manifest = msg.manifest;
+                    }
+
+                    blob = msg.blob || {};
+                    if (!blob.backend) blob.backend = { description: '', languages: [] };
+
+                    const catalogRef = manifest.fields?.backend?.catalogRef;
+                    if (catalogRef) {
+                        catalog = await loadCatalog(catalogRef);
+                    }
+
+                    initialized = true;
+                    render();
+                    recompute();
+
+                    setTimeout(() => {
+                        send({ type: 'resize', height: document.body.scrollHeight + 40 });
+                    }, 100);
+                    break;
+
+                case 'theme-change':
+                    const root = document.documentElement;
+                    if (msg.theme) {
+                        root.style.setProperty('--bg', msg.theme.bg || '#fff');
+                        root.style.setProperty('--fg', msg.theme.fg || '#0D1E4C');
+                        root.style.setProperty('--radius', msg.theme.radius || '14px');
+                    }
+                    break;
+
+                case 'request-status':
+                    recompute();
+                    break;
+
+                case 'reset':
+                    blob = { backend: { description: '', languages: [] } };
+                    render();
+                    recompute();
+                    send({ type: 'reset-ack', requestId: msg.requestId });
+                    break;
             }
         });
 
-        send({ type: 'resize', height: 420 });
         send({ type: 'ready', protocolVersion: 1 });
     </script>
 </body>
