@@ -63,3 +63,34 @@ func (s PluginsState) Marshal() ([]byte, error) {
 	}
 	return json.Marshal(s)
 }
+
+type PluginInitPayload struct {
+	Type          string          `json:"type"`
+	RequestID     string          `json:"requestId"`
+	PluginKey     string          `json:"pluginKey"`
+	PluginID      string          `json:"pluginId"`
+	PluginVersion string          `json:"pluginVersion"`
+	Blob          json.RawMessage `json:"blob"`
+	Theme         ThemePayload    `json:"theme"`
+	Locale        string          `json:"locale"`
+	Capabilities  []string        `json:"capabilities"`
+	Manifest      json.RawMessage `json:"manifest,omitempty"`
+}
+
+type ThemePayload struct {
+	Bg         string `json:"bg"`
+	Fg         string `json:"fg"`
+	Radius     string `json:"radius"`
+	FontFamily string `json:"fontFamily"`
+	Mode       string `json:"mode"`
+}
+
+func DefaultTheme() ThemePayload {
+	return ThemePayload{
+		Bg:         "#F3E4EC",
+		Fg:         "#0D1E4C",
+		Radius:     "14px",
+		FontFamily: "Inter, system-ui, -apple-system, Segoe UI, sans-serif",
+		Mode:       "light",
+	}
+}

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{.PluginName}} — {{.Project.Name}} — QWAM</title>
+    <link rel="stylesheet" href="/static/css/project/index.css" />
+</head>
+
+<body>
+    <div class="proj">
+        <aside class="proj__sidebar">
+            <a class="proj__back" href="/project/{{.Project.Slug}}">← К проекту</a>
+            <div class="proj__blocks" id="blocks-list">
+                <button class="block-stub" type="button">Блок 1</button>
+                <button class="block-stub" type="button">Блок 2</button>
+                <button class="block-stub" type="button">Блок 3</button>
+                <button class="block-stub" type="button">Блок 4</button>
+            </div>
+        </aside>
+
+        <main class="proj__main">
+            <header class="proj__header">
+                <h1 class="proj__title">{{.PluginName}}</h1>
+            </header>
+
+            <div class="proj__divider" role="separator"></div>
+
+            <section class="proj__content proj__content--plugin">
+                <div class="plugin-shell" id="plugin-shell"
+                    data-plugin-key="{{.PluginKey}}"
+                    data-plugin-id="{{.PluginID}}"
+                    data-entry-url="{{.EntryURL}}">
+                    <div class="plugin-shell__notifications" id="plugin-notifications"></div>
+                    <iframe class="plugin-frame" id="plugin-frame" src="{{.EntryURL}}"
+                        title="{{.PluginName}}" sandbox="allow-scripts allow-forms allow-same-origin"></iframe>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script id="plugin-init" type="application/json">{{.InitialJSON}}</script>
+    <script src="/static/js/project/plugin_frame.js"></script>
+</body>
+
+</html>

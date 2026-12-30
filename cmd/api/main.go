@@ -4,6 +4,8 @@ import (
 	"database/sql"
 	"log"
 	"net/http"
+	"os"
+	"path/filepath"
 
 	config "qwam/configs"
 	"qwam/internal/project"
@@ -49,12 +51,32 @@ func main() {
 
 	mux.Handle("GET /static/", http.StripPrefix("/static/", http.FileServer(http.Dir("static"))))
 
+	mux.HandleFunc("GET /plugin-assets/{key}/{file...}", func(w http.ResponseWriter, r *http.Request) {
+		key := r.PathValue("key")
+		rest := r.PathValue("file")
+		base := filepath.Join("entities", "site", "plugin", key)
+		full := filepath.Join(base, filepath.Clean("/"+rest))
+		if _, err := os.Stat(full); err != nil {
+			http.NotFound(w, r)
+			return
+		}
+		http.ServeFile(w, r, full)
+	})
+
 	mux.Handle("GET /api/slug/check", middleware.RequireAuth(http.HandlerFunc(projectHandler.CheckSlug)))
 	mux.Handle("POST /projects", middleware.RequireAuth(http.HandlerFunc(projectHandler.Create)))
 	mux.Handle("GET /api/projects", middleware.RequireAuth(http.HandlerFunc(projectHandler.List)))
 
 	mux.Handle("GET /projects/{slug}", middleware.RequireAuth(http.HandlerFunc(projectHandler.ProjectPage)))
 	mux.Handle("GET /project/{slug}", middleware.RequireAuth(http.HandlerFunc(projectHandler.ProjectPage)))
+
+	mux.Handle("GET /project/{slug}/plugin/{key}", middleware.RequireAuth(http.HandlerFunc(projectHandler.PluginPage)))
+
+	mux.Handle("GET /api/project/{slug}/plugin/{key}/init", middleware.RequireAuth(http.HandlerFunc(projectHandler.PluginInit)))
+	mux.Handle("GET /api/project/{slug}/plugin/{key}/state", middleware.RequireAuth(http.HandlerFunc(projectHandler.PluginState)))
+	mux.Handle("POST /api/project/{slug}/plugin/{key}/blob", middleware.RequireAuth(http.HandlerFunc(projectHandler.PluginBlob)))
+	mux.Handle("POST /api/project/{slug}/plugin/{key}/status", middleware.RequireAuth(http.HandlerFunc(projectHandler.PluginStatus)))
+	mux.Handle("POST /api/project/{slug}/plugin/{key}/reset", middleware.RequireAuth(http.HandlerFunc(projectHandler.PluginReset)))
 
 	handler := middleware.LoadUser(userRepo)(mux)
 

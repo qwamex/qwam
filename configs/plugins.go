@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"os"
 	"path/filepath"
+	"sort"
 )
 
 type PluginManifest struct {
@@ -13,11 +14,11 @@ type PluginManifest struct {
 	Name        string          `json:"name"`
 	Description string          `json:"description"`
 	Version     string          `json:"version"`
+	Entry       string          `json:"entry,omitempty"`
 	UI          json.RawMessage `json:"ui,omitempty"`
 	DataSchema  json.RawMessage `json:"dataSchema,omitempty"`
 	Fields      json.RawMessage `json:"fields,omitempty"`
 	Extract     json.RawMessage `json:"extract,omitempty"`
-	Entry       string          `json:"entry,omitempty"`
 }
 
 type SiteManifest struct {
@@ -30,6 +31,7 @@ type SiteManifest struct {
 type PluginRegistry struct {
 	Manifests map[string]*PluginManifest
 	Order     []string
+	BaseDir   string
 }
 
 const siteManifestPath = "entities/site/manifest.json"
@@ -59,12 +61,17 @@ func LoadPluginRegistry() (*PluginRegistry, error) {
 	}
 
 	baseDir := filepath.Dir(siteManifestPath)
-	reg := &PluginRegistry{Manifests: map[string]*PluginManifest{}}
+	reg := &PluginRegistry{
+		Manifests: map[string]*PluginManifest{},
+		BaseDir:   baseDir,
+	}
 
 	keys := make([]string, 0, len(sm.Plugins))
 	for k := range sm.Plugins {
 		keys = append(keys, k)
 	}
+	sort.Strings(keys)
+
 	for _, k := range keys {
 		rel := sm.Plugins[k]
 		full := filepath.Join(baseDir, rel)
@@ -91,4 +98,21 @@ func (r *PluginRegistry) Settings() []*PluginManifest {
 		}
 	}
 	return out
+}
+
+func (r *PluginRegistry) EntryURL(key string) string {
+	m := r.Manifests[key]
+	if m == nil || m.Entry == "" {
+		return ""
+	}
+	return "/plugin-assets/" + key + "/" + m.Entry
+}
+
+func (r *PluginRegistry) KeyByID(pluginID string) (string, *PluginManifest, bool) {
+	for k, m := range r.Manifests {
+		if m != nil && m.ID == pluginID {
+			return k, m, true
+		}
+	}
+	return "", nil, false
 }
