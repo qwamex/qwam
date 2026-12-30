@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Модель данных</title>
+    <style>
+        :root {
+            --bg: #ffffff;
+            --fg: #0D1E4C;
+            --border: rgba(13, 30, 76, 0.12);
+            --radius: 14px;
+            --font: system-ui, sans-serif;
+            --accent: #83A6CE;
+            --accent-strong: #C48CB3;
+            --danger: #A21F45;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font);
+            padding: 24px;
+            color: var(--fg);
+            background: var(--bg);
+            line-height: 1.5;
+        }
+
+        .btn-add {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 14px;
+            border-radius: var(--radius);
+            border: 2px dashed var(--border);
+            background: transparent;
+            color: var(--fg);
+            opacity: 0.6;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-bottom: 24px;
+        }
+
+        .btn-add:hover {
+            border-color: var(--accent);
+            opacity: 1;
+            background: rgba(131, 166, 206, 0.05);
+        }
+
+        .db-card {
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            margin-bottom: 16px;
+            background: rgba(255, 255, 255, 0.6);
+            overflow: hidden;
+        }
+
+        .db-card__header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 20px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .db-card__header:hover {
+            background: rgba(131, 166, 206, 0.06);
+        }
+
+        .db-card__icon {
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .db-card__title-group {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .db-card__name {
+            font-size: 17px;
+            font-weight: 700;
+            border: none;
+            background: transparent;
+            color: var(--fg);
+            width: 100%;
+            outline: none;
+            padding: 0;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+
+        .db-card__name:focus {
+            border-bottom-color: var(--accent);
+        }
+
+        .db-card__desc {
+            font-size: 12px;
+            color: var(--fg);
+            opacity: 0.7;
+            border: none;
+            background: transparent;
+            width: 100%;
+            outline: none;
+            padding: 0;
+            margin-top: 2px;
+        }
+
+        .db-card__toggle {
+            font-size: 14px;
+            opacity: 0.5;
+            transition: transform 0.2s;
+        }
+
+        .db-card.is-collapsed .db-card__toggle {
+            transform: rotate(-90deg);
+        }
+
+        .db-card__remove {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(162, 31, 69, 0.1);
+            color: var(--danger);
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+            flex-shrink: 0;
+        }
+
+        .db-card__remove:hover {
+            background: rgba(162, 31, 69, 0.25);
+        }
+
+        .db-card__body {
+            padding: 0 20px 20px;
+        }
+
+        .db-card.is-collapsed .db-card__body {
+            display: none;
+        }
+
+        .table-card {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin-bottom: 12px;
+            background: rgba(255, 255, 255, 0.8);
+            overflow: hidden;
+        }
+
+        .table-card__header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 16px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .table-card__header:hover {
+            background: rgba(131, 166, 206, 0.06);
+        }
+
+        .table-card__icon {
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .table-card__title-group {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .table-card__name {
+            font-size: 15px;
+            font-weight: 700;
+            border: none;
+            background: transparent;
+            color: var(--fg);
+            width: 100%;
+            outline: none;
+            padding: 0;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+
+        .table-card__name:focus {
+            border-bottom-color: var(--accent);
+        }
+
+        .table-card__desc {
+            font-size: 11px;
+            color: var(--fg);
+            opacity: 0.7;
+            border: none;
+            background: transparent;
+            width: 100%;
+            outline: none;
+            padding: 0;
+            margin-top: 2px;
+        }
+
+        .table-card__toggle {
+            font-size: 12px;
+            opacity: 0.5;
+            transition: transform 0.2s;
+        }
+
+        .table-card.is-collapsed .table-card__toggle {
+            transform: rotate(-90deg);
+        }
+
+        .table-card__remove {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(162, 31, 69, 0.1);
+            color: var(--danger);
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+            flex-shrink: 0;
+        }
+
+        .table-card__remove:hover {
+            background: rgba(162, 31, 69, 0.25);
+        }
+
+        .table-card__body {
+            padding: 0 16px 16px;
+        }
+
+        .table-card.is-collapsed .table-card__body {
+            display: none;
+        }
+
+        .btn-add-table {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            width: 100%;
+            padding: 10px;
+            border-radius: 10px;
+            border: 1.5px dashed var(--border);
+            background: transparent;
+            color: var(--fg);
+            opacity: 0.6;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 8px;
+        }
+
+        .btn-add-table:hover {
+            border-color: var(--accent);
+            opacity: 1;
+        }
+
+        .fields-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+            font-size: 13px;
+        }
+
+        .fields-table th {
+            text-align: left;
+            padding: 8px 6px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--fg);
+            opacity: 0.6;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .fields-table td {
+            padding: 4px 3px;
+            vertical-align: middle;
+        }
+
+        .fields-table tr {
+            transition: background 0.15s;
+        }
+
+        .fields-table tbody tr:hover {
+            background: rgba(131, 166, 206, 0.06);
+        }
+
+        .field-input {
+            width: 100%;
+            padding: 6px 8px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: #fff;
+            color: var(--fg);
+            font-family: inherit;
+            font-size: 13px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .field-input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(131, 166, 206, 0.15);
+        }
+
+        .field-input--name {
+            font-weight: 600;
+            font-family: monospace;
+        }
+
+        .field-input--size {
+            width: 70px;
+        }
+
+        .field-input--default {
+            width: 100px;
+        }
+
+        .field-select {
+            width: 100%;
+            padding: 6px 8px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: #fff;
+            color: var(--fg);
+            font-family: inherit;
+            font-size: 13px;
+            outline: none;
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+
+        .field-select:focus {
+            border-color: var(--accent);
+        }
+
+        .field-checkbox {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--accent-strong);
+            cursor: pointer;
+        }
+
+        .field-remove {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(162, 31, 69, 0.1);
+            color: var(--danger);
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+
+        .field-remove:hover {
+            background: rgba(162, 31, 69, 0.25);
+        }
+
+        .btn-add-field {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            width: 100%;
+            padding: 8px;
+            border-radius: 8px;
+            border: 1.5px dashed var(--border);
+            background: transparent;
+            color: var(--fg);
+            opacity: 0.6;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 8px;
+        }
+
+        .btn-add-field:hover {
+            border-color: var(--accent);
+            opacity: 1;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--fg);
+            opacity: 0.5;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="app"></div>
+    <script>
+        const app = document.getElementById('app');
+        let manifest = {};
+        let blob = {};
+        let initialized = false;
+        let debounceTimer = null;
+
+        function send(msg) { parent.postMessage(msg, '*'); }
+
+        const FIELD_TYPES = [
+            'INT', 'BIGINT', 'SMALLINT', 'TINYINT',
+            'VARCHAR', 'TEXT', 'MEDIUMTEXT', 'LONGTEXT',
+            'BOOLEAN',
+            'DATE', 'DATETIME', 'TIMESTAMP',
+            'FLOAT', 'DOUBLE', 'DECIMAL',
+            'BLOB', 'JSON', 'UUID'
+        ];
+
+        function uid() { return Math.random().toString(36).slice(2, 10); }
+
+        function render() {
+            app.innerHTML = '';
+            const databases = blob.databases || [];
+
+            if (databases.length === 0) {
+                app.innerHTML = '<div class="empty-state">Пока нет баз данных. Создайте первую, чтобы описать схему.</div>';
+            }
+
+            databases.forEach((db, dbIdx) => {
+                const dbCard = document.createElement('div');
+                dbCard.className = 'db-card is-collapsed';
+
+                const header = document.createElement('div');
+                header.className = 'db-card__header';
+                header.innerHTML = `
+      <span class="db-card__icon">🗄️</span>
+      <div class="db-card__title-group">
+        <input class="db-card__name" type="text" placeholder="Имя базы данных" value="${esc(db.name)}" />
+        <input class="db-card__desc" type="text" placeholder="Описание (зачем нужна эта БД)" value="${esc(db.description)}" />
+      </div>
+      <span class="db-card__toggle">▼</span>
+      <button class="db-card__remove" title="Удалить БД">×</button>
+    `;
+                header.querySelector('.db-card__name').addEventListener('input', e => { db.name = e.target.value; debouncedChange(); });
+                header.querySelector('.db-card__desc').addEventListener('input', e => { db.description = e.target.value; debouncedChange(); });
+                header.querySelector('.db-card__remove').addEventListener('click', e => { e.stopPropagation(); removeDb(dbIdx); });
+                header.addEventListener('click', e => {
+                    if (e.target.tagName === 'INPUT' || e.target.tagName === 'BUTTON') return;
+                    dbCard.classList.toggle('is-collapsed');
+                });
+                dbCard.appendChild(header);
+
+                const body = document.createElement('div');
+                body.className = 'db-card__body';
+
+                const tables = db.tables || [];
+                tables.forEach((table, tableIdx) => {
+                    body.appendChild(renderTable(table, dbIdx, tableIdx));
+                });
+
+                const addTableBtn = document.createElement('button');
+                addTableBtn.className = 'btn-add-table';
+                addTableBtn.textContent = '+ Добавить таблицу';
+                addTableBtn.addEventListener('click', (e) => { e.stopPropagation(); addTable(dbIdx); });
+                body.appendChild(addTableBtn);
+
+                dbCard.appendChild(body);
+                app.appendChild(dbCard);
+            });
+
+            const addDbBtn = document.createElement('button');
+            addDbBtn.className = 'btn-add';
+            addDbBtn.textContent = '+ Добавить базу данных';
+            addDbBtn.addEventListener('click', addDb);
+            app.appendChild(addDbBtn);
+
+            recompute();
+            setTimeout(() => send({ type: 'resize', height: document.body.scrollHeight + 40 }), 50);
+        }
+
+        function renderTable(table, dbIdx, tableIdx) {
+            const card = document.createElement('div');
+            card.className = 'table-card is-collapsed';
+
+            const header = document.createElement('div');
+            header.className = 'table-card__header';
+            header.innerHTML = `
+      <span class="table-card__icon">📋</span>
+      <div class="table-card__title-group">
+        <input class="table-card__name" type="text" placeholder="Имя таблицы" value="${esc(table.name)}" />
+        <input class="table-card__desc" type="text" placeholder="О чем таблица, с чем связана" value="${esc(table.description)}" />
+      </div>
+      <span class="table-card__toggle">▼</span>
+      <button class="table-card__remove" title="Удалить таблицу">×</button>
+    `;
+
+            header.addEventListener('click', e => {
+                if (e.target.closest('input') || e.target.closest('button')) return;
+                card.classList.toggle('is-collapsed');
+            });
+
+            header.querySelector('.table-card__name').addEventListener('input', e => {
+                table.name = e.target.value; debouncedChange();
+            });
+            header.querySelector('.table-card__desc').addEventListener('input', e => {
+                table.description = e.target.value; debouncedChange();
+            });
+            header.querySelector('.table-card__remove').addEventListener('click', e => {
+                e.stopPropagation(); removeTable(dbIdx, tableIdx);
+            });
+
+            card.appendChild(header);
+
+            const body = document.createElement('div');
+            body.className = 'table-card__body';
+
+            const fields = table.fields || [];
+            if (fields.length > 0) {
+                const tableEl = document.createElement('table');
+                tableEl.className = 'fields-table';
+                tableEl.innerHTML = `
+        <thead>
+          <tr>
+            <th style="width:25%">Имя поля</th>
+            <th style="width:20%">Тип</th>
+            <th style="width:12%">Объём</th>
+            <th style="width:18%">По умолчанию</th>
+            <th style="width:8%">NULL</th>
+            <th style="width:17%"></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      `;
+                const tbody = tableEl.querySelector('tbody');
+                fields.forEach((field, fieldIdx) => {
+                    tbody.appendChild(renderField(field, dbIdx, tableIdx, fieldIdx));
+                });
+                body.appendChild(tableEl);
+            }
+
+            const addFieldBtn = document.createElement('button');
+            addFieldBtn.className = 'btn-add-field';
+            addFieldBtn.textContent = '+ Добавить поле';
+            addFieldBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                e.preventDefault();
+                addField(dbIdx, tableIdx);
+            });
+            body.appendChild(addFieldBtn);
+
+            card.appendChild(body);
+            return card;
+        }
+
+        function renderField(field, dbIdx, tableIdx, fieldIdx) {
+            const tr = document.createElement('tr');
+
+            const nameTd = document.createElement('td');
+            const nameInput = document.createElement('input');
+            nameInput.className = 'field-input field-input--name';
+            nameInput.type = 'text';
+            nameInput.placeholder = 'field_name';
+            nameInput.value = field.name || '';
+            nameInput.addEventListener('input', e => { field.name = e.target.value; debouncedChange(); });
+            nameTd.appendChild(nameInput);
+
+            const typeTd = document.createElement('td');
+            const typeSelect = document.createElement('select');
+            typeSelect.className = 'field-select';
+            FIELD_TYPES.forEach(t => {
+                const opt = document.createElement('option');
+                opt.value = t;
+                opt.textContent = t;
+                if (field.type === t) opt.selected = true;
+                typeSelect.appendChild(opt);
+            });
+            typeSelect.addEventListener('change', e => { field.type = e.target.value; debouncedChange(); });
+            typeTd.appendChild(typeSelect);
+
+            const sizeTd = document.createElement('td');
+            const sizeInput = document.createElement('input');
+            sizeInput.className = 'field-input field-input--size';
+            sizeInput.type = 'text';
+            sizeInput.placeholder = '255';
+            sizeInput.value = field.size || '';
+            sizeInput.addEventListener('input', e => { field.size = e.target.value; debouncedChange(); });
+            sizeTd.appendChild(sizeInput);
+
+            const defaultTd = document.createElement('td');
+            const defaultInput = document.createElement('input');
+            defaultInput.className = 'field-input field-input--default';
+            defaultInput.type = 'text';
+            defaultInput.placeholder = 'NULL';
+            defaultInput.value = field.default || '';
+            defaultInput.addEventListener('input', e => { field.default = e.target.value; debouncedChange(); });
+            defaultTd.appendChild(defaultInput);
+
+            const nullTd = document.createElement('td');
+            const nullCb = document.createElement('input');
+            nullCb.type = 'checkbox';
+            nullCb.className = 'field-checkbox';
+            nullCb.checked = !!field.nullable;
+            nullCb.addEventListener('change', e => { field.nullable = e.target.checked; debouncedChange(); });
+            nullTd.appendChild(nullCb);
+
+            const actionTd = document.createElement('td');
+            const removeBtn = document.createElement('button');
+            removeBtn.className = 'field-remove';
+            removeBtn.textContent = '×';
+            removeBtn.title = 'Удалить поле';
+            removeBtn.addEventListener('click', () => removeField(dbIdx, tableIdx, fieldIdx));
+            actionTd.appendChild(removeBtn);
+
+            tr.appendChild(nameTd);
+            tr.appendChild(typeTd);
+            tr.appendChild(sizeTd);
+            tr.appendChild(defaultTd);
+            tr.appendChild(nullTd);
+            tr.appendChild(actionTd);
+
+            return tr;
+        }
+
+        function esc(s) { return (s || '').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
+
+        function addDb() {
+            if (!blob.databases) blob.databases = [];
+            blob.databases.push({ id: uid(), name: '', description: '', tables: [] });
+            debouncedChange();
+            render();
+        }
+
+        function removeDb(idx) {
+            blob.databases.splice(idx, 1);
+            debouncedChange();
+            render();
+        }
+
+        function addTable(dbIdx) {
+            const db = blob.databases[dbIdx];
+            if (!db.tables) db.tables = [];
+            db.tables.push({ id: uid(), name: '', description: '', fields: [] });
+            debouncedChange();
+            render();
+
+            requestAnimationFrame(() => {
+                const dbCards = app.querySelectorAll('.db-card');
+                if (dbCards[dbIdx]) {
+                    dbCards[dbIdx].classList.remove('is-collapsed');
+                    const dbBody = dbCards[dbIdx].querySelector('.db-card__body');
+                    if (dbBody) dbBody.scrollTop = dbBody.scrollHeight;
+                }
+            });
+        }
+
+        function removeTable(dbIdx, tableIdx) {
+            blob.databases[dbIdx].tables.splice(tableIdx, 1);
+            debouncedChange();
+            render();
+        }
+
+        function addField(dbIdx, tableIdx) {
+            const table = blob.databases[dbIdx].tables[tableIdx];
+            if (!table.fields) table.fields = [];
+            table.fields.push({
+                id: uid(), name: '', type: 'VARCHAR', size: '', default: '', nullable: true
+            });
+            debouncedChange();
+            render();
+
+            requestAnimationFrame(() => {
+                const dbCard = app.querySelectorAll('.db-card')[dbIdx];
+                if (!dbCard) return;
+                const tableCards = dbCard.querySelectorAll('.table-card');
+                if (tableCards[tableIdx]) {
+                    tableCards[tableIdx].classList.remove('is-collapsed');
+                    setTimeout(() => {
+                        const newNameInput = tableCards[tableIdx].querySelectorAll('.field-input--name');
+                        if (newNameInput.length > 0) {
+                            newNameInput[newNameInput.length - 1].focus();
+                        }
+                    }, 50);
+                }
+            });
+        }
+
+        function removeField(dbIdx, tableIdx, fieldIdx) {
+            blob.databases[dbIdx].tables[tableIdx].fields.splice(fieldIdx, 1);
+            debouncedChange();
+            render();
+        }
+
+        function recompute() {
+            const databases = blob.databases || [];
+            let filled = 0;
+            const contextParts = [];
+
+            databases.forEach(db => {
+                if (db.name?.trim()) {
+                    filled++;
+                    contextParts.push(`БД: ${db.name}${db.description ? ' — ' + db.description : ''}`);
+                    (db.tables || []).forEach(table => {
+                        if (table.name?.trim()) {
+                            contextParts.push(`  Таблица: ${table.name}${table.description ? ' — ' + table.description : ''}`);
+                            (table.fields || []).forEach(f => {
+                                if (f.name?.trim()) {
+                                    const parts = [f.name, f.type];
+                                    if (f.size) parts.push(`(${f.size})`);
+                                    if (f.default) parts.push(`DEFAULT ${f.default}`);
+                                    if (f.nullable) parts.push('NULL');
+                                    else parts.push('NOT NULL');
+                                    contextParts.push(`    ${parts.join(' ')}`);
+                                }
+                            });
+                        }
+                    });
+                }
+            });
+
+            const valid = filled > 0;
+            send({
+                type: 'status',
+                status: { valid, filled, total: Math.max(databases.length, 1), missing: [] },
+                context: contextParts.join('\n')
+            });
+        }
+
+        function debouncedChange() {
+            if (!initialized) return;
+            if (debounceTimer) clearTimeout(debounceTimer);
+            debounceTimer = setTimeout(() => {
+                send({ type: 'change', blob: { ...blob } });
+                recompute();
+            }, 300);
+        }
+
+        window.addEventListener('message', async (e) => {
+            const msg = e.data;
+            if (!msg || typeof msg !== 'object') return;
+            switch (msg.type) {
+                case 'init':
+                    if (typeof msg.manifest === 'string') {
+                        try { manifest = JSON.parse(msg.manifest); } catch { manifest = {}; }
+                    } else if (typeof msg.manifest === 'object') {
+                        manifest = msg.manifest;
+                    }
+                    blob = msg.blob || {};
+                    initialized = true;
+                    render();
+                    break;
+                case 'theme-change':
+                    const root = document.documentElement;
+                    if (msg.theme) {
+                        root.style.setProperty('--bg', msg.theme.bg || '#fff');
+                        root.style.setProperty('--fg', msg.theme.fg || '#0D1E4C');
+                        root.style.setProperty('--radius', msg.theme.radius || '14px');
+                    }
+                    break;
+                case 'request-status':
+                    recompute();
+                    break;
+                case 'reset':
+                    blob = {};
+                    render();
+                    send({ type: 'reset-ack', requestId: msg.requestId });
+                    break;
+            }
+        });
+
+        send({ type: 'ready', protocolVersion: 1 });
+    </script>
+</body>
+
+</html>
