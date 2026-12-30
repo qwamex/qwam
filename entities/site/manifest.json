@@ -3,7 +3,8 @@
     "version": "1.0.0",
     "plugins": {
         "scope": "plugin/scope.manifest.json",
-        "stack": "plugin/stack.manifest.json"
+        "stack": "plugin/stack.manifest.json",
+        "experience": "plugin/experience.manifest.json"
     },
     "entities": {
         "stack:": "entities/stack.json"
