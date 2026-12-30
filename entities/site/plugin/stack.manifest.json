@@ -27,7 +27,7 @@
                 "type": "object"
             },
             "structure": {
-                "type": "string"
+                "type": "object"
             },
             "styles": {
                 "type": "string"
@@ -65,8 +65,10 @@
         "structure": {
             "require": false,
             "label": "Структура",
-            "description": "Опишите организацию кода в проекте",
-            "placeholder": "Clean Architecture, слои: handlers, services, repositories"
+            "type": "structured-stack",
+            "catalogRef": "stack/structure.json",
+            "description": "Выберите архитектурный подход к организации кода",
+            "placeholder": ""
         },
         "styles": {
             "require": false,
