@@ -42,7 +42,7 @@
             "require": true,
             "label": "Бэкенд",
             "type": "structured-stack",
-            "catalogRef": "shared/stack/backend.json",
+            "catalogRef": "stack/backend.json",
             "description": "Опишите серверную часть: язык, фреймворк и так далее",
             "placeholder": "Высоконагруженный API с микросервисной архитектурой"
         },

@@ -63,6 +63,8 @@ func main() {
 		http.ServeFile(w, r, full)
 	})
 
+	mux.Handle("GET /shared-assets/", http.StripPrefix("/shared-assets/", http.FileServer(http.Dir("entities/shared"))))
+
 	mux.Handle("GET /api/slug/check", middleware.RequireAuth(http.HandlerFunc(projectHandler.CheckSlug)))
 	mux.Handle("POST /projects", middleware.RequireAuth(http.HandlerFunc(projectHandler.Create)))
 	mux.Handle("GET /api/projects", middleware.RequireAuth(http.HandlerFunc(projectHandler.List)))
