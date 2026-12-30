@@ -596,12 +596,13 @@
                 tableEl.innerHTML = `
             <thead>
                 <tr>
-                    <th style="width:25%">Имя поля</th>
-                    <th style="width:20%">Тип</th>
-                    <th style="width:12%">Объём</th>
-                    <th style="width:18%">По умолчанию</th>
-                    <th style="width:8%">NULL</th>
-                    <th style="width:17%"></th>
+                    <th style="width:22%">Имя поля</th>
+                    <th style="width:18%">Тип</th>
+                    <th style="width:10%">Объём</th>
+                    <th style="width:16%">По умолчанию</th>
+                    <th style="width:7%">NULL</th>
+                    <th style="width:7%">A_I</th>
+                    <th style="width:20%"></th>
                 </tr>
             </thead>
             <tbody></tbody>
@@ -677,6 +678,18 @@
             nullCb.addEventListener('change', e => { field.nullable = e.target.checked; debouncedChange(); });
             nullTd.appendChild(nullCb);
 
+            const aiTd = document.createElement('td');
+            const aiCb = document.createElement('input');
+            aiCb.type = 'checkbox';
+            aiCb.className = 'field-checkbox';
+            aiCb.checked = !!field.autoIncrement;
+            aiCb.title = 'AUTO_INCREMENT';
+            aiCb.addEventListener('change', e => {
+                field.autoIncrement = e.target.checked;
+                debouncedChange();
+            });
+            aiTd.appendChild(aiCb);
+
             const actionTd = document.createElement('td');
             const removeBtn = document.createElement('button');
             removeBtn.className = 'field-remove';
@@ -686,7 +699,7 @@
             actionTd.appendChild(removeBtn);
 
             tr.appendChild(nameTd); tr.appendChild(typeTd); tr.appendChild(sizeTd);
-            tr.appendChild(defaultTd); tr.appendChild(nullTd); tr.appendChild(actionTd);
+            tr.appendChild(defaultTd); tr.appendChild(nullTd); tr.appendChild(aiTd); tr.appendChild(actionTd);
             return tr;
         }
 
@@ -740,7 +753,7 @@
             const table = blob.databases[dbIdx].tables[tableIdx];
             if (!table.fields) table.fields = [];
             table.fields.push({
-                id: uid(), name: '', type: 'VARCHAR', size: '', default: '', nullable: true
+                id: uid(), name: '', type: 'INT', size: '', default: '', nullable: false, autoIncrement: false
             });
             table.isCollapsed = false;
             blob.databases[dbIdx].isCollapsed = false;
@@ -778,6 +791,7 @@
                                 if (f.name?.trim()) {
                                     const parts = [f.name, f.type];
                                     if (f.size) parts.push(`(${f.size})`);
+                                    if (f.autoIncrement) parts.push('AUTO_INCREMENT');
                                     if (f.default) parts.push(`DEFAULT ${f.default}`);
                                     if (f.nullable) parts.push('NULL');
                                     else parts.push('NOT NULL');
