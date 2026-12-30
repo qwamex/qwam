@@ -36,7 +36,7 @@
                 "type": "object"
             },
             "other": {
-                "type": "string"
+                "type": "object"
             }
         }
     },
@@ -92,8 +92,10 @@
         "other": {
             "require": false,
             "label": "Остальное",
-            "description": "Всё, что не попало в основные поля: сборщик, тесты, линтеры, CI/CD, хостинг, деплой, мониторинг, Docker и т.п.",
-            "placeholder": "Vite, ESLint + Prettier, Vitest, деплой на Vercel, GitHub Actions для CI"
+            "type": "structured-stack",
+            "catalogRef": "stack/other.json",
+            "description": "Сборщики, тесты, линтеры, CI/CD, деплой, мониторинг, аналитика, документация и другие инструменты",
+            "placeholder": "Vite + Vitest + ESLint + GitHub Actions + Vercel"
         }
     },
     "extract": {

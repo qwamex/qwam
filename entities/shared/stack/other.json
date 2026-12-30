@@ -1,0 +1,493 @@
+{
+    "id": "stack@other",
+    "type": "other",
+    "name": "Остальное",
+    "description": "Инструменты, не вошедшие в основные поля: сборщики, тесты, линтеры, CI/CD, деплой, мониторинг",
+    "itemsLabel": "категории инструментов",
+    "items": [
+        {
+            "id": "testing",
+            "name": "Тестирование",
+            "icon": "",
+            "color": "#22C55E",
+            "description": "Unit, интеграционные, E2E и компонентные тесты",
+            "libraries": [
+                {
+                    "id": "vitest",
+                    "name": "Vitest",
+                    "color": "#6E9F18",
+                    "description": "Vite-native тест-раннер"
+                },
+                {
+                    "id": "jest",
+                    "name": "Jest",
+                    "color": "#C21325",
+                    "description": "Популярный JS тест-фреймворк"
+                },
+                {
+                    "id": "cypress",
+                    "name": "Cypress",
+                    "color": "#17202C",
+                    "description": "E2E тестирование в браузере"
+                },
+                {
+                    "id": "playwright",
+                    "name": "Playwright",
+                    "color": "#2EAD33",
+                    "description": "Кросс-браузерное E2E от Microsoft"
+                },
+                {
+                    "id": "testing-library",
+                    "name": "Testing Library",
+                    "color": "#E33332",
+                    "description": "Тестирование с фокусом на пользователя"
+                },
+                {
+                    "id": "mocha",
+                    "name": "Mocha",
+                    "color": "#8D6748",
+                    "description": "Гибкий JS тест-фреймворк"
+                },
+                {
+                    "id": "chai",
+                    "name": "Chai",
+                    "color": "#A30701",
+                    "description": "BDD/TDD assertion библиотека"
+                },
+                {
+                    "id": "msw",
+                    "name": "MSW",
+                    "color": "#FF6A33",
+                    "description": "API мокирование на уровне сети"
+                }
+            ]
+        },
+        {
+            "id": "linting",
+            "name": "Линтеры и форматтеры",
+            "icon": "",
+            "color": "#8B5CF6",
+            "description": "Статический анализ кода и автоформатирование",
+            "libraries": [
+                {
+                    "id": "eslint",
+                    "name": "ESLint",
+                    "color": "#4B32C3",
+                    "description": "Линтер для JavaScript/TypeScript"
+                },
+                {
+                    "id": "prettier",
+                    "name": "Prettier",
+                    "color": "#F7B93E",
+                    "description": "Опинионированный форматтер"
+                },
+                {
+                    "id": "biome",
+                    "name": "Biome",
+                    "color": "#FF3300",
+                    "description": "Быстрая замена ESLint + Prettier на Rust"
+                },
+                {
+                    "id": "stylelint",
+                    "name": "Stylelint",
+                    "color": "#263238",
+                    "description": "Линтер для CSS/SCSS"
+                },
+                {
+                    "id": "ruff",
+                    "name": "Ruff",
+                    "color": "#D7254D",
+                    "description": "Молниеносный Python линтер на Rust"
+                },
+                {
+                    "id": "rubocop",
+                    "name": "RuboCop",
+                    "color": "#CC342D",
+                    "description": "Ruby static code analyzer"
+                },
+                {
+                    "id": "golangci-lint",
+                    "name": "golangci-lint",
+                    "color": "#00ADD8",
+                    "description": "Быстрый Go линтер-агрегатор"
+                },
+                {
+                    "id": "commitlint",
+                    "name": "commitlint",
+                    "color": "#263238",
+                    "description": "Линтер коммит-сообщений"
+                }
+            ]
+        },
+        {
+            "id": "bundler",
+            "name": "Сборщики",
+            "icon": "",
+            "color": "#F59E0B",
+            "description": "Инструменты сборки и бандлинга кода",
+            "libraries": [
+                {
+                    "id": "vite",
+                    "name": "Vite",
+                    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vitejs/vitejs-original.svg",
+                    "color": "#646CFF",
+                    "description": "Мгновенный dev-сервер и сборщик"
+                },
+                {
+                    "id": "webpack",
+                    "name": "Webpack",
+                    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/webpack/webpack-original.svg",
+                    "color": "#8DD6F9",
+                    "description": "Модульный бандлер"
+                },
+                {
+                    "id": "esbuild",
+                    "name": "esbuild",
+                    "color": "#FFCF00",
+                    "description": "Экстремально быстрый JS бандлер"
+                },
+                {
+                    "id": "rollup",
+                    "name": "Rollup",
+                    "color": "#EC4A3F",
+                    "description": "Бандлер для библиотек"
+                },
+                {
+                    "id": "turbopack",
+                    "name": "Turbopack",
+                    "color": "#000000",
+                    "description": "Rust-бандлер от Vercel"
+                },
+                {
+                    "id": "rspack",
+                    "name": "Rspack",
+                    "color": "#40B4C4",
+                    "description": "Быстрая замена Webpack на Rust"
+                },
+                {
+                    "id": "parcel",
+                    "name": "Parcel",
+                    "color": "#000000",
+                    "description": "Zero-config бандлер"
+                }
+            ]
+        },
+        {
+            "id": "cicd",
+            "name": "CI/CD",
+            "icon": "",
+            "color": "#3B82F6",
+            "description": "Непрерывная интеграция и доставка",
+            "libraries": [
+                {
+                    "id": "github-actions",
+                    "name": "GitHub Actions",
+                    "color": "#2088FF",
+                    "description": "Автоматизация в GitHub"
+                },
+                {
+                    "id": "gitlab-ci",
+                    "name": "GitLab CI",
+                    "color": "#FC6D26",
+                    "description": "Встроенный CI/CD GitLab"
+                },
+                {
+                    "id": "circleci",
+                    "name": "CircleCI",
+                    "color": "#161616",
+                    "description": "Облачный CI/CD"
+                },
+                {
+                    "id": "jenkins",
+                    "name": "Jenkins",
+                    "color": "#D33833",
+                    "description": "Классический open-source CI"
+                },
+                {
+                    "id": "drone",
+                    "name": "Drone CI",
+                    "color": "#212121",
+                    "description": "Container-native CI"
+                },
+                {
+                    "id": "travis",
+                    "name": "Travis CI",
+                    "color": "#3EAAAF",
+                    "description": "Облачный CI для open-source"
+                },
+                {
+                    "id": "bunyan",
+                    "name": "Husky + lint-staged",
+                    "color": "#000000",
+                    "description": "Git-хуки для pre-commit проверок"
+                }
+            ]
+        },
+        {
+            "id": "deploy",
+            "name": "Деплой и хостинг",
+            "icon": "",
+            "color": "#10B981",
+            "description": "Платформы для развёртывания и контейнеризации",
+            "libraries": [
+                {
+                    "id": "vercel",
+                    "name": "Vercel",
+                    "color": "#000000",
+                    "description": "Frontend cloud платформа"
+                },
+                {
+                    "id": "netlify",
+                    "name": "Netlify",
+                    "color": "#00C7B7",
+                    "description": "Хостинг для статических сайтов"
+                },
+                {
+                    "id": "railway",
+                    "name": "Railway",
+                    "color": "#0B0D0E",
+                    "description": "Простой облачный деплой"
+                },
+                {
+                    "id": "fly-io",
+                    "name": "Fly.io",
+                    "color": "#24175B",
+                    "description": "Глобальный edge-деплой"
+                },
+                {
+                    "id": "docker",
+                    "name": "Docker",
+                    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg",
+                    "color": "#2496ED",
+                    "description": "Контейнеризация приложений"
+                },
+                {
+                    "id": "kubernetes",
+                    "name": "Kubernetes",
+                    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kubernetes/kubernetes-plain.svg",
+                    "color": "#326CE5",
+                    "description": "Оркестрация контейнеров"
+                },
+                {
+                    "id": "aws",
+                    "name": "AWS",
+                    "color": "#FF9900",
+                    "description": "Amazon Web Services"
+                },
+                {
+                    "id": "cloudflare",
+                    "name": "Cloudflare",
+                    "color": "#F38020",
+                    "description": "CDN, Workers, Pages"
+                }
+            ]
+        },
+        {
+            "id": "monitoring",
+            "name": "Мониторинг и логирование",
+            "icon": "",
+            "color": "#EF4444",
+            "description": "Отслеживание ошибок, производительности и метрик",
+            "libraries": [
+                {
+                    "id": "sentry",
+                    "name": "Sentry",
+                    "color": "#362D59",
+                    "description": "Отслеживание ошибок в реальном времени"
+                },
+                {
+                    "id": "grafana",
+                    "name": "Grafana",
+                    "color": "#F46800",
+                    "description": "Визуализация метрик"
+                },
+                {
+                    "id": "prometheus",
+                    "name": "Prometheus",
+                    "color": "#E6522C",
+                    "description": "Система мониторинга и алертинга"
+                },
+                {
+                    "id": "datadog",
+                    "name": "Datadog",
+                    "color": "#632CA6",
+                    "description": "Полный observability-стек"
+                },
+                {
+                    "id": "new-relic",
+                    "name": "New Relic",
+                    "color": "#00AC69",
+                    "description": "APM и мониторинг"
+                },
+                {
+                    "id": "logrocket",
+                    "name": "LogRocket",
+                    "color": "#000000",
+                    "description": "Сессии пользователей и ошибки"
+                },
+                {
+                    "id": "winston",
+                    "name": "Winston",
+                    "color": "#5A2D0C",
+                    "description": "Логгер для Node.js"
+                },
+                {
+                    "id": "pino",
+                    "name": "Pino",
+                    "color": "#687634",
+                    "description": "Быстрый JSON логгер"
+                }
+            ]
+        },
+        {
+            "id": "docs",
+            "name": "Документация",
+            "icon": "",
+            "color": "#6366F1",
+            "description": "Инструменты для написания и публикации документации",
+            "libraries": [
+                {
+                    "id": "storybook",
+                    "name": "Storybook",
+                    "color": "#FF4785",
+                    "description": "Песочница для UI-компонентов"
+                },
+                {
+                    "id": "docusaurus",
+                    "name": "Docusaurus",
+                    "color": "#3ECC5F",
+                    "description": "Документационный сайт от Meta"
+                },
+                {
+                    "id": "vitepress",
+                    "name": "VitePress",
+                    "color": "#5C73E7",
+                    "description": "Статический генератор на Vite + Vue"
+                },
+                {
+                    "id": "mdx",
+                    "name": "MDX",
+                    "color": "#1B1F24",
+                    "description": "Markdown + JSX"
+                },
+                {
+                    "id": "typedoc",
+                    "name": "TypeDoc",
+                    "color": "#4F6228",
+                    "description": "Генерация docs из TypeScript"
+                },
+                {
+                    "id": "swagger",
+                    "name": "Swagger / OpenAPI",
+                    "color": "#85EA2D",
+                    "description": "Документация REST API"
+                }
+            ]
+        },
+        {
+            "id": "env",
+            "name": "Переменные окружения",
+            "icon": "",
+            "color": "#14B8A6",
+            "description": "Управление конфигами и секретами",
+            "libraries": [
+                {
+                    "id": "dotenv",
+                    "name": "dotenv",
+                    "color": "#ECD53F",
+                    "description": "Загрузка .env файлов"
+                },
+                {
+                    "id": "envalid",
+                    "name": "envalid",
+                    "color": "#14B8A6",
+                    "description": "Валидация env-переменных"
+                },
+                {
+                    "id": "zod-env",
+                    "name": "Zod env",
+                    "color": "#3178C6",
+                    "description": "Типизированные env через Zod"
+                },
+                {
+                    "id": "direnv",
+                    "name": "direnv",
+                    "color": "#000000",
+                    "description": "Автозагрузка env при cd"
+                }
+            ]
+        },
+        {
+            "id": "git",
+            "name": "Git и версионирование",
+            "icon": "",
+            "color": "#F05032",
+            "description": "Инструменты вокруг Git и управления версиями",
+            "libraries": [
+                {
+                    "id": "semantic-release",
+                    "name": "semantic-release",
+                    "color": "#494949",
+                    "description": "Автоматический semver из коммитов"
+                },
+                {
+                    "id": "changesets",
+                    "name": "Changesets",
+                    "color": "#000000",
+                    "description": "Управление версиями в монорепе"
+                },
+                {
+                    "id": "lefthook",
+                    "name": "Lefthook",
+                    "color": "#FF4E50",
+                    "description": "Быстрая замена Husky на Go"
+                },
+                {
+                    "id": "gitmoji",
+                    "name": "Gitmoji",
+                    "color": "#FFDD67",
+                    "description": "Эмодзи в коммит-сообщениях"
+                }
+            ]
+        },
+        {
+            "id": "analytics",
+            "name": "Аналитика",
+            "icon": "",
+            "color": "#EC4899",
+            "description": "Сбор метрик и поведенческой аналитики",
+            "libraries": [
+                {
+                    "id": "plausible",
+                    "name": "Plausible",
+                    "color": "#5850EC",
+                    "description": "Privacy-friendly аналитика"
+                },
+                {
+                    "id": "umami",
+                    "name": "Umami",
+                    "color": "#000000",
+                    "description": "Open-source аналитика"
+                },
+                {
+                    "id": "posthog",
+                    "name": "PostHog",
+                    "color": "#1D4AFF",
+                    "description": "Product analytics платформа"
+                },
+                {
+                    "id": "mixpanel",
+                    "name": "Mixpanel",
+                    "color": "#7856FF",
+                    "description": "Event-based аналитика"
+                },
+                {
+                    "id": "ga4",
+                    "name": "Google Analytics 4",
+                    "color": "#E37400",
+                    "description": "Веб-аналитика от Google"
+                }
+            ]
+        }
+    ]
+}
