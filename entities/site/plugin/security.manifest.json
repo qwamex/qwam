@@ -1,0 +1,72 @@
+{
+    "id": "setting@security",
+    "type": "setting",
+    "author": "bulatik205",
+    "name": "Требования к безопасности",
+    "description": "Политики паролей, шифрование, 2FA и соответствие законам о персональных данных (GDPR/152-ФЗ).",
+    "version": "1.0.0",
+    "entry": "security.html",
+    "ui": {
+        "mode": "default",
+        "title": "Безопасность",
+        "cardDescription": "Настройки аутентификации, шифрования и compliance"
+    },
+    "dataSchema": {
+        "type": "object",
+        "required": [
+            "passwordPolicy"
+        ],
+        "properties": {
+            "passwordPolicy": {
+                "type": "string"
+            },
+            "twoFactorAuth": {
+                "type": "string"
+            },
+            "encryption": {
+                "type": "string"
+            },
+            "gdprCompliance": {
+                "type": "string"
+            },
+            "personalDataHandling": {
+                "type": "string"
+            }
+        }
+    },
+    "fields": {
+        "passwordPolicy": {
+            "require": true,
+            "label": "Требования к паролям",
+            "description": "Минимальная длина, сложность, срок действия, история паролей",
+            "placeholder": "Минимум 8 символов, 1 заглавная, 1 цифра, спецсимвол не обязателен. Ротация раз в 90 дней."
+        },
+        "twoFactorAuth": {
+            "require": false,
+            "label": "Двухфакторная аутентификация (2FA)",
+            "description": "Какие методы поддерживаются и для кого обязательны",
+            "placeholder": "TOTP (Google Authenticator) обязательно для админов, SMS опционально для пользователей"
+        },
+        "encryption": {
+            "require": false,
+            "label": "Шифрование данных",
+            "description": "Алгоритмы, ключи, хранение чувствительных полей",
+            "placeholder": "AES-256-GCM для PII в БД, TLS 1.3 для трафика, bcrypt для хешей паролей"
+        },
+        "gdprCompliance": {
+            "require": false,
+            "label": "GDPR / 152-ФЗ Compliance",
+            "description": "Согласия, право на удаление, DPO, трансграничная передача",
+            "placeholder": "Чекбокс согласия при регистрации, кнопка 'Удалить аккаунт' в профиле, серверы только в РФ"
+        },
+        "personalDataHandling": {
+            "require": false,
+            "label": "Обработка персональных данных",
+            "description": "Категории данных, цели сбора, сроки хранения, третьи стороны",
+            "placeholder": "Email и телефон — для уведомлений. Хранение до удаления аккаунта + 3 года по закону. Не передаём рекламным сетям."
+        }
+    },
+    "extract": {
+        "mode": "plugin"
+    }
+}
