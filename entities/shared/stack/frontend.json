@@ -1,0 +1,621 @@
+{
+    "id": "stack@frontend",
+    "type": "frontend",
+    "name": "Фронтенд",
+    "description": "Фреймворки и библиотеки для клиентской части",
+    "itemsLabel": "фреймворки и библиотеки",
+    "items": [
+        {
+            "id": "react",
+            "name": "React",
+            "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
+            "color": "#61DAFB",
+            "description": "Библиотека для создания пользовательских интерфейсов",
+            "libraries": [
+                {
+                    "id": "redux",
+                    "name": "Redux",
+                    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redux/redux-original.svg",
+                    "color": "#764ABC",
+                    "description": "Предсказуемый контейнер состояния"
+                },
+                {
+                    "id": "zustand",
+                    "name": "Zustand",
+                    "icon": "",
+                    "color": "#444444",
+                    "description": "Минималистичный state manager"
+                },
+                {
+                    "id": "react-router",
+                    "name": "React Router",
+                    "icon": "",
+                    "color": "#CA4247",
+                    "description": "Маршрутизация для React"
+                },
+                {
+                    "id": "tanstack-query",
+                    "name": "TanStack Query",
+                    "icon": "",
+                    "color": "#FF4154",
+                    "description": "Мощный async state manager"
+                },
+                {
+                    "id": "react-hook-form",
+                    "name": "React Hook Form",
+                    "icon": "",
+                    "color": "#EC5990",
+                    "description": "Производительные формы"
+                },
+                {
+                    "id": "framer-motion",
+                    "name": "Framer Motion",
+                    "icon": "",
+                    "color": "#0055FF",
+                    "description": "Библиотека анимаций"
+                }
+            ]
+        },
+        {
+            "id": "vue",
+            "name": "Vue",
+            "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg",
+            "color": "#42B883",
+            "description": "Прогрессивный фреймворк для построения UI",
+            "libraries": [
+                {
+                    "id": "pinia",
+                    "name": "Pinia",
+                    "icon": "",
+                    "color": "#FFD859",
+                    "description": "Интуитивный store для Vue"
+                },
+                {
+                    "id": "vue-router",
+                    "name": "Vue Router",
+                    "icon": "",
+                    "color": "#42B883",
+                    "description": "Официальный роутер Vue"
+                },
+                {
+                    "id": "vueuse",
+                    "name": "VueUse",
+                    "icon": "",
+                    "color": "#42B883",
+                    "description": "Коллекция composition утилит"
+                },
+                {
+                    "id": "vuetify",
+                    "name": "Vuetify",
+                    "icon": "",
+                    "color": "#1867C0",
+                    "description": "Material Design компоненты"
+                },
+                {
+                    "id": "nuxt",
+                    "name": "Nuxt",
+                    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nuxtjs/nuxtjs-original.svg",
+                    "color": "#00DC82",
+                    "description": "Vue мета-фреймворк"
+                },
+                {
+                    "id": "vite-vue",
+                    "name": "Vite",
+                    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vitejs/vitejs-original.svg",
+                    "color": "#646CFF",
+                    "description": "Быстрый сборщик"
+                }
+            ]
+        },
+        {
+            "id": "angular",
+            "name": "Angular",
+            "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/angularjs/angularjs-original.svg",
+            "color": "#DD0031",
+            "description": "Платформа для создания веб-приложений",
+            "libraries": [
+                {
+                    "id": "ngrx",
+                    "name": "NgRx",
+                    "icon": "",
+                    "color": "#BA2BD2",
+                    "description": "Reactive state management"
+                },
+                {
+                    "id": "rxjs",
+                    "name": "RxJS",
+                    "icon": "",
+                    "color": "#D81E5B",
+                    "description": "Reactive Extensions для JS"
+                },
+                {
+                    "id": "angular-material",
+                    "name": "Angular Material",
+                    "icon": "",
+                    "color": "#000000",
+                    "description": "UI компоненты от Google"
+                },
+                {
+                    "id": "angular-cli",
+                    "name": "Angular CLI",
+                    "icon": "",
+                    "color": "#000000",
+                    "description": "Инструмент командной строки"
+                },
+                {
+                    "id": "ngxs",
+                    "name": "NGXS",
+                    "icon": "",
+                    "color": "#F31F26",
+                    "description": "State management pattern"
+                },
+                {
+                    "id": "akita",
+                    "name": "Akita",
+                    "icon": "",
+                    "color": "#31A3F7",
+                    "description": "State management для Angular"
+                }
+            ]
+        },
+        {
+            "id": "svelte",
+            "name": "Svelte",
+            "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/svelte/svelte-original.svg",
+            "color": "#FF3E00",
+            "description": "Компилируемый фреймворк без virtual DOM",
+            "libraries": [
+                {
+                    "id": "sveltekit",
+                    "name": "SvelteKit",
+                    "icon": "",
+                    "color": "#FF3E00",
+                    "description": "Фреймворк для приложений на Svelte"
+                },
+                {
+                    "id": "svelte-store",
+                    "name": "Svelte Store",
+                    "icon": "",
+                    "color": "#FF3E00",
+                    "description": "Встроенный reactive store"
+                },
+                {
+                    "id": "svelte-query",
+                    "name": "TanStack Query Svelte",
+                    "icon": "",
+                    "color": "#FF4154",
+                    "description": "Async state для Svelte"
+                },
+                {
+                    "id": "svelte-forms",
+                    "name": "Forms Library",
+                    "icon": "",
+                    "color": "#FF3E00",
+                    "description": "Валидация форм"
+                },
+                {
+                    "id": "svelte-motion",
+                    "name": "Svelte Motion",
+                    "icon": "",
+                    "color": "#FF3E00",
+                    "description": "Анимации для Svelte"
+                },
+                {
+                    "id": "tailwind-svelte",
+                    "name": "Tailwind CSS",
+                    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg",
+                    "color": "#06B6D4",
+                    "description": "Utility-first CSS"
+                }
+            ]
+        },
+        {
+            "id": "nextjs",
+            "name": "Next.js",
+            "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg",
+            "color": "#000000",
+            "description": "React мета-фреймворк с SSR",
+            "libraries": [
+                {
+                    "id": "next-auth",
+                    "name": "NextAuth.js",
+                    "icon": "",
+                    "color": "#000000",
+                    "description": "Аутентификация для Next.js"
+                },
+                {
+                    "id": "next-prisma",
+                    "name": "Prisma",
+                    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/prisma/prisma-original.svg",
+                    "color": "#2D3748",
+                    "description": "TypeScript ORM"
+                },
+                {
+                    "id": "next-trpc",
+                    "name": "tRPC",
+                    "icon": "",
+                    "color": "#2596BE",
+                    "description": "End-to-end type-safe APIs"
+                },
+                {
+                    "id": "next-intl",
+                    "name": "next-intl",
+                    "icon": "",
+                    "color": "#000000",
+                    "description": "Интернационализация"
+                },
+                {
+                    "id": "next-mdx",
+                    "name": "MDX",
+                    "icon": "",
+                    "color": "#000000",
+                    "description": "Markdown + JSX"
+                },
+                {
+                    "id": "next-swr",
+                    "name": "SWR",
+                    "icon": "",
+                    "color": "#000000",
+                    "description": "React Hooks для данных"
+                }
+            ]
+        },
+        {
+            "id": "nuxt",
+            "name": "Nuxt",
+            "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nuxtjs/nuxtjs-original.svg",
+            "color": "#00DC82",
+            "description": "Vue мета-фреймворк с SSR",
+            "libraries": [
+                {
+                    "id": "nuxt-content",
+                    "name": "Nuxt Content",
+                    "icon": "",
+                    "color": "#00DC82",
+                    "description": "Git-based CMS для Nuxt"
+                },
+                {
+                    "id": "nuxt-pinia",
+                    "name": "Pinia",
+                    "icon": "",
+                    "color": "#FFD859",
+                    "description": "Store для Nuxt"
+                },
+                {
+                    "id": "nuxt-image",
+                    "name": "Nuxt Image",
+                    "icon": "",
+                    "color": "#00DC82",
+                    "description": "Оптимизация изображений"
+                },
+                {
+                    "id": "nuxt-auth",
+                    "name": "Nuxt Auth",
+                    "icon": "",
+                    "color": "#00DC82",
+                    "description": "Модуль аутентификации"
+                },
+                {
+                    "id": "nuxt-i18n",
+                    "name": "Nuxt I18n",
+                    "icon": "",
+                    "color": "#00DC82",
+                    "description": "Интернационализация"
+                },
+                {
+                    "id": "nuxt-ui",
+                    "name": "Nuxt UI",
+                    "icon": "",
+                    "color": "#00DC82",
+                    "description": "UI библиотека для Nuxt"
+                }
+            ]
+        },
+        {
+            "id": "solid",
+            "name": "Solid",
+            "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/solid/solid-original.svg",
+            "color": "#2C4F7C",
+            "description": "Реактивный UI библиотеку без virtual DOM",
+            "libraries": [
+                {
+                    "id": "solid-router",
+                    "name": "Solid Router",
+                    "icon": "",
+                    "color": "#2C4F7C",
+                    "description": "Официальный роутер"
+                },
+                {
+                    "id": "solid-primitives",
+                    "name": "Solid Primitives",
+                    "icon": "",
+                    "color": "#2C4F7C",
+                    "description": "Коллекция утилит"
+                },
+                {
+                    "id": "solid-query",
+                    "name": "TanStack Query Solid",
+                    "icon": "",
+                    "color": "#FF4154",
+                    "description": "Async state для Solid"
+                },
+                {
+                    "id": "solid-start",
+                    "name": "Solid Start",
+                    "icon": "",
+                    "color": "#2C4F7C",
+                    "description": "Мета-фреймворк для Solid"
+                },
+                {
+                    "id": "solid-marked",
+                    "name": "Solid Markdown",
+                    "icon": "",
+                    "color": "#2C4F7C",
+                    "description": "Markdown рендеринг"
+                },
+                {
+                    "id": "solid-tailwind",
+                    "name": "Tailwind CSS",
+                    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg",
+                    "color": "#06B6D4",
+                    "description": "Utility-first CSS"
+                }
+            ]
+        },
+        {
+            "id": "astro",
+            "name": "Astro",
+            "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/astro/astro-original.svg",
+            "color": "#BC52EE",
+            "description": "Фреймворк для контент-сайтов",
+            "libraries": [
+                {
+                    "id": "astro-db",
+                    "name": "Astro DB",
+                    "icon": "",
+                    "color": "#BC52EE",
+                    "description": "Встроенная TypeScript БД"
+                },
+                {
+                    "id": "astro-mdx",
+                    "name": "MDX",
+                    "icon": "",
+                    "color": "#000000",
+                    "description": "Markdown + JSX"
+                },
+                {
+                    "id": "astro-tailwind",
+                    "name": "Tailwind CSS",
+                    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg",
+                    "color": "#06B6D4",
+                    "description": "Utility-first CSS"
+                },
+                {
+                    "id": "astro-react",
+                    "name": "React интеграция",
+                    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
+                    "color": "#61DAFB",
+                    "description": "React компоненты в Astro"
+                },
+                {
+                    "id": "astro-vue",
+                    "name": "Vue интеграция",
+                    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg",
+                    "color": "#42B883",
+                    "description": "Vue компоненты в Astro"
+                },
+                {
+                    "id": "astro-svelte",
+                    "name": "Svelte интеграция",
+                    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/svelte/svelte-original.svg",
+                    "color": "#FF3E00",
+                    "description": "Svelte компоненты в Astro"
+                }
+            ]
+        },
+        {
+            "id": "preact",
+            "name": "Preact",
+            "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/preact/preact-original.svg",
+            "color": "#673AB8",
+            "description": "Быстрая альтернатива React размером 3kB",
+            "libraries": [
+                {
+                    "id": "preact-signals",
+                    "name": "Preact Signals",
+                    "icon": "",
+                    "color": "#673AB8",
+                    "description": "Реактивные примитивы"
+                },
+                {
+                    "id": "preact-router",
+                    "name": "Preact Router",
+                    "icon": "",
+                    "color": "#673AB8",
+                    "description": "Маршрутизация для Preact"
+                },
+                {
+                    "id": "preact-compat",
+                    "name": "Preact Compat",
+                    "icon": "",
+                    "color": "#673AB8",
+                    "description": "Совместимость с React"
+                },
+                {
+                    "id": "preact-render",
+                    "name": "Render to String",
+                    "icon": "",
+                    "color": "#673AB8",
+                    "description": "SSR для Preact"
+                },
+                {
+                    "id": "preact-hooks",
+                    "name": "Preact Hooks",
+                    "icon": "",
+                    "color": "#673AB8",
+                    "description": "Hooks API"
+                },
+                {
+                    "id": "preact-cli",
+                    "name": "Preact CLI",
+                    "icon": "",
+                    "color": "#673AB8",
+                    "description": "Инструмент сборки"
+                }
+            ]
+        },
+        {
+            "id": "lit",
+            "name": "Lit",
+            "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/lit/lit-original.svg",
+            "color": "#00BCD4",
+            "description": "Простая библиотека для веб-компонентов",
+            "libraries": [
+                {
+                    "id": "lit-router",
+                    "name": "Lit Router",
+                    "icon": "",
+                    "color": "#00BCD4",
+                    "description": "Маршрутизация для Lit"
+                },
+                {
+                    "id": "shoelace",
+                    "name": "Shoelace",
+                    "icon": "",
+                    "color": "#00BCD4",
+                    "description": "Набор веб-компонентов"
+                },
+                {
+                    "id": "lit-mobx",
+                    "name": "Lit MobX",
+                    "icon": "",
+                    "color": "#00BCD4",
+                    "description": "MobX интеграция"
+                },
+                {
+                    "id": "lit-element",
+                    "name": "LitElement",
+                    "icon": "",
+                    "color": "#00BCD4",
+                    "description": "Базовый класс для компонентов"
+                },
+                {
+                    "id": "lit-redux",
+                    "name": "Redux Connector",
+                    "icon": "",
+                    "color": "#764ABC",
+                    "description": "Redux для Lit"
+                },
+                {
+                    "id": "lit-tailwind",
+                    "name": "Tailwind CSS",
+                    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg",
+                    "color": "#06B6D4",
+                    "description": "Utility-first CSS"
+                }
+            ]
+        },
+        {
+            "id": "alpine",
+            "name": "Alpine.js",
+            "icon": "",
+            "color": "#8BC0D0",
+            "description": "Минимальный фреймворк для HTML",
+            "libraries": [
+                {
+                    "id": "alpine-persist",
+                    "name": "Alpine Persist",
+                    "icon": "",
+                    "color": "#8BC0D0",
+                    "description": "Сохранение состояния"
+                },
+                {
+                    "id": "alpine-morph",
+                    "name": "Alpine Morph",
+                    "icon": "",
+                    "color": "#8BC0D0",
+                    "description": "Морфинг DOM"
+                },
+                {
+                    "id": "alpine-focus",
+                    "name": "Alpine Focus",
+                    "icon": "",
+                    "color": "#8BC0D0",
+                    "description": "Управление фокусом"
+                },
+                {
+                    "id": "alpine-intersect",
+                    "name": "Alpine Intersect",
+                    "icon": "",
+                    "color": "#8BC0D0",
+                    "description": "Intersection Observer"
+                },
+                {
+                    "id": "alpine-sort",
+                    "name": "Alpine Sort",
+                    "icon": "",
+                    "color": "#8BC0D0",
+                    "description": "Сортировка списков"
+                },
+                {
+                    "id": "alpine-csp",
+                    "name": "CSP Build",
+                    "icon": "",
+                    "color": "#8BC0D0",
+                    "description": "Content Security Policy"
+                }
+            ]
+        },
+        {
+            "id": "qwik",
+            "name": "Qwik",
+            "icon": "",
+            "color": "#18B6F6",
+            "description": "Мгновенная загрузка с resumability",
+            "libraries": [
+                {
+                    "id": "qwik-city",
+                    "name": "Qwik City",
+                    "icon": "",
+                    "color": "#18B6F6",
+                    "description": "Мета-фреймворк для Qwik"
+                },
+                {
+                    "id": "qwik-react",
+                    "name": "Qwik React",
+                    "icon": "",
+                    "color": "#61DAFB",
+                    "description": "React компоненты в Qwik"
+                },
+                {
+                    "id": "qwik-builder",
+                    "name": "Builder.io",
+                    "icon": "",
+                    "color": "#18B6F6",
+                    "description": "Visual CMS"
+                },
+                {
+                    "id": "qwik-tailwind",
+                    "name": "Tailwind CSS",
+                    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg",
+                    "color": "#06B6D4",
+                    "description": "Utility-first CSS"
+                },
+                {
+                    "id": "qwik-supabase",
+                    "name": "Supabase",
+                    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/supabase/supabase-original.svg",
+                    "color": "#3ECF8E",
+                    "description": "Backend as a Service"
+                },
+                {
+                    "id": "qwik-partytown",
+                    "name": "Partytown",
+                    "icon": "",
+                    "color": "#18B6F6",
+                    "description": "Перенос скриптов в web worker"
+                }
+            ]
+        }
+    ]
+}
