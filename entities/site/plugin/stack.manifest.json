@@ -47,7 +47,7 @@
             "placeholder": "Высоконагруженный API с микросервисной архитектурой"
         },
         "frontend": {
-            "require": false,
+            "require": true,
             "label": "Фронтенд",
             "type": "structured-stack",
             "catalogRef": "stack/frontend.json",
@@ -55,7 +55,7 @@
             "placeholder": "React 18 + Vite, React Router, Zustand"
         },
         "database": {
-            "require": false,
+            "require": true,
             "label": "База данных",
             "type": "structured-stack",
             "catalogRef": "stack/database.json",
