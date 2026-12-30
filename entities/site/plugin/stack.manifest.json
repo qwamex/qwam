@@ -14,27 +14,20 @@
     "dataSchema": {
         "type": "object",
         "required": [
-            "frontend",
-            "backend",
-            "database",
-            "structure"
+            "backend"
         ],
         "properties": {
-            "frontend": {
-                "type": "string",
-                "minLength": 1
-            },
             "backend": {
-                "type": "string",
-                "minLength": 1
+                "type": "object"
+            },
+            "frontend": {
+                "type": "string"
             },
             "database": {
-                "type": "string",
-                "minLength": 1
+                "type": "string"
             },
             "structure": {
-                "type": "string",
-                "minLength": 1
+                "type": "string"
             },
             "styles": {
                 "type": "string"
@@ -45,42 +38,43 @@
         }
     },
     "fields": {
-        "frontend": {
+        "backend": {
             "require": true,
+            "label": "Бэкенд",
+            "type": "structured-stack",
+            "catalogRef": "shared/stack/backend.json",
+            "description": "Опишите серверную часть: язык, фреймворк и так далее",
+            "placeholder": "Высоконагруженный API с микросервисной архитектурой"
+        },
+        "frontend": {
+            "require": false,
             "label": "Фронтенд",
             "description": "Опишите фреймворк/библиотеку для клиентской части",
             "placeholder": "React 18 + Vite, React Router, Zustand для состояния"
         },
-        "backend": {
-            "require": true,
-            "label": "Бэкенд",
-            "description": "Опишите серверную часть: язык, фреймворк и так далее",
-            "placeholder": "Node.js + Express, REST API, JWT-авторизация",
-            "extension": "stack@languages"
-        },
         "database": {
-            "require": true,
+            "require": false,
             "label": "База данных",
-            "description": "Опишите СУБД и способ работы с ней: PostgreSQL, MySQL и прочие",
+            "description": "Опишите СУБД и способ работы с ней",
             "placeholder": "PostgreSQL + Prisma ORM"
         },
         "structure": {
-            "require": true,
+            "require": false,
             "label": "Структура",
             "description": "Опишите организацию кода в проекте",
-            "placeholder": ""
+            "placeholder": "Clean Architecture, слои: handlers, services, repositories"
         },
         "styles": {
             "require": false,
             "label": "Стили",
-            "description": "Опишите подход к стилизации, какие технологии",
-            "placeholder": "Tailwind CSS + shadcn/ui, тёмная тема по prefers-color-scheme"
+            "description": "Опишите подход к стилизации",
+            "placeholder": "Tailwind CSS + shadcn/ui"
         },
         "other": {
             "require": false,
             "label": "Остальное",
-            "description": "Всё, что не попало в основные поля: сборщик, тесты, линтеры, CI/CD, хостинг, деплой, мониторинг, Docker и т.п.",
-            "placeholder": "Vite, ESLint + Prettier, Vitest, деплой на Vercel, GitHub Actions для CI"
+            "description": "Всё, что не попало в основные поля",
+            "placeholder": "Vite, ESLint, Docker, CI/CD"
         }
     },
     "extract": {
