@@ -31,7 +31,6 @@
             line-height: 1.5;
         }
 
-        /* ===== Кнопки ===== */
         .btn-add {
             display: flex;
             align-items: center;
@@ -57,7 +56,6 @@
             background: rgba(131, 166, 206, 0.05);
         }
 
-        /* ===== Иконки (SVG) ===== */
         .db-card__icon,
         .table-card__icon {
             flex-shrink: 0;
@@ -85,7 +83,6 @@
             color: var(--accent);
         }
 
-        /* ===== Карточка БД ===== */
         .db-card {
             border: 1px solid var(--border);
             border-radius: 16px;
@@ -179,7 +176,6 @@
             display: none;
         }
 
-        /* ===== Карточка таблицы ===== */
         .table-card {
             border: 1px solid var(--border);
             border-radius: 12px;
@@ -273,7 +269,6 @@
             display: none;
         }
 
-        /* ===== Кнопки внутри ===== */
         .btn-add-table {
             display: flex;
             align-items: center;
@@ -298,7 +293,6 @@
             opacity: 1;
         }
 
-        /* ===== Таблица полей ===== */
         .fields-table {
             width: 100%;
             border-collapse: collapse;
@@ -355,11 +349,17 @@
         }
 
         .field-input--size {
-            width: 70px;
+            width: 60px;
         }
 
         .field-input--default {
-            width: 100px;
+            width: 80px;
+        }
+
+        .field-input--comment {
+            width: 100%;
+            font-style: italic;
+            opacity: 0.9;
         }
 
         .field-select {
@@ -596,13 +596,14 @@
                 tableEl.innerHTML = `
             <thead>
                 <tr>
-                    <th style="width:22%">Имя поля</th>
-                    <th style="width:18%">Тип</th>
-                    <th style="width:10%">Объём</th>
-                    <th style="width:16%">По умолчанию</th>
-                    <th style="width:7%">NULL</th>
-                    <th style="width:7%">A_I</th>
-                    <th style="width:20%"></th>
+                    <th style="width:18%">Имя</th>
+                    <th style="width:14%">Тип</th>
+                    <th style="width:8%">Объём</th>
+                    <th style="width:12%">Default</th>
+                    <th style="width:6%">NULL</th>
+                    <th style="width:6%">A_I</th>
+                    <th style="width:28%">Комментарий</th>
+                    <th style="width:8%"></th>
                 </tr>
             </thead>
             <tbody></tbody>
@@ -635,7 +636,7 @@
             const nameInput = document.createElement('input');
             nameInput.className = 'field-input field-input--name';
             nameInput.type = 'text';
-            nameInput.placeholder = 'field_name';
+            nameInput.placeholder = 'id';
             nameInput.value = field.name || '';
             nameInput.addEventListener('input', e => { field.name = e.target.value; debouncedChange(); });
             nameTd.appendChild(nameInput);
@@ -690,6 +691,18 @@
             });
             aiTd.appendChild(aiCb);
 
+            const commentTd = document.createElement('td');
+            const commentInput = document.createElement('input');
+            commentInput.className = 'field-input field-input--comment';
+            commentInput.type = 'text';
+            commentInput.placeholder = 'назначение поля...';
+            commentInput.value = field.comment || '';
+            commentInput.addEventListener('input', e => {
+                field.comment = e.target.value;
+                debouncedChange();
+            });
+            commentTd.appendChild(commentInput);
+
             const actionTd = document.createElement('td');
             const removeBtn = document.createElement('button');
             removeBtn.className = 'field-remove';
@@ -699,7 +712,8 @@
             actionTd.appendChild(removeBtn);
 
             tr.appendChild(nameTd); tr.appendChild(typeTd); tr.appendChild(sizeTd);
-            tr.appendChild(defaultTd); tr.appendChild(nullTd); tr.appendChild(aiTd); tr.appendChild(actionTd);
+            tr.appendChild(defaultTd); tr.appendChild(nullTd); tr.appendChild(aiTd);
+            tr.appendChild(commentTd); tr.appendChild(actionTd);
             return tr;
         }
 
@@ -753,7 +767,7 @@
             const table = blob.databases[dbIdx].tables[tableIdx];
             if (!table.fields) table.fields = [];
             table.fields.push({
-                id: uid(), name: '', type: 'INT', size: '', default: '', nullable: false, autoIncrement: false
+                id: uid(), name: '', type: 'INT', size: '', default: '', nullable: false, autoIncrement: false, comment: ''
             });
             table.isCollapsed = false;
             blob.databases[dbIdx].isCollapsed = false;
@@ -795,6 +809,11 @@
                                     if (f.default) parts.push(`DEFAULT ${f.default}`);
                                     if (f.nullable) parts.push('NULL');
                                     else parts.push('NOT NULL');
+
+                                    if (f.comment?.trim()) {
+                                        parts.push(`-- ${f.comment.trim()}`);
+                                    }
+
                                     contextParts.push(`    ${parts.join(' ')}`);
                                 }
                             });
