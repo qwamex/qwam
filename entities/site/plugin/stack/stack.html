@@ -35,7 +35,6 @@
             border: 1px solid var(--border);
             border-radius: 16px;
             overflow: hidden;
-            /* Это важно для скругления углов */
             background: rgba(255, 255, 255, 0.5);
         }
 
@@ -51,7 +50,6 @@
             text-align: left;
             transition: background 0.2s;
             position: relative;
-            /* Чтобы быть поверх других элементов */
             z-index: 1;
         }
 
@@ -66,7 +64,6 @@
             min-width: 0;
             flex: 1;
             pointer-events: none;
-            /* Чтобы клик проходил сквозь текст на кнопку */
         }
 
         .section-title {
@@ -87,7 +84,6 @@
             opacity: 0.6;
             margin-left: 12px;
             pointer-events: none;
-            /* Чтобы клик проходил сквозь иконку на кнопку */
         }
 
         .section.is-collapsed .toggle-icon {
@@ -405,6 +401,116 @@
             opacity: 0.5;
             font-size: 13px;
         }
+
+        .cards-1x1-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        .card-1x1 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            padding: 20px;
+            border-radius: 16px;
+            border: 2px solid var(--border);
+            background: #fff;
+            cursor: pointer;
+            transition: all 0.2s;
+            min-height: 240px;
+        }
+
+        .card-1x1:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(13, 30, 76, 0.12);
+        }
+
+        .card-1x1.is-selected {
+            border-color: var(--accent-strong);
+            background: rgba(196, 140, 179, 0.05);
+            box-shadow: 0 0 0 3px rgba(196, 140, 179, 0.2);
+        }
+
+        .card-1x1__visual {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(131, 166, 206, 0.06);
+            border-radius: 12px;
+            padding: 16px;
+            overflow: hidden;
+        }
+
+        .card-1x1__diagram {
+            width: 100%;
+            height: 100%;
+            max-height: 200px;
+            object-fit: contain;
+        }
+
+        .card-1x1__info {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .card-1x1__name {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--fg);
+            line-height: 1.2;
+        }
+
+        .card-1x1__desc {
+            font-size: 13px;
+            color: var(--fg);
+            opacity: 0.8;
+            line-height: 1.5;
+        }
+
+        .card-1x1__tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 4px;
+        }
+
+        .card-1x1__tag {
+            padding: 4px 10px;
+            border-radius: 12px;
+            background: rgba(131, 166, 206, 0.15);
+            color: var(--fg);
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .card-1x1__layers {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .card-1x1__layer {
+            padding: 3px 8px;
+            border-radius: 6px;
+            background: rgba(13, 30, 76, 0.06);
+            color: var(--fg);
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        @media (max-width: 640px) {
+            .card-1x1 {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
 </head>
 
@@ -470,65 +576,186 @@
                 if (!catalog) continue;
 
                 if (!blob[sectionKey]) {
-                    blob[sectionKey] = { description: '', items: [] };
+                    blob[sectionKey] = catalog.layout === 'cards-1x1' ? { selected: [] } : { description: '', items: [] };
                 }
 
                 const section = document.createElement('div');
                 section.className = 'section is-collapsed';
                 section.id = `section-${sectionKey}`;
 
-                const itemsLabel = catalog.itemsLabel || 'элементы';
-
-                section.innerHTML = `
-      <button class="section-header" type="button">
-        <div class="section-title-group">
-          <div class="section-title">${config.label || sectionKey}</div>
-          <div class="section-desc">${config.description || ''}</div>
-        </div>
-        <div class="toggle-icon">▼</div>
-      </button>
-      
-      <div class="section-content">
-        <div class="field-group">
-          <label>Описание${config.require ? '<span class="req-mark">*</span>' : ''}</label>
-          <textarea id="${sectionKey}-desc" placeholder="${config.placeholder || ''}">${blob[sectionKey].description || ''}</textarea>
-        </div>
-
-        <div class="carousel" id="${sectionKey}-items-carousel">
-          <div class="carousel-label">Выберите ${itemsLabel}</div>
-          <div class="carousel-viewport">
-            <div class="carousel-track" id="${sectionKey}-items-track"></div>
-          </div>
-          <div class="carousel-controls">
-            <button class="carousel-btn" id="${sectionKey}-items-prev" type="button">←</button>
-            <button class="carousel-btn" id="${sectionKey}-items-next" type="button">→</button>
-          </div>
-        </div>
-
-        <div id="selected-${sectionKey}"></div>
-
-        <div class="carousel" id="${sectionKey}-libs-carousel" style="display: none;">
-          <div class="carousel-label">Выберите библиотеки и фреймворки</div>
-          <div class="carousel-viewport">
-            <div class="carousel-track" id="${sectionKey}-libs-track"></div>
-          </div>
-          <div class="carousel-controls">
-            <button class="carousel-btn" id="${sectionKey}-libs-prev" type="button">←</button>
-            <button class="carousel-btn" id="${sectionKey}-libs-next" type="button">→</button>
-          </div>
-        </div>
-
-        <div id="selected-${sectionKey}-libs"></div>
-      </div>
-    `;
+                if (catalog.layout === 'cards-1x1') {
+                    section.innerHTML = renderCards1x1Section(sectionKey, config, catalog);
+                } else {
+                    section.innerHTML = renderStandardSection(sectionKey, config, catalog);
+                }
 
                 app.appendChild(section);
 
-                renderItemsCarousel(sectionKey, catalog);
-                renderSelectedItems(sectionKey, catalog);
-                renderLibsCarousel(sectionKey, catalog);
-                renderSelectedLibs(sectionKey, catalog);
+                if (catalog.layout === 'cards-1x1') {
+                    renderSelectedCards1x1(sectionKey, catalog);
+                } else {
+                    renderItemsCarousel(sectionKey, catalog);
+                    renderSelectedItems(sectionKey, catalog);
+                    renderLibsCarousel(sectionKey, catalog);
+                    renderSelectedLibs(sectionKey, catalog);
+                }
             }
+        }
+
+        function renderStandardSection(sectionKey, config, catalog) {
+            const itemsLabel = catalog.itemsLabel || 'элементы';
+            return `
+    <button class="section-header" type="button">
+      <div class="section-title-group">
+        <div class="section-title">${config.label || sectionKey}</div>
+        <div class="section-desc">${config.description || ''}</div>
+      </div>
+      <div class="toggle-icon">▼</div>
+    </button>
+    <div class="section-content">
+      <div class="field-group">
+        <label>Описание${config.require ? '<span class="req-mark">*</span>' : ''}</label>
+        <textarea id="${sectionKey}-desc" placeholder="${config.placeholder || ''}">${blob[sectionKey].description || ''}</textarea>
+      </div>
+      <div class="carousel" id="${sectionKey}-items-carousel">
+        <div class="carousel-label">Выберите ${itemsLabel}</div>
+        <div class="carousel-viewport">
+          <div class="carousel-track" id="${sectionKey}-items-track"></div>
+        </div>
+        <div class="carousel-controls">
+          <button class="carousel-btn" id="${sectionKey}-items-prev" type="button">←</button>
+          <button class="carousel-btn" id="${sectionKey}-items-next" type="button">→</button>
+        </div>
+      </div>
+      <div id="selected-${sectionKey}"></div>
+      <div class="carousel" id="${sectionKey}-libs-carousel" style="display: none;">
+        <div class="carousel-label">Выберите библиотеки и фреймворки</div>
+        <div class="carousel-viewport">
+          <div class="carousel-track" id="${sectionKey}-libs-track"></div>
+        </div>
+        <div class="carousel-controls">
+          <button class="carousel-btn" id="${sectionKey}-libs-prev" type="button">←</button>
+          <button class="carousel-btn" id="${sectionKey}-libs-next" type="button">→</button>
+        </div>
+      </div>
+      <div id="selected-${sectionKey}-libs"></div>
+    </div>
+  `;
+        }
+
+        function renderCards1x1Section(sectionKey, config, catalog) {
+            return `
+    <button class="section-header" type="button">
+      <div class="section-title-group">
+        <div class="section-title">${config.label || sectionKey}</div>
+        <div class="section-desc">${config.description || ''}</div>
+      </div>
+      <div class="toggle-icon">▼</div>
+    </button>
+    <div class="section-content">
+      <div class="cards-1x1-grid" id="${sectionKey}-cards-grid"></div>
+      <div id="selected-${sectionKey}"></div>
+    </div>
+  `;
+        }
+
+        function renderSelectedCards1x1(sectionKey, catalog) {
+            const grid = document.getElementById(`${sectionKey}-cards-grid`);
+            const selectedContainer = document.getElementById(`selected-${sectionKey}`);
+            if (!grid || !selectedContainer) return;
+
+            const items = catalog.items || [];
+            const selectedIds = (blob[sectionKey]?.selected || []).map(s => s.id);
+
+            grid.innerHTML = '';
+            items.forEach(item => {
+                const isSelected = selectedIds.includes(item.id);
+                const card = document.createElement('div');
+                card.className = `card-1x1${isSelected ? ' is-selected' : ''}`;
+                card.dataset.itemId = item.id;
+
+                const tagsHtml = (item.bestFor || []).map(t => `<span class="card-1x1__tag">${t}</span>`).join('');
+                const layersHtml = (item.layers || []).map(l => `<li class="card-1x1__layer">${l}</li>`).join('');
+
+                card.innerHTML = `
+      <div class="card-1x1__visual">
+        <img class="card-1x1__diagram" src="/shared-assets/${item.diagram}" alt="${item.name}" />
+      </div>
+      <div class="card-1x1__info">
+        <div class="card-1x1__name">${item.name}</div>
+        <div class="card-1x1__desc">${item.description}</div>
+        <div class="card-1x1__tags">${tagsHtml}</div>
+        ${layersHtml ? `<ul class="card-1x1__layers">${layersHtml}</ul>` : ''}
+      </div>
+    `;
+
+                card.addEventListener('click', () => toggleCard1x1(sectionKey, item.id));
+                grid.appendChild(card);
+            });
+
+            renderSelectedChips1x1(sectionKey, catalog);
+        }
+
+        function renderSelectedChips1x1(sectionKey, catalog) {
+            const container = document.getElementById(`selected-${sectionKey}`);
+            if (!container) return;
+
+            const selected = blob[sectionKey]?.selected || [];
+            if (selected.length === 0) {
+                container.innerHTML = '';
+                return;
+            }
+
+            container.innerHTML = `<div class="chips-container" id="${sectionKey}-chips"></div>`;
+            const chipsContainer = document.getElementById(`${sectionKey}-chips`);
+
+            selected.forEach(sel => {
+                const item = catalog.items.find(i => i.id === sel.id);
+                if (!item) return;
+
+                const chip = document.createElement('div');
+                chip.className = 'chip';
+                chip.innerHTML = `
+      <span>${item.name}</span>
+      <button class="chip-expand" data-section="${sectionKey}" data-item-id="${sel.id}" title="Комментарий">💬</button>
+      <button class="chip-remove" data-section="${sectionKey}" data-item-id="${sel.id}" title="Удалить">×</button>
+    `;
+
+                if (sel.comment) {
+                    const commentDiv = document.createElement('div');
+                    commentDiv.className = 'chip-comment';
+                    commentDiv.textContent = sel.comment;
+                    chip.appendChild(commentDiv);
+                }
+
+                chipsContainer.appendChild(chip);
+            });
+        }
+
+        function toggleCard1x1(sectionKey, itemId) {
+            if (!blob[sectionKey]) blob[sectionKey] = { selected: [] };
+            const catalog = catalogs[sectionKey];
+            if (!catalog) return;
+
+            const selected = blob[sectionKey].selected || [];
+            const idx = selected.findIndex(s => s.id === itemId);
+
+            if (idx >= 0) {
+                selected.splice(idx, 1);
+            } else {
+                const itemData = catalog.items.find(i => i.id === itemId);
+                if (itemData) {
+                    selected.push({
+                        id: itemId,
+                        name: itemData.name,
+                        comment: ''
+                    });
+                }
+            }
+
+            blob[sectionKey].selected = selected;
+            renderSelectedCards1x1(sectionKey, catalog);
+            debouncedChange();
         }
 
         function renderItemsCarousel(sectionKey, catalog) {
