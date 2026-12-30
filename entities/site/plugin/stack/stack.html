@@ -31,7 +31,7 @@
         }
 
         .section {
-            margin-bottom: 32px;
+            margin-bottom: 24px;
             border: 1px solid var(--border);
             border-radius: 16px;
             overflow: hidden;
@@ -59,6 +59,8 @@
             display: flex;
             flex-direction: column;
             gap: 4px;
+            min-width: 0;
+            flex: 1;
         }
 
         .section-title {
@@ -77,6 +79,7 @@
             font-size: 18px;
             transition: transform 0.3s;
             opacity: 0.6;
+            margin-left: 12px;
         }
 
         .section.is-collapsed .toggle-icon {
@@ -85,7 +88,6 @@
 
         .section-content {
             padding: 0 20px 24px;
-            transition: all 0.3s ease;
             overflow: hidden;
         }
 
@@ -102,14 +104,6 @@
             font-size: 14px;
             font-weight: 600;
             margin-bottom: 6px;
-        }
-
-        .desc {
-            font-size: 12px;
-            color: var(--fg);
-            opacity: 0.7;
-            margin-bottom: 8px;
-            line-height: 1.4;
         }
 
         textarea,
@@ -290,6 +284,7 @@
             font-weight: 500;
             position: relative;
             transition: all 0.2s;
+            flex-wrap: wrap;
         }
 
         .chip:hover {
@@ -354,7 +349,8 @@
         }
 
         .chip-comment {
-            margin-top: 8px;
+            width: 100%;
+            margin-top: 4px;
             padding: 8px 12px;
             border-radius: 8px;
             background: rgba(131, 166, 206, 0.08);
@@ -412,14 +408,10 @@
         const app = document.getElementById('app');
         let manifest = {};
         let blob = {};
-        let catalog = null;
+        let catalogs = {};
+        let carouselState = {};
         let initialized = false;
         let debounceTimer = null;
-
-        let carouselState = {
-            languages: { page: 0, total: 0 },
-            libraries: { page: 0, total: 0 }
-        };
 
         function send(msg) {
             parent.postMessage(msg, '*');
@@ -436,78 +428,109 @@
             }
         }
 
-        function render() {
-            if (!catalog) {
-                app.innerHTML = '<div class="empty-state">Загрузка каталога...</div>';
-                return;
+        async function loadAllCatalogs() {
+            const fields = manifest.fields || {};
+            for (const [key, config] of Object.entries(fields)) {
+                if (config.catalogRef) {
+                    catalogs[key] = await loadCatalog(config.catalogRef);
+                    if (!carouselState[key]) {
+                        carouselState[key] = {
+                            items: { page: 0, total: 0 },
+                            libs: { page: 0, total: 0 }
+                        };
+                    }
+                }
             }
+        }
 
-            const fieldConfig = manifest.fields?.backend || {};
+        function migrateBlob() {
+            for (const key of Object.keys(blob)) {
+                if (blob[key] && blob[key].languages && !blob[key].items) {
+                    blob[key].items = blob[key].languages;
+                    delete blob[key].languages;
+                }
+            }
+        }
 
-              app.innerHTML = `
-    <div class="section is-collapsed" id="section-backend">
-      <button class="section-header" onclick="toggleSection('section-backend')">
+        function render() {
+            app.innerHTML = '';
+            const fields = manifest.fields || {};
+
+            for (const [sectionKey, config] of Object.entries(fields)) {
+                if (!config.catalogRef) continue;
+                const catalog = catalogs[sectionKey];
+                if (!catalog) continue;
+
+                if (!blob[sectionKey]) {
+                    blob[sectionKey] = { description: '', items: [] };
+                }
+
+                const section = document.createElement('div');
+                section.className = 'section is-collapsed';
+                section.id = `section-${sectionKey}`;
+
+                const itemsLabel = catalog.itemsLabel || 'элементы';
+
+                section.innerHTML = `
+      <button class="section-header" type="button">
         <div class="section-title-group">
-          <div class="section-title">${fieldConfig.label || 'Бэкенд'}</div>
-          <div class="section-desc">${fieldConfig.description || ''}</div>
+          <div class="section-title">${config.label || sectionKey}</div>
+          <div class="section-desc">${config.description || ''}</div>
         </div>
         <div class="toggle-icon">▼</div>
       </button>
       
       <div class="section-content">
         <div class="field-group">
-          <label>Описание${fieldConfig.require ? '<span class="req-mark">*</span>' : ''}</label>
-          <textarea id="backend-desc" placeholder="${fieldConfig.placeholder || ''}">${blob.backend?.description || ''}</textarea>
+          <label>Описание${config.require ? '<span class="req-mark">*</span>' : ''}</label>
+          <textarea id="${sectionKey}-desc" placeholder="${config.placeholder || ''}">${blob[sectionKey].description || ''}</textarea>
         </div>
 
-        <div class="carousel" id="languages-carousel">
-          <div class="carousel-label">Выберите языки программирования</div>
+        <div class="carousel" id="${sectionKey}-items-carousel">
+          <div class="carousel-label">Выберите ${itemsLabel}</div>
           <div class="carousel-viewport">
-            <div class="carousel-track" id="languages-track"></div>
+            <div class="carousel-track" id="${sectionKey}-items-track"></div>
           </div>
           <div class="carousel-controls">
-            <button class="carousel-btn" id="lang-prev">←</button>
-            <button class="carousel-btn" id="lang-next">→</button>
+            <button class="carousel-btn" id="${sectionKey}-items-prev" type="button">←</button>
+            <button class="carousel-btn" id="${sectionKey}-items-next" type="button">→</button>
           </div>
         </div>
 
-        <div id="selected-languages"></div>
+        <div id="selected-${sectionKey}"></div>
 
-        <div class="carousel" id="libraries-carousel" style="display: none;">
+        <div class="carousel" id="${sectionKey}-libs-carousel" style="display: none;">
           <div class="carousel-label">Выберите библиотеки и фреймворки</div>
           <div class="carousel-viewport">
-            <div class="carousel-track" id="libraries-track"></div>
+            <div class="carousel-track" id="${sectionKey}-libs-track"></div>
           </div>
           <div class="carousel-controls">
-            <button class="carousel-btn" id="lib-prev">←</button>
-            <button class="carousel-btn" id="lib-next">→</button>
+            <button class="carousel-btn" id="${sectionKey}-libs-prev" type="button">←</button>
+            <button class="carousel-btn" id="${sectionKey}-libs-next" type="button">→</button>
           </div>
         </div>
 
-        <div id="selected-libraries"></div>
+        <div id="selected-${sectionKey}-libs"></div>
       </div>
-    </div>
-  `;
+    `;
 
-            renderLanguagesCarousel();
-            renderSelectedLanguages();
-            renderLibrariesCarousel();
-            renderSelectedLibraries();
-        }
+                app.appendChild(section);
 
-        function toggleSection(id) {
-            const section = document.getElementById(id);
-            if (section) {
-                section.classList.toggle('is-collapsed');
+                renderItemsCarousel(sectionKey, catalog);
+                renderSelectedItems(sectionKey, catalog);
+                renderLibsCarousel(sectionKey, catalog);
+                renderSelectedLibs(sectionKey, catalog);
             }
         }
 
-        function renderLanguagesCarousel() {
-            const track = document.getElementById('languages-track');
-            const languages = catalog.languages || [];
+        function renderItemsCarousel(sectionKey, catalog) {
+            const track = document.getElementById(`${sectionKey}-items-track`);
+            if (!track) return;
+
+            const items = catalog.items || [];
             const itemsPerPage = 9;
-            const totalPages = Math.ceil(languages.length / itemsPerPage);
-            carouselState.languages.total = totalPages;
+            const totalPages = Math.ceil(items.length / itemsPerPage);
+            carouselState[sectionKey].items.total = totalPages;
 
             track.innerHTML = '';
 
@@ -516,59 +539,58 @@
                 pageEl.className = 'carousel-page';
 
                 const start = page * itemsPerPage;
-                const end = Math.min(start + itemsPerPage, languages.length);
+                const end = Math.min(start + itemsPerPage, items.length);
+
+                const blobItems = blob[sectionKey]?.items || [];
 
                 for (let i = start; i < end; i++) {
-                    const lang = languages[i];
-                    const isSelected = (blob.backend?.languages || []).some(l => l.id === lang.id);
+                    const item = items[i];
+                    const isSelected = blobItems.some(bi => bi.id === item.id);
 
-                    const item = document.createElement('div');
-                    item.className = `carousel-item${isSelected ? ' selected' : ''}`;
-                    item.dataset.id = lang.id;
+                    const itemEl = document.createElement('div');
+                    itemEl.className = `carousel-item${isSelected ? ' selected' : ''}`;
 
-                    const icon = lang.icon
-                        ? `<img src="${lang.icon}" alt="${lang.name}" />`
-                        : `<div class="carousel-item-icon-placeholder" style="background: ${lang.color}">${lang.name.charAt(0)}</div>`;
+                    const icon = item.icon
+                        ? `<img src="${item.icon}" alt="${item.name}" />`
+                        : `<div class="carousel-item-icon-placeholder" style="background: ${item.color}">${item.name.charAt(0)}</div>`;
 
-                    item.innerHTML = `
-        ${icon}
-        <div class="carousel-item-name">${lang.name}</div>
-      `;
-
-                    item.addEventListener('click', () => toggleLanguage(lang.id));
-                    pageEl.appendChild(item);
+                    itemEl.innerHTML = `${icon}<div class="carousel-item-name">${item.name}</div>`;
+                    itemEl.addEventListener('click', () => toggleItem(sectionKey, item.id));
+                    pageEl.appendChild(itemEl);
                 }
 
                 track.appendChild(pageEl);
             }
 
-            updateCarouselPosition('languages');
+            updateCarouselPosition(sectionKey, 'items');
         }
 
-        function renderLibrariesCarousel() {
-            const selectedLangs = blob.backend?.languages || [];
-            if (selectedLangs.length === 0) {
-                document.getElementById('libraries-carousel').style.display = 'none';
+        function renderLibsCarousel(sectionKey, catalog) {
+            const carousel = document.getElementById(`${sectionKey}-libs-carousel`);
+            const track = document.getElementById(`${sectionKey}-libs-track`);
+            if (!carousel || !track) return;
+
+            const blobItems = blob[sectionKey]?.items || [];
+            if (blobItems.length === 0) {
+                carousel.style.display = 'none';
                 return;
             }
 
-            document.getElementById('libraries-carousel').style.display = 'block';
+            carousel.style.display = 'block';
 
-            const track = document.getElementById('libraries-track');
             const allLibs = [];
-
-            selectedLangs.forEach(lang => {
-                const langData = catalog.languages.find(l => l.id === lang.id);
-                if (langData && langData.libraries) {
-                    langData.libraries.forEach(lib => {
-                        allLibs.push({ ...lib, parentId: lang.id, parentName: langData.name });
+            blobItems.forEach(blobItem => {
+                const catalogItem = catalog.items.find(i => i.id === blobItem.id);
+                if (catalogItem && catalogItem.libraries) {
+                    catalogItem.libraries.forEach(lib => {
+                        allLibs.push({ ...lib, parentId: blobItem.id });
                     });
                 }
             });
 
             const itemsPerPage = 9;
             const totalPages = Math.ceil(allLibs.length / itemsPerPage);
-            carouselState.libraries.total = totalPages;
+            carouselState[sectionKey].libs.total = totalPages;
 
             track.innerHTML = '';
 
@@ -581,69 +603,63 @@
 
                 for (let i = start; i < end; i++) {
                     const lib = allLibs[i];
-                    const isSelected = selectedLangs.some(lang =>
-                        (lang.libraries || []).some(l => l.id === lib.id)
-                    );
+                    const blobItem = blobItems.find(bi => bi.id === lib.parentId);
+                    const isSelected = blobItem?.libraries?.some(l => l.id === lib.id);
 
-                    const item = document.createElement('div');
-                    item.className = `carousel-item${isSelected ? ' selected' : ''}`;
-                    item.dataset.id = lib.id;
-                    item.dataset.parentId = lib.parentId;
+                    const itemEl = document.createElement('div');
+                    itemEl.className = `carousel-item${isSelected ? ' selected' : ''}`;
 
                     const icon = lib.icon
                         ? `<img src="${lib.icon}" alt="${lib.name}" />`
                         : `<div class="carousel-item-icon-placeholder" style="background: ${lib.color}">${lib.name.charAt(0)}</div>`;
 
-                    item.innerHTML = `
-        ${icon}
-        <div class="carousel-item-name">${lib.name}</div>
-      `;
-
-                    item.addEventListener('click', () => toggleLibrary(lib.parentId, lib.id, lib.name, lib.icon, lib.color));
-                    pageEl.appendChild(item);
+                    itemEl.innerHTML = `${icon}<div class="carousel-item-name">${lib.name}</div>`;
+                    itemEl.addEventListener('click', () => toggleLib(sectionKey, lib.parentId, lib.id));
+                    pageEl.appendChild(itemEl);
                 }
 
                 track.appendChild(pageEl);
             }
 
-            updateCarouselPosition('libraries');
+            updateCarouselPosition(sectionKey, 'libs');
         }
 
-        function renderSelectedLanguages() {
-            const container = document.getElementById('selected-languages');
-            const selectedLangs = blob.backend?.languages || [];
+        function renderSelectedItems(sectionKey, catalog) {
+            const container = document.getElementById(`selected-${sectionKey}`);
+            if (!container) return;
 
-            if (selectedLangs.length === 0) {
-                container.innerHTML = '<div class="empty-state">Выберите хотя бы один язык</div>';
+            const blobItems = blob[sectionKey]?.items || [];
+
+            if (blobItems.length === 0) {
+                container.innerHTML = '<div class="empty-state">Выберите из списка выше</div>';
                 return;
             }
 
-            container.innerHTML = '<div class="chips-container" id="lang-chips"></div>';
-            const chipsContainer = document.getElementById('lang-chips');
+            container.innerHTML = `<div class="chips-container" id="${sectionKey}-chips"></div>`;
+            const chipsContainer = document.getElementById(`${sectionKey}-chips`);
 
-            selectedLangs.forEach(lang => {
-                const langData = catalog.languages.find(l => l.id === lang.id);
-                if (!langData) return;
+            blobItems.forEach(blobItem => {
+                const catalogItem = catalog.items.find(i => i.id === blobItem.id);
+                if (!catalogItem) return;
 
                 const chip = document.createElement('div');
                 chip.className = 'chip';
-                chip.dataset.langId = lang.id;
 
-                const icon = langData.icon
-                    ? `<img src="${langData.icon}" alt="${langData.name}" />`
-                    : `<div class="chip-icon-placeholder" style="background: ${langData.color}">${langData.name.charAt(0)}</div>`;
+                const icon = catalogItem.icon
+                    ? `<img src="${catalogItem.icon}" alt="${catalogItem.name}" />`
+                    : `<div class="chip-icon-placeholder" style="background: ${catalogItem.color}">${catalogItem.name.charAt(0)}</div>`;
 
                 chip.innerHTML = `
       ${icon}
-      <span>${langData.name}</span>
-      <button class="chip-expand" data-lang-id="${lang.id}" title="Добавить комментарий">💬</button>
-      <button class="chip-remove" data-lang-id="${lang.id}" title="Удалить">×</button>
+      <span>${catalogItem.name}</span>
+      <button class="chip-expand" data-section="${sectionKey}" data-item-id="${blobItem.id}" title="Комментарий">💬</button>
+      <button class="chip-remove" data-section="${sectionKey}" data-item-id="${blobItem.id}" title="Удалить">×</button>
     `;
 
-                if (lang.comment) {
+                if (blobItem.comment) {
                     const commentDiv = document.createElement('div');
                     commentDiv.className = 'chip-comment';
-                    commentDiv.textContent = lang.comment;
+                    commentDiv.textContent = blobItem.comment;
                     chip.appendChild(commentDiv);
                 }
 
@@ -651,14 +667,16 @@
             });
         }
 
-        function renderSelectedLibraries() {
-            const container = document.getElementById('selected-libraries');
-            const selectedLangs = blob.backend?.languages || [];
+        function renderSelectedLibs(sectionKey, catalog) {
+            const container = document.getElementById(`selected-${sectionKey}-libs`);
+            if (!container) return;
 
+            const blobItems = blob[sectionKey]?.items || [];
             const allSelectedLibs = [];
-            selectedLangs.forEach(lang => {
-                (lang.libraries || []).forEach(lib => {
-                    allSelectedLibs.push({ ...lib, parentLangId: lang.id });
+
+            blobItems.forEach(blobItem => {
+                (blobItem.libraries || []).forEach(lib => {
+                    allSelectedLibs.push({ ...lib, parentItemId: blobItem.id });
                 });
             });
 
@@ -670,11 +688,11 @@
             container.innerHTML = `
     <div class="libraries-section">
       <div class="libraries-title">Выбранные библиотеки</div>
-      <div class="chips-container" id="lib-chips"></div>
+      <div class="chips-container" id="${sectionKey}-libs-chips"></div>
     </div>
   `;
 
-            const chipsContainer = document.getElementById('lib-chips');
+            const chipsContainer = document.getElementById(`${sectionKey}-libs-chips`);
 
             allSelectedLibs.forEach(lib => {
                 const chip = document.createElement('div');
@@ -687,8 +705,8 @@
                 chip.innerHTML = `
       ${icon}
       <span>${lib.name}</span>
-      <button class="chip-expand" data-lib-id="${lib.id}" data-parent-id="${lib.parentLangId}" title="Добавить комментарий">💬</button>
-      <button class="chip-remove" data-lib-id="${lib.id}" data-parent-id="${lib.parentLangId}" title="Удалить">×</button>
+      <button class="chip-expand" data-section="${sectionKey}" data-lib-id="${lib.id}" data-parent-id="${lib.parentItemId}" title="Комментарий">💬</button>
+      <button class="chip-remove" data-section="${sectionKey}" data-lib-id="${lib.id}" data-parent-id="${lib.parentItemId}" title="Удалить">×</button>
     `;
 
                 if (lib.comment) {
@@ -702,80 +720,94 @@
             });
         }
 
-        function toggleLanguage(langId) {
-            if (!blob.backend) blob.backend = { description: '', languages: [] };
+        function toggleItem(sectionKey, itemId) {
+            if (!blob[sectionKey]) blob[sectionKey] = { description: '', items: [] };
+            const catalog = catalogs[sectionKey];
+            if (!catalog) return;
 
-            const idx = blob.backend.languages.findIndex(l => l.id === langId);
+            const items = blob[sectionKey].items || [];
+            const idx = items.findIndex(i => i.id === itemId);
+
             if (idx >= 0) {
-                blob.backend.languages.splice(idx, 1);
+                items.splice(idx, 1);
             } else {
-                const langData = catalog.languages.find(l => l.id === langId);
-                if (langData) {
-                    blob.backend.languages.push({
-                        id: langId,
-                        name: langData.name,
+                const itemData = catalog.items.find(i => i.id === itemId);
+                if (itemData) {
+                    items.push({
+                        id: itemId,
+                        name: itemData.name,
                         comment: '',
                         libraries: []
                     });
                 }
             }
 
-            renderLanguagesCarousel();
-            renderSelectedLanguages();
-            renderLibrariesCarousel();
-            renderSelectedLibraries();
+            blob[sectionKey].items = items;
+
+            renderItemsCarousel(sectionKey, catalog);
+            renderSelectedItems(sectionKey, catalog);
+            renderLibsCarousel(sectionKey, catalog);
+            renderSelectedLibs(sectionKey, catalog);
             debouncedChange();
         }
 
-        function toggleLibrary(parentId, libId, libName, libIcon, libColor) {
-            if (!blob.backend) return;
+        function toggleLib(sectionKey, itemId, libId) {
+            if (!blob[sectionKey]) return;
+            const catalog = catalogs[sectionKey];
+            if (!catalog) return;
 
-            const lang = blob.backend.languages.find(l => l.id === parentId);
-            if (!lang) return;
+            const items = blob[sectionKey].items || [];
+            const item = items.find(i => i.id === itemId);
+            if (!item) return;
 
-            if (!lang.libraries) lang.libraries = [];
+            if (!item.libraries) item.libraries = [];
 
-            const idx = lang.libraries.findIndex(l => l.id === libId);
+            const idx = item.libraries.findIndex(l => l.id === libId);
             if (idx >= 0) {
-                lang.libraries.splice(idx, 1);
+                item.libraries.splice(idx, 1);
             } else {
-                lang.libraries.push({
-                    id: libId,
-                    name: libName,
-                    icon: libIcon,
-                    color: libColor,
-                    comment: ''
-                });
+                const itemData = catalog.items.find(i => i.id === itemId);
+                const libData = itemData?.libraries?.find(l => l.id === libId);
+                if (libData) {
+                    item.libraries.push({
+                        id: libId,
+                        name: libData.name,
+                        icon: libData.icon,
+                        color: libData.color,
+                        comment: ''
+                    });
+                }
             }
 
-            renderLibrariesCarousel();
-            renderSelectedLibraries();
+            renderLibsCarousel(sectionKey, catalog);
+            renderSelectedLibs(sectionKey, catalog);
             debouncedChange();
         }
 
-        function updateCarouselPosition(type) {
-            const track = document.getElementById(`${type}-track`);
-            const state = carouselState[type];
-            if (!track) return;
+        function updateCarouselPosition(sectionKey, type) {
+            const track = document.getElementById(`${sectionKey}-${type}-track`);
+            const state = carouselState[sectionKey]?.[type];
+            if (!track || !state) return;
             track.style.transform = `translateX(-${state.page * 100}%)`;
 
-            const prevBtn = document.getElementById(`${type === 'languages' ? 'lang' : 'lib'}-prev`);
-            const nextBtn = document.getElementById(`${type === 'languages' ? 'lang' : 'lib'}-next`);
+            const prevBtn = document.getElementById(`${sectionKey}-${type}-prev`);
+            const nextBtn = document.getElementById(`${sectionKey}-${type}-next`);
 
             if (prevBtn) prevBtn.disabled = state.page === 0;
             if (nextBtn) nextBtn.disabled = state.page >= state.total - 1;
         }
 
-        function navigateCarousel(type, direction) {
-            const state = carouselState[type];
+        function navigateCarousel(sectionKey, type, direction) {
+            const state = carouselState[sectionKey]?.[type];
+            if (!state) return;
             const newPage = state.page + direction;
             if (newPage >= 0 && newPage < state.total) {
                 state.page = newPage;
-                updateCarouselPosition(type);
+                updateCarouselPosition(sectionKey, type);
             }
         }
 
-        function handleCommentClick(btn, type, id, parentId = null) {
+        function handleCommentClick(btn, sectionKey, type, id, parentId = null) {
             const chip = btn.closest('.chip');
             const existingInput = chip.querySelector('.chip-comment-input');
             const existingCommentText = chip.querySelector('.chip-comment');
@@ -786,18 +818,18 @@
             }
 
             let currentVal = '';
-            if (type === 'lang') {
-                const lang = blob.backend.languages.find(l => l.id === id);
-                if (lang) currentVal = lang.comment || '';
+            const items = blob[sectionKey]?.items || [];
+
+            if (type === 'item') {
+                const item = items.find(i => i.id === id);
+                if (item) currentVal = item.comment || '';
             } else {
-                const lang = blob.backend.languages.find(l => l.id === parentId);
-                const lib = lang?.libraries?.find(l => l.id === id);
+                const item = items.find(i => i.id === parentId);
+                const lib = item?.libraries?.find(l => l.id === id);
                 if (lib) currentVal = lib.comment || '';
             }
 
-            if (existingCommentText) {
-                existingCommentText.remove();
-            }
+            if (existingCommentText) existingCommentText.remove();
 
             const input = document.createElement('input');
             input.type = 'text';
@@ -806,12 +838,12 @@
             input.value = currentVal;
 
             input.addEventListener('input', () => {
-                if (type === 'lang') {
-                    const lang = blob.backend.languages.find(l => l.id === id);
-                    if (lang) lang.comment = input.value;
+                if (type === 'item') {
+                    const item = items.find(i => i.id === id);
+                    if (item) item.comment = input.value;
                 } else {
-                    const lang = blob.backend.languages.find(l => l.id === parentId);
-                    const lib = lang?.libraries?.find(l => l.id === id);
+                    const item = items.find(i => i.id === parentId);
+                    const lib = item?.libraries?.find(l => l.id === id);
                     if (lib) lib.comment = input.value;
                 }
                 debouncedChange();
@@ -819,10 +851,11 @@
 
             input.addEventListener('blur', () => {
                 setTimeout(() => {
+                    const catalog = catalogs[sectionKey];
                     if (!input.value.trim()) {
                         input.remove();
-                        if (type === 'lang') renderSelectedLanguages();
-                        else renderSelectedLibraries();
+                        renderSelectedItems(sectionKey, catalog);
+                        renderSelectedLibs(sectionKey, catalog);
                     } else {
                         const commentDiv = document.createElement('div');
                         commentDiv.className = 'chip-comment';
@@ -833,9 +866,7 @@
             });
 
             input.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter') {
-                    input.blur();
-                }
+                if (e.key === 'Enter') input.blur();
             });
 
             chip.appendChild(input);
@@ -845,76 +876,102 @@
         app.addEventListener('click', (e) => {
             const target = e.target;
 
-            if (target.matches('.chip-remove[data-lang-id]')) {
-                toggleLanguage(target.dataset.langId);
+            if (target.matches('.section-header')) {
+                const section = target.closest('.section');
+                if (section) section.classList.toggle('is-collapsed');
+                return;
+            }
+
+            if (target.matches('.chip-remove[data-item-id]')) {
+                toggleItem(target.dataset.section, target.dataset.itemId);
                 return;
             }
 
             if (target.matches('.chip-remove[data-lib-id]')) {
-                toggleLibrary(target.dataset.parentId, target.dataset.libId, '', '', '');
+                toggleLib(target.dataset.section, target.dataset.parentId, target.dataset.libId);
                 return;
             }
 
-            if (target.matches('.chip-expand[data-lang-id]')) {
-                handleCommentClick(target, 'lang', target.dataset.langId);
+            if (target.matches('.chip-expand[data-item-id]')) {
+                handleCommentClick(target, target.dataset.section, 'item', target.dataset.itemId);
                 return;
             }
 
             if (target.matches('.chip-expand[data-lib-id]')) {
-                handleCommentClick(target, 'lib', target.dataset.libId, target.dataset.parentId);
+                handleCommentClick(target, target.dataset.section, 'lib', target.dataset.libId, target.dataset.parentId);
                 return;
             }
 
-            if (target.id === 'lang-prev') navigateCarousel('languages', -1);
-            if (target.id === 'lang-next') navigateCarousel('languages', 1);
-            if (target.id === 'lib-prev') navigateCarousel('libraries', -1);
-            if (target.id === 'lib-next') navigateCarousel('libraries', 1);
+            if (target.id && target.id.endsWith('-items-prev')) {
+                navigateCarousel(target.id.replace('-items-prev', ''), 'items', -1);
+                return;
+            }
+            if (target.id && target.id.endsWith('-items-next')) {
+                navigateCarousel(target.id.replace('-items-next', ''), 'items', 1);
+                return;
+            }
+            if (target.id && target.id.endsWith('-libs-prev')) {
+                navigateCarousel(target.id.replace('-libs-prev', ''), 'libs', -1);
+                return;
+            }
+            if (target.id && target.id.endsWith('-libs-next')) {
+                navigateCarousel(target.id.replace('-libs-next', ''), 'libs', 1);
+                return;
+            }
         });
 
         app.addEventListener('input', (e) => {
-            if (e.target.id === 'backend-desc') {
-                if (!blob.backend) blob.backend = { description: '', languages: [] };
-                blob.backend.description = e.target.value;
+            if (e.target.id && e.target.id.endsWith('-desc')) {
+                const sectionKey = e.target.id.replace('-desc', '');
+                if (!blob[sectionKey]) blob[sectionKey] = { description: '', items: [] };
+                blob[sectionKey].description = e.target.value;
                 debouncedChange();
             }
         });
 
         function recompute() {
-            const fieldConfig = manifest.fields?.backend || {};
-            const backend = blob.backend || {};
-
             let filled = 0;
-            let total = 1;
+            let total = 0;
             const missing = [];
             const contextParts = [];
 
-            if (backend.description?.trim()) {
-                filled++;
-                contextParts.push(`Описание: ${backend.description.trim()}`);
-            } else if (fieldConfig.require) {
-                missing.push('description');
-            }
+            const fields = manifest.fields || {};
+            for (const [sectionKey, config] of Object.entries(fields)) {
+                if (!config.catalogRef) continue;
+                const catalog = catalogs[sectionKey];
+                if (!catalog) continue;
 
-            const selectedLangs = backend.languages || [];
-            if (selectedLangs.length > 0) {
-                filled++;
                 total++;
-                const langNames = selectedLangs.map(l => l.name).join(', ');
-                contextParts.push(`Языки: ${langNames}`);
+                const section = blob[sectionKey] || {};
+                const items = section.items || [];
 
-                selectedLangs.forEach(lang => {
-                    if (lang.comment) {
-                        contextParts.push(`  ${lang.name}: ${lang.comment}`);
-                    }
-                    if (lang.libraries && lang.libraries.length > 0) {
-                        const libNames = lang.libraries.map(lib => {
-                            return lib.comment ? `${lib.name} (${lib.comment})` : lib.name;
-                        }).join(', ');
-                        contextParts.push(`  Библиотеки ${lang.name}: ${libNames}`);
-                    }
-                });
-            } else {
-                total++;
+                if (section.description?.trim()) {
+                    filled++;
+                    contextParts.push(`${config.label}: ${section.description.trim()}`);
+                } else if (config.require) {
+                    missing.push(sectionKey);
+                }
+
+                if (items.length > 0) {
+                    filled++;
+                    total++;
+                    const names = items.map(i => i.name).join(', ');
+                    contextParts.push(`  ${config.label} — выбрано: ${names}`);
+
+                    items.forEach(item => {
+                        if (item.comment) {
+                            contextParts.push(`    ${item.name}: ${item.comment}`);
+                        }
+                        if (item.libraries && item.libraries.length > 0) {
+                            const libNames = item.libraries.map(lib => {
+                                return lib.comment ? `${lib.name} (${lib.comment})` : lib.name;
+                            }).join(', ');
+                            contextParts.push(`    Библиотеки ${item.name}: ${libNames}`);
+                        }
+                    });
+                } else {
+                    total++;
+                }
             }
 
             const valid = missing.length === 0 && filled > 0;
@@ -949,12 +1006,9 @@
                     }
 
                     blob = msg.blob || {};
-                    if (!blob.backend) blob.backend = { description: '', languages: [] };
+                    migrateBlob();
 
-                    const catalogRef = manifest.fields?.backend?.catalogRef;
-                    if (catalogRef) {
-                        catalog = await loadCatalog(catalogRef);
-                    }
+                    await loadAllCatalogs();
 
                     initialized = true;
                     render();
@@ -979,7 +1033,7 @@
                     break;
 
                 case 'reset':
-                    blob = { backend: { description: '', languages: [] } };
+                    blob = {};
                     render();
                     recompute();
                     send({ type: 'reset-ack', requestId: msg.requestId });
