@@ -439,6 +439,9 @@
 
         function uid() { return Math.random().toString(36).slice(2, 10); }
 
+        function isDbCollapsed(db) { return db.isCollapsed !== false; }
+        function isTableCollapsed(table) { return table.isCollapsed !== false; }
+
         function render() {
             app.innerHTML = '';
             const databases = blob.databases || [];
@@ -449,26 +452,36 @@
 
             databases.forEach((db, dbIdx) => {
                 const dbCard = document.createElement('div');
-                dbCard.className = 'db-card is-collapsed';
+                dbCard.className = 'db-card' + (isDbCollapsed(db) ? ' is-collapsed' : '');
 
                 const header = document.createElement('div');
                 header.className = 'db-card__header';
                 header.innerHTML = `
-      <span class="db-card__icon">🗄️</span>
-      <div class="db-card__title-group">
-        <input class="db-card__name" type="text" placeholder="Имя базы данных" value="${esc(db.name)}" />
-        <input class="db-card__desc" type="text" placeholder="Описание (зачем нужна эта БД)" value="${esc(db.description)}" />
-      </div>
-      <span class="db-card__toggle">▼</span>
-      <button class="db-card__remove" title="Удалить БД">×</button>
-    `;
-                header.querySelector('.db-card__name').addEventListener('input', e => { db.name = e.target.value; debouncedChange(); });
-                header.querySelector('.db-card__desc').addEventListener('input', e => { db.description = e.target.value; debouncedChange(); });
-                header.querySelector('.db-card__remove').addEventListener('click', e => { e.stopPropagation(); removeDb(dbIdx); });
+            <span class="db-card__icon">🗄️</span>
+            <div class="db-card__title-group">
+                <input class="db-card__name" type="text" placeholder="Имя базы данных" value="${esc(db.name)}" />
+                <input class="db-card__desc" type="text" placeholder="Описание (зачем нужна эта БД)" value="${esc(db.description)}" />
+            </div>
+            <span class="db-card__toggle">▼</span>
+            <button class="db-card__remove" title="Удалить БД">×</button>
+        `;
+
+                header.querySelector('.db-card__name').addEventListener('input', e => {
+                    db.name = e.target.value; debouncedChange();
+                });
+                header.querySelector('.db-card__desc').addEventListener('input', e => {
+                    db.description = e.target.value; debouncedChange();
+                });
+                header.querySelector('.db-card__remove').addEventListener('click', e => {
+                    e.stopPropagation(); removeDb(dbIdx);
+                });
                 header.addEventListener('click', e => {
                     if (e.target.tagName === 'INPUT' || e.target.tagName === 'BUTTON') return;
+                    db.isCollapsed = !isDbCollapsed(db);
                     dbCard.classList.toggle('is-collapsed');
+                    debouncedChange();
                 });
+
                 dbCard.appendChild(header);
 
                 const body = document.createElement('div');
@@ -501,23 +514,25 @@
 
         function renderTable(table, dbIdx, tableIdx) {
             const card = document.createElement('div');
-            card.className = 'table-card is-collapsed';
+            card.className = 'table-card' + (isTableCollapsed(table) ? ' is-collapsed' : '');
 
             const header = document.createElement('div');
             header.className = 'table-card__header';
             header.innerHTML = `
-      <span class="table-card__icon">📋</span>
-      <div class="table-card__title-group">
-        <input class="table-card__name" type="text" placeholder="Имя таблицы" value="${esc(table.name)}" />
-        <input class="table-card__desc" type="text" placeholder="О чем таблица, с чем связана" value="${esc(table.description)}" />
-      </div>
-      <span class="table-card__toggle">▼</span>
-      <button class="table-card__remove" title="Удалить таблицу">×</button>
+        <span class="table-card__icon">📋</span>
+        <div class="table-card__title-group">
+            <input class="table-card__name" type="text" placeholder="Имя таблицы" value="${esc(table.name)}" />
+            <input class="table-card__desc" type="text" placeholder="О чем таблица, с чем связана" value="${esc(table.description)}" />
+        </div>
+        <span class="table-card__toggle">▼</span>
+        <button class="table-card__remove" title="Удалить таблицу">×</button>
     `;
 
             header.addEventListener('click', e => {
                 if (e.target.closest('input') || e.target.closest('button')) return;
+                table.isCollapsed = !isTableCollapsed(table);
                 card.classList.toggle('is-collapsed');
+                debouncedChange();
             });
 
             header.querySelector('.table-card__name').addEventListener('input', e => {
@@ -540,18 +555,18 @@
                 const tableEl = document.createElement('table');
                 tableEl.className = 'fields-table';
                 tableEl.innerHTML = `
-        <thead>
-          <tr>
-            <th style="width:25%">Имя поля</th>
-            <th style="width:20%">Тип</th>
-            <th style="width:12%">Объём</th>
-            <th style="width:18%">По умолчанию</th>
-            <th style="width:8%">NULL</th>
-            <th style="width:17%"></th>
-          </tr>
-        </thead>
-        <tbody></tbody>
-      `;
+            <thead>
+                <tr>
+                    <th style="width:25%">Имя поля</th>
+                    <th style="width:20%">Тип</th>
+                    <th style="width:12%">Объём</th>
+                    <th style="width:18%">По умолчанию</th>
+                    <th style="width:8%">NULL</th>
+                    <th style="width:17%"></th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        `;
                 const tbody = tableEl.querySelector('tbody');
                 fields.forEach((field, fieldIdx) => {
                     tbody.appendChild(renderField(field, dbIdx, tableIdx, fieldIdx));
@@ -638,7 +653,6 @@
             tr.appendChild(defaultTd);
             tr.appendChild(nullTd);
             tr.appendChild(actionTd);
-
             return tr;
         }
 
@@ -646,9 +660,14 @@
 
         function addDb() {
             if (!blob.databases) blob.databases = [];
-            blob.databases.push({ id: uid(), name: '', description: '', tables: [] });
+            blob.databases.push({
+                id: uid(), name: '', description: '',
+                isCollapsed: false,  
+                tables: []
+            });
             debouncedChange();
             render();
+            focusLastDbName();
         }
 
         function removeDb(idx) {
@@ -660,18 +679,15 @@
         function addTable(dbIdx) {
             const db = blob.databases[dbIdx];
             if (!db.tables) db.tables = [];
-            db.tables.push({ id: uid(), name: '', description: '', fields: [] });
+            db.tables.push({
+                id: uid(), name: '', description: '',
+                isCollapsed: false,  
+                fields: []
+            });
+            db.isCollapsed = false;
             debouncedChange();
             render();
-
-            requestAnimationFrame(() => {
-                const dbCards = app.querySelectorAll('.db-card');
-                if (dbCards[dbIdx]) {
-                    dbCards[dbIdx].classList.remove('is-collapsed');
-                    const dbBody = dbCards[dbIdx].querySelector('.db-card__body');
-                    if (dbBody) dbBody.scrollTop = dbBody.scrollHeight;
-                }
-            });
+            focusLastTableName(dbIdx);
         }
 
         function removeTable(dbIdx, tableIdx) {
@@ -686,29 +702,44 @@
             table.fields.push({
                 id: uid(), name: '', type: 'VARCHAR', size: '', default: '', nullable: true
             });
+            table.isCollapsed = false; 
+            blob.databases[dbIdx].isCollapsed = false;   
             debouncedChange();
             render();
-
-            requestAnimationFrame(() => {
-                const dbCard = app.querySelectorAll('.db-card')[dbIdx];
-                if (!dbCard) return;
-                const tableCards = dbCard.querySelectorAll('.table-card');
-                if (tableCards[tableIdx]) {
-                    tableCards[tableIdx].classList.remove('is-collapsed');
-                    setTimeout(() => {
-                        const newNameInput = tableCards[tableIdx].querySelectorAll('.field-input--name');
-                        if (newNameInput.length > 0) {
-                            newNameInput[newNameInput.length - 1].focus();
-                        }
-                    }, 50);
-                }
-            });
+            focusLastFieldName(dbIdx, tableIdx);
         }
 
         function removeField(dbIdx, tableIdx, fieldIdx) {
             blob.databases[dbIdx].tables[tableIdx].fields.splice(fieldIdx, 1);
             debouncedChange();
             render();
+        }
+
+        function focusLastDbName() {
+            requestAnimationFrame(() => {
+                const names = app.querySelectorAll('.db-card__name');
+                if (names.length > 0) names[names.length - 1].focus();
+            });
+        }
+
+        function focusLastTableName(dbIdx) {
+            requestAnimationFrame(() => {
+                const dbCard = app.querySelectorAll('.db-card')[dbIdx];
+                if (!dbCard) return;
+                const names = dbCard.querySelectorAll('.table-card__name');
+                if (names.length > 0) names[names.length - 1].focus();
+            });
+        }
+
+        function focusLastFieldName(dbIdx, tableIdx) {
+            requestAnimationFrame(() => {
+                const dbCard = app.querySelectorAll('.db-card')[dbIdx];
+                if (!dbCard) return;
+                const tableCard = dbCard.querySelectorAll('.table-card')[tableIdx];
+                if (!tableCard) return;
+                const names = tableCard.querySelectorAll('.field-input--name');
+                if (names.length > 0) names[names.length - 1].focus();
+            });
         }
 
         function recompute() {
