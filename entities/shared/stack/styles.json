@@ -141,6 +141,142 @@
                     "name": "Electric Green"
                 }
             ]
+        },
+        {
+            "id": "swiss-minimal",
+            "name": "Swiss Minimal",
+            "description": "Строгая черно-белая типографика с акцентным красным. Максимальная читаемость, сетка и воздух. Идеально для портфолио, архитектуры и editorial-проектов.",
+            "bestFor": [
+                "Портфолио",
+                "Архитектура",
+                "Редакции",
+                "Минимализм",
+                "Типографика"
+            ],
+            "colors": [
+                {
+                    "hex": "#111111",
+                    "name": "Ink Black"
+                },
+                {
+                    "hex": "#FAFAFA",
+                    "name": "Paper White"
+                },
+                {
+                    "hex": "#FF3B30",
+                    "name": "Swiss Red"
+                },
+                {
+                    "hex": "#8E8E93",
+                    "name": "Grey Scale"
+                },
+                {
+                    "hex": "#E5E5EA",
+                    "name": "Light Grey"
+                }
+            ]
+        },
+        {
+            "id": "retro-wave",
+            "name": "Retro Wave",
+            "description": "Ностальгия по 80-м: фиолетовый закат, неоновый розовый и лазурный океан. Создает атмосферу синтвейва, музыки и винтажного футуризма.",
+            "bestFor": [
+                "Музыка",
+                "Подкасты",
+                "Игры",
+                "Креативные агентства",
+                "Фестивали"
+            ],
+            "colors": [
+                {
+                    "hex": "#2D1B4E",
+                    "name": "Deep Purple"
+                },
+                {
+                    "hex": "#FF007F",
+                    "name": "Hot Pink"
+                },
+                {
+                    "hex": "#00F0FF",
+                    "name": "Cyan Laser"
+                },
+                {
+                    "hex": "#FFD700",
+                    "name": "Sunset Gold"
+                },
+                {
+                    "hex": "#1A0B2E",
+                    "name": "Night Sky"
+                }
+            ]
+        },
+        {
+            "id": "pastel-dream",
+            "name": "Pastel Dream",
+            "description": "Мягкие, обволакивающие тона лаванды, мяты и персика. Успокаивающая палитра, которая снижает тревожность и создает ощущение безопасности.",
+            "bestFor": [
+                "Wellness",
+                "Детские товары",
+                "Бьюти",
+                "Психология",
+                "Lifestyle"
+            ],
+            "colors": [
+                {
+                    "hex": "#E6E6FA",
+                    "name": "Lavender Mist"
+                },
+                {
+                    "hex": "#B0E0E6",
+                    "name": "Powder Blue"
+                },
+                {
+                    "hex": "#FFDAB9",
+                    "name": "Peach Puff"
+                },
+                {
+                    "hex": "#FFF0F5",
+                    "name": "Blush Pink"
+                },
+                {
+                    "hex": "#98FB98",
+                    "name": "Pale Mint"
+                }
+            ]
+        },
+        {
+            "id": "luxury-gold",
+            "name": "Luxury Gold",
+            "description": "Глубокий изумруд и темный шоколад с благородным золотом. Премиальная палитра для дорогих брендов, ювелирных домов и элитных услуг.",
+            "bestFor": [
+                "Ювелирка",
+                "Премиум-бренды",
+                "Недвижимость",
+                "Рестораны",
+                "VIP-сервисы"
+            ],
+            "colors": [
+                {
+                    "hex": "#0F281E",
+                    "name": "Emerald Deep"
+                },
+                {
+                    "hex": "#D4AF37",
+                    "name": "Classic Gold"
+                },
+                {
+                    "hex": "#2C1B18",
+                    "name": "Dark Chocolate"
+                },
+                {
+                    "hex": "#F5F5DC",
+                    "name": "Beige Cream"
+                },
+                {
+                    "hex": "#1A1A1A",
+                    "name": "Charcoal"
+                }
+            ]
         }
     ]
 }
