@@ -3,7 +3,8 @@
     "type": "backend",
     "name": "Бэкенд",
     "description": "Языки программирования и фреймворки для серверной части",
-    "languages": [
+    "itemsLabel": "языки программирования",
+    "items": [
         {
             "id": "go",
             "name": "Go",
@@ -346,7 +347,7 @@
                     "description": "ORM и Query Builder для Rust"
                 },
                 {
-                    "id": "sqlx",
+                    "id": "sqlx-rs",
                     "name": "SQLx",
                     "icon": "",
                     "color": "#000000",
@@ -420,20 +421,6 @@
             "description": "JavaScript с типами для серверной разработки",
             "libraries": [
                 {
-                    "id": "nestjs-ts",
-                    "name": "NestJS",
-                    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nestjs/nestjs-original.svg",
-                    "color": "#E0234E",
-                    "description": "Progressive Node.js фреймворк"
-                },
-                {
-                    "id": "fastify-ts",
-                    "name": "Fastify",
-                    "icon": "",
-                    "color": "#000000",
-                    "description": "Быстрый веб-фреймворк"
-                },
-                {
                     "id": "tsoa",
                     "name": "TSOA",
                     "icon": "",
@@ -448,18 +435,32 @@
                     "description": "ORM для TypeScript"
                 },
                 {
-                    "id": "prisma-ts",
-                    "name": "Prisma",
-                    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/prisma/prisma-original.svg",
-                    "color": "#2D3748",
-                    "description": "Next-generation ORM"
-                },
-                {
                     "id": "trpc",
                     "name": "tRPC",
                     "icon": "",
                     "color": "#2596BE",
                     "description": "End-to-end type-safe APIs"
+                },
+                {
+                    "id": "zod",
+                    "name": "Zod",
+                    "icon": "",
+                    "color": "#3178C6",
+                    "description": "TypeScript-first схема валидация"
+                },
+                {
+                    "id": "drizzle",
+                    "name": "Drizzle",
+                    "icon": "",
+                    "color": "#C5F74F",
+                    "description": "TypeScript ORM"
+                },
+                {
+                    "id": "fastify-ts",
+                    "name": "Fastify",
+                    "icon": "",
+                    "color": "#000000",
+                    "description": "Быстрый веб-фреймворк"
                 }
             ]
         }
