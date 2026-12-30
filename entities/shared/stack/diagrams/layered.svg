@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <style>
+    .layer { stroke-width: 2; rx: 10; }
+    .l1 { fill: rgba(131,166,206,0.25); stroke: #83A6CE; }
+    .l2 { fill: rgba(196,140,179,0.25); stroke: #C48CB3; }
+    .l3 { fill: rgba(13,30,76,0.15); stroke: #0D1E4C; }
+    .label { font-family: system-ui, sans-serif; font-size: 16px; font-weight: 700; fill: #0D1E4C; text-anchor: middle; }
+    .sub { font-family: system-ui, sans-serif; font-size: 11px; fill: #26415E; text-anchor: middle; }
+    .arrow { stroke: #0D1E4C; stroke-width: 1.5; fill: none; marker-end: url(#arrowhead); }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#0D1E4C"/>
+    </marker>
+  </defs>
+  <rect class="layer l1" x="60" y="30" width="280" height="60"/>
+  <text class="label" x="200" y="60">Presentation</text>
+  <text class="sub" x="200" y="78">UI, Controllers</text>
+  <rect class="layer l2" x="60" y="120" width="280" height="60"/>
+  <text class="label" x="200" y="150">Business Logic</text>
+  <text class="sub" x="200" y="168">Services, Use Cases</text>
+  <rect class="layer l3" x="60" y="210" width="280" height="60"/>
+  <text class="label" x="200" y="240">Data Access</text>
+  <text class="sub" x="200" y="258">Repositories, ORM</text>
+  <path class="arrow" d="M 200 90 L 200 120"/>
+  <path class="arrow" d="M 200 180 L 200 210"/>
+</svg>

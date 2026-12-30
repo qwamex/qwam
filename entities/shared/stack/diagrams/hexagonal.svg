@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <style>
+    .hex { fill: rgba(13,30,76,0.15); stroke: #0D1E4C; stroke-width: 2; }
+    .port { fill: rgba(131,166,206,0.2); stroke: #83A6CE; stroke-width: 2; }
+    .adapter { fill: rgba(196,140,179,0.2); stroke: #C48CB3; stroke-width: 2; }
+    .label { font-family: system-ui, sans-serif; font-size: 13px; font-weight: 600; fill: #0D1E4C; text-anchor: middle; }
+    .label-sm { font-family: system-ui, sans-serif; font-size: 10px; fill: #26415E; text-anchor: middle; }
+    .arrow { stroke: #0D1E4C; stroke-width: 1.5; fill: none; marker-end: url(#arrowhead); }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#0D1E4C"/>
+    </marker>
+  </defs>
+  <polygon class="hex" points="200,100 290,150 290,250 200,300 110,250 110,150"/>
+  <text class="label" x="200" y="195">Domain</text>
+  <text class="label" x="200" y="215">Core</text>
+  <rect class="port" x="40" y="140" width="60" height="40" rx="6"/>
+  <text class="label-sm" x="70" y="165">Port</text>
+  <rect class="port" x="40" y="220" width="60" height="40" rx="6"/>
+  <text class="label-sm" x="70" y="245">Port</text>
+  <rect class="port" x="300" y="140" width="60" height="40" rx="6"/>
+  <text class="label-sm" x="330" y="165">Port</text>
+  <rect class="port" x="300" y="220" width="60" height="40" rx="6"/>
+  <text class="label-sm" x="330" y="245">Port</text>
+  <rect class="adapter" x="0" y="80" width="40" height="30" rx="4"/>
+  <text class="label-sm" x="20" y="100">UI</text>
+  <rect class="adapter" x="0" y="290" width="40" height="30" rx="4"/>
+  <text class="label-sm" x="20" y="310">DB</text>
+  <rect class="adapter" x="360" y="80" width="40" height="30" rx="4"/>
+  <text class="label-sm" x="380" y="100">API</text>
+  <rect class="adapter" x="360" y="290" width="40" height="30" rx="4"/>
+  <text class="label-sm" x="380" y="310">MQ</text>
+  <path class="arrow" d="M 40 160 L 110 170"/>
+  <path class="arrow" d="M 40 240 L 110 230"/>
+  <path class="arrow" d="M 290 170 L 300 160"/>
+  <path class="arrow" d="M 290 230 L 300 240"/>
+</svg>

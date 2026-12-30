@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <style>
+    .ring { fill: none; stroke-width: 2; }
+    .r4 { stroke: #83A6CE; fill: rgba(131,166,206,0.15); }
+    .r3 { stroke: #C48CB3; fill: rgba(196,140,179,0.18); }
+    .r2 { stroke: #26415E; fill: rgba(38,65,94,0.12); }
+    .r1 { stroke: #0D1E4C; fill: rgba(13,30,76,0.2); }
+    .label { font-family: system-ui, sans-serif; font-size: 14px; font-weight: 600; fill: #0D1E4C; text-anchor: middle; }
+    .label-sm { font-family: system-ui, sans-serif; font-size: 11px; fill: #26415E; text-anchor: middle; }
+    .arrow { stroke: #0D1E4C; stroke-width: 1.5; fill: none; marker-end: url(#arrowhead); }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#0D1E4C"/>
+    </marker>
+  </defs>
+  <circle class="ring r4" cx="200" cy="200" r="180"/>
+  <circle class="ring r3" cx="200" cy="200" r="140"/>
+  <circle class="ring r2" cx="200" cy="200" r="100"/>
+  <circle class="ring r1" cx="200" cy="200" r="60"/>
+  <text class="label" x="200" y="205">Entities</text>
+  <text class="label-sm" x="200" y="115">Use Cases</text>
+  <text class="label-sm" x="200" y="75">Interface Adapters</text>
+  <text class="label-sm" x="200" y="35">Frameworks &amp; Drivers</text>
+  <path class="arrow" d="M 200 380 L 200 340"/>
+  <path class="arrow" d="M 380 200 L 340 200"/>
+  <text class="label-sm" x="200" y="395">внутрь</text>
+</svg>

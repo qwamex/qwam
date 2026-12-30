@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <style>
+    .layer { stroke-width: 2; rx: 8; }
+    .l1 { fill: rgba(13,30,76,0.2); stroke: #0D1E4C; }
+    .l2 { fill: rgba(38,65,94,0.15); stroke: #26415E; }
+    .l3 { fill: rgba(196,140,179,0.2); stroke: #C48CB3; }
+    .l4 { fill: rgba(131,166,206,0.25); stroke: #83A6CE; }
+    .l5 { fill: rgba(131,166,206,0.15); stroke: #83A6CE; }
+    .l6 { fill: rgba(243,228,236,0.6); stroke: #C48CB3; }
+    .label { font-family: system-ui, sans-serif; font-size: 14px; font-weight: 600; fill: #0D1E4C; text-anchor: middle; }
+    .arrow { stroke: #0D1E4C; stroke-width: 1.5; fill: none; marker-end: url(#arrowhead); }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#0D1E4C"/>
+    </marker>
+  </defs>
+  <rect class="layer l1" x="60" y="20" width="280" height="45"/>
+  <text class="label" x="200" y="48">app</text>
+  <rect class="layer l2" x="60" y="80" width="280" height="45"/>
+  <text class="label" x="200" y="108">processes</text>
+  <rect class="layer l3" x="60" y="140" width="280" height="45"/>
+  <text class="label" x="200" y="168">widgets</text>
+  <rect class="layer l4" x="60" y="200" width="280" height="45"/>
+  <text class="label" x="200" y="228">features</text>
+  <rect class="layer l5" x="60" y="260" width="280" height="45"/>
+  <text class="label" x="200" y="288">entities</text>
+  <rect class="layer l6" x="60" y="320" width="280" height="45"/>
+  <text class="label" x="200" y="348">shared</text>
+  <path class="arrow" d="M 200 65 L 200 80"/>
+  <path class="arrow" d="M 200 125 L 200 140"/>
+  <path class="arrow" d="M 200 185 L 200 200"/>
+  <path class="arrow" d="M 200 245 L 200 260"/>
+  <path class="arrow" d="M 200 305 L 200 320"/>
+</svg>
