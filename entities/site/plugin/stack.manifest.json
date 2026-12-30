@@ -1,0 +1,88 @@
+{
+    "id": "setting@stack",
+    "type": "setting",
+    "author": "bulatik205",
+    "name": "Стек технологий",
+    "description": "Используемые технологии, языки программирования и инструменты: фронтенд, бэкенд, база данных, стили и прочее.",
+    "version": "1.0.0",
+    "ui": {
+        "mode": "default",
+        "title": "Стек технологий",
+        "cardDescription": "Используемые технологии, языки программирования и инструменты: фронтенд, бэкенд, база данных, стили и прочее."
+    },
+    "dataSchema": {
+        "type": "object",
+        "required": [
+            "frontend",
+            "backend",
+            "database",
+            "structure"
+        ],
+        "properties": {
+            "frontend": {
+                "type": "string",
+                "minLength": 1
+            },
+            "backend": {
+                "type": "string",
+                "minLength": 1
+            },
+            "database": {
+                "type": "string",
+                "minLength": 1
+            },
+            "structure": {
+                "type": "string",
+                "minLength": 1
+            },
+            "styles": {
+                "type": "string"
+            },
+            "other": {
+                "type": "string"
+            }
+        }
+    },
+    "fields": {
+        "frontend": {
+            "require": true,
+            "label": "Фронтенд",
+            "description": "Опишите фреймворк/библиотеку для клиентской части",
+            "placeholder": "React 18 + Vite, React Router, Zustand для состояния"
+        },
+        "backend": {
+            "require": true,
+            "label": "Бэкенд",
+            "description": "Опишите серверную часть: язык, фреймворк и так далее",
+            "placeholder": "Node.js + Express, REST API, JWT-авторизация",
+            "extension": "stack@languages"
+        },
+        "database": {
+            "require": true,
+            "label": "База данных",
+            "description": "Опишите СУБД и способ работы с ней: PostgreSQL, MySQL и прочие",
+            "placeholder": "PostgreSQL + Prisma ORM"
+        },
+        "structure": {
+            "require": true,
+            "label": "Структура",
+            "description": "Опишите организацию кода в проекте",
+            "placeholder": ""
+        },
+        "styles": {
+            "require": false,
+            "label": "Стили",
+            "description": "Опишите подход к стилизации, какие технологии",
+            "placeholder": "Tailwind CSS + shadcn/ui, тёмная тема по prefers-color-scheme"
+        },
+        "other": {
+            "require": false,
+            "label": "Остальное",
+            "description": "Всё, что не попало в основные поля: сборщик, тесты, линтеры, CI/CD, хостинг, деплой, мониторинг, Docker и т.п.",
+            "placeholder": "Vite, ESLint + Prettier, Vitest, деплой на Vercel, GitHub Actions для CI"
+        }
+    },
+    "extract": {
+        "mode": "plugin"
+    }
+}

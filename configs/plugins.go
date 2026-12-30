@@ -1,0 +1,94 @@
+package config
+
+import (
+	"encoding/json"
+	"os"
+	"path/filepath"
+)
+
+type PluginManifest struct {
+	ID          string          `json:"id"`
+	Type        string          `json:"type"`
+	Author      string          `json:"author"`
+	Name        string          `json:"name"`
+	Description string          `json:"description"`
+	Version     string          `json:"version"`
+	UI          json.RawMessage `json:"ui,omitempty"`
+	DataSchema  json.RawMessage `json:"dataSchema,omitempty"`
+	Fields      json.RawMessage `json:"fields,omitempty"`
+	Extract     json.RawMessage `json:"extract,omitempty"`
+	Entry       string          `json:"entry,omitempty"`
+}
+
+type SiteManifest struct {
+	Name     string            `json:"name"`
+	Version  string            `json:"version"`
+	Plugins  map[string]string `json:"plugins"`
+	Entities map[string]string `json:"entities"`
+}
+
+type PluginRegistry struct {
+	Manifests map[string]*PluginManifest
+	Order     []string
+}
+
+const siteManifestPath = "entities/site/manifest.json"
+
+func LoadSiteManifest() (*SiteManifest, error) {
+	data, err := os.ReadFile(siteManifestPath)
+	if err != nil {
+		return nil, err
+	}
+	var m SiteManifest
+	if err := json.Unmarshal(data, &m); err != nil {
+		return nil, err
+	}
+	if m.Plugins == nil {
+		m.Plugins = map[string]string{}
+	}
+	if m.Entities == nil {
+		m.Entities = map[string]string{}
+	}
+	return &m, nil
+}
+
+func LoadPluginRegistry() (*PluginRegistry, error) {
+	sm, err := LoadSiteManifest()
+	if err != nil {
+		return nil, err
+	}
+
+	baseDir := filepath.Dir(siteManifestPath)
+	reg := &PluginRegistry{Manifests: map[string]*PluginManifest{}}
+
+	keys := make([]string, 0, len(sm.Plugins))
+	for k := range sm.Plugins {
+		keys = append(keys, k)
+	}
+	for _, k := range keys {
+		rel := sm.Plugins[k]
+		full := filepath.Join(baseDir, rel)
+		data, err := os.ReadFile(full)
+		if err != nil {
+			return nil, err
+		}
+		var m PluginManifest
+		if err := json.Unmarshal(data, &m); err != nil {
+			return nil, err
+		}
+		reg.Manifests[k] = &m
+		reg.Order = append(reg.Order, k)
+	}
+	return reg, nil
+}
+
+func (r *PluginRegistry) Settings() []*PluginManifest {
+	out := make([]*PluginManifest, 0, len(r.Order))
+	for _, k := range r.Order {
+		m := r.Manifests[k]
+		if m != nil && m.Type == "setting" {
+			out = append(out, m)
+		}
+	}
+	return out
+}

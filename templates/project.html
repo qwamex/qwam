@@ -31,8 +31,8 @@
             <section class="proj__content">
                 <div class="section-cards">
                     {{range .Cards}}
-                    <a class="section-card{{if .RequiredMissing}} section-card--need{{end}}"
-                        href="/project/{{$.Project.Slug}}/context/{{.Key}}">
+                    <a class="section-card{{if and .HasEntry (not .Valid)}} section-card--need{{end}}"
+                        href="/project/{{$.Project.Slug}}/plugin/{{.Key}}">
                         <span class="section-card__name">{{.Name}}</span>
                         {{if .Description}}<span class="section-card__desc">{{.Description}}</span>{{end}}
                         <span class="section-card__progress">Заполнено: {{.Filled}}/{{.Total}}</span>
@@ -42,8 +42,6 @@
             </section>
         </main>
     </div>
-
-    <script src="/static/js/project/index.js"></script>
 </body>
 
 </html>

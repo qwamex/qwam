@@ -55,8 +55,6 @@ func main() {
 
 	mux.Handle("GET /projects/{slug}", middleware.RequireAuth(http.HandlerFunc(projectHandler.ProjectPage)))
 	mux.Handle("GET /project/{slug}", middleware.RequireAuth(http.HandlerFunc(projectHandler.ProjectPage)))
-	mux.Handle("GET /project/{slug}/context/{section}", middleware.RequireAuth(http.HandlerFunc(projectHandler.ProjectContextPage)))
-	mux.Handle("POST /project/{slug}/context/{section}/{field}", middleware.RequireAuth(http.HandlerFunc(projectHandler.SaveContextField)))
 
 	handler := middleware.LoadUser(userRepo)(mux)
 

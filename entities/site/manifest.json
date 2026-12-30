@@ -1,0 +1,11 @@
+{
+  "name": "Сущности сайтов",
+  "version": "1.0.0",
+  "plugins": {
+    "setting@scope": "plugin/scope.manifest.json",
+    "setting@stack": "plugin/stack.manifest.json"
+  },
+  "entities": {
+    "stack:": "entities/stack.json"
+  }
+}

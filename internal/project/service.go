@@ -1,10 +1,13 @@
 package project
 
 import (
+	"crypto/sha256"
+	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"regexp"
 	"strings"
+	"time"
 )
 
 var slugRe = regexp.MustCompile(`^[a-z0-9]+(?:-[a-z0-9]+)*$`)
@@ -86,17 +89,116 @@ func (s *Service) GetBySlug(slug string) (*Project, error) {
 	return s.repo.FindBySlug(slug)
 }
 
-func (s *Service) UpdateSectionField(ownerID int, slug, section, field, value string) (*Project, error) {
+func (s *Service) GetState(ownerID int, slug string) (*Project, PluginsState, error) {
 	p, err := s.repo.FindBySlug(slug)
+	if err != nil {
+		return nil, PluginsState{}, err
+	}
+	if p == nil || p.OwnerID != ownerID {
+		return nil, PluginsState{}, errors.New("not found")
+	}
+	return p, ParsePluginsState(p.Context), nil
+}
+
+func (s *Service) SavePluginBlob(ownerID int, slug, pluginKey string, blob json.RawMessage) (*Project, error) {
+	p, state, err := s.GetState(ownerID, slug)
 	if err != nil {
 		return nil, err
 	}
-	if p == nil || p.OwnerID != ownerID {
-		return nil, errors.New("not found")
+
+	entry, ok := state.Plugins[pluginKey]
+	if !ok {
+		return nil, errors.New("plugin not found")
 	}
-	ctx := ParseContext(p.Context)
-	SetFieldContext(ctx, section, field, value)
-	raw, err := json.Marshal(ctx)
+
+	entry.Blob = blob
+	entry.Cache.BlobHash = HashBlob(blob)
+	state.Plugins[pluginKey] = entry
+
+	raw, err := state.Marshal()
+	if err != nil {
+		return nil, err
+	}
+	p.Context = json.RawMessage(raw)
+	return s.repo.SaveContext(p.ID, raw)
+}
+
+func (s *Service) SetPluginCache(ownerID int, slug, pluginKey string, status PluginStatus, contextText string, blobHash string) (*Project, error) {
+	p, state, err := s.GetState(ownerID, slug)
+	if err != nil {
+		return nil, err
+	}
+
+	entry, ok := state.Plugins[pluginKey]
+	if !ok {
+		return nil, errors.New("plugin not found")
+	}
+
+	entry.Cache.Status = status
+	entry.Cache.Context = contextText
+	if blobHash != "" {
+		entry.Cache.BlobHash = blobHash
+	}
+	entry.Cache.ComputedAt = time.Now().UTC()
+	state.Plugins[pluginKey] = entry
+
+	raw, err := state.Marshal()
+	if err != nil {
+		return nil, err
+	}
+	p.Context = json.RawMessage(raw)
+	return s.repo.SaveContext(p.ID, raw)
+}
+
+func (s *Service) InvalidateCache(ownerID int, slug, pluginKey string) (*Project, error) {
+	p, state, err := s.GetState(ownerID, slug)
+	if err != nil {
+		return nil, err
+	}
+
+	entry, ok := state.Plugins[pluginKey]
+	if !ok {
+		return nil, errors.New("plugin not found")
+	}
+
+	entry.Cache.BlobHash = ""
+	entry.Cache.ComputedAt = time.Time{}
+	state.Plugins[pluginKey] = entry
+
+	raw, err := state.Marshal()
+	if err != nil {
+		return nil, err
+	}
+	p.Context = json.RawMessage(raw)
+	return s.repo.SaveContext(p.ID, raw)
+}
+
+func HashBlob(blob json.RawMessage) string {
+	sum := sha256.Sum256(blob)
+	return "sha256:" + hex.EncodeToString(sum[:])
+}
+
+func (s *Service) EnsurePluginEntry(ownerID int, slug, pluginKey, pluginID, pluginVersion string) (*Project, error) {
+	p, state, err := s.GetState(ownerID, slug)
+	if err != nil {
+		return nil, err
+	}
+
+	if _, ok := state.Plugins[pluginKey]; ok {
+		return p, nil
+	}
+
+	state.Plugins[pluginKey] = PluginEntry{
+		PluginID:      pluginID,
+		PluginVersion: pluginVersion,
+		Blob:          json.RawMessage(`{}`),
+		Cache: PluginCache{
+			Status:  PluginStatus{Missing: []string{}},
+			Context: "",
+		},
+	}
+
+	raw, err := state.Marshal()
 	if err != nil {
 		return nil, err
 	}

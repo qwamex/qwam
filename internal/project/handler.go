@@ -5,7 +5,6 @@ import (
 	"html/template"
 	"log"
 	"net/http"
-	"sort"
 	"strings"
 
 	config "qwam/configs"
@@ -111,20 +110,23 @@ func (h *Handler) List(w http.ResponseWriter, r *http.Request) {
 	})
 }
 
-type SectionCard struct {
-	Key             string
-	Name            string
-	Description     string
-	Filled          int
-	Total           int
-	RequiredMissing bool
-	OptionalMissing bool
-	Priority        int
+type pluginCardVM struct {
+	Key          string
+	PluginID     string
+	Name         string
+	Description  string
+	Version      string
+	Valid        bool
+	Filled       int
+	Total        int
+	Missing      []string
+	HasEntry     bool
+	ContextReady bool
 }
 
 type projectPageData struct {
-	Project  *Project
-	Sections []SectionCard
+	Project *Project
+	Cards   []pluginCardVM
 }
 
 func (h *Handler) ProjectPage(w http.ResponseWriter, r *http.Request) {
@@ -135,70 +137,49 @@ func (h *Handler) ProjectPage(w http.ResponseWriter, r *http.Request) {
 	}
 
 	slug := r.PathValue("slug")
-	proj, err := h.svc.GetBySlug(slug)
+	proj, state, err := h.svc.GetState(p.ID, slug)
 	if err != nil {
+		if err.Error() == "not found" {
+			http.NotFound(w, r)
+			return
+		}
 		http.Error(w, "Ошибка сервера", http.StatusInternalServerError)
 		return
 	}
-	if proj == nil || proj.OwnerID != p.ID {
-		http.NotFound(w, r)
-		return
-	}
 
-	schema, err := config.LoadProjectContextSchema()
+	reg, err := config.LoadPluginRegistry()
 	if err != nil {
-		log.Printf("load context schema: %v", err)
+		log.Printf("load plugin registry: %v", err)
 		http.Error(w, "Ошибка конфигурации", http.StatusInternalServerError)
 		return
 	}
 
-	ctx := ParseContext(proj.Context)
-
-	cards := make([]SectionCard, 0, len(schema.SectionOrder))
-	for idx, key := range schema.SectionOrder {
-		sec := schema.Sections[key]
-		if sec == nil {
+	cards := make([]pluginCardVM, 0, len(reg.Order))
+	for _, key := range reg.Order {
+		manifest := reg.Manifests[key]
+		if manifest == nil || manifest.Type != "setting" {
 			continue
 		}
 
-		card := SectionCard{
+		card := pluginCardVM{
 			Key:         key,
-			Name:        sec.Name,
-			Description: sec.Description,
-			Total:       len(sec.Fields),
+			PluginID:    manifest.ID,
+			Name:        manifest.Name,
+			Description: manifest.Description,
+			Version:     manifest.Version,
 		}
 
-		for fieldKey, field := range sec.Fields {
-			val := strings.TrimSpace(GetFieldContext(ctx, key, fieldKey))
-			if val != "" {
-				card.Filled++
-				continue
-			}
-			if field.Require {
-				card.RequiredMissing = true
-			} else {
-				card.OptionalMissing = true
-			}
+		if entry, ok := state.Plugins[key]; ok {
+			card.HasEntry = true
+			card.Valid = entry.Cache.Status.Valid
+			card.Filled = entry.Cache.Status.Filled
+			card.Total = entry.Cache.Status.Total
+			card.Missing = entry.Cache.Status.Missing
+			card.ContextReady = entry.Cache.Context != ""
 		}
 
-		switch {
-		case card.RequiredMissing:
-			card.Priority = 0
-		case card.OptionalMissing:
-			card.Priority = 1
-		default:
-			card.Priority = 2
-		}
-		_ = idx
 		cards = append(cards, card)
 	}
-
-	sort.SliceStable(cards, func(i, j int) bool {
-		if cards[i].Priority != cards[j].Priority {
-			return cards[i].Priority < cards[j].Priority
-		}
-		return i < j
-	})
 
 	tmpl, err := template.ParseFiles("templates/project.html")
 	if err != nil {
@@ -206,142 +187,10 @@ func (h *Handler) ProjectPage(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Ошибка шаблона", http.StatusInternalServerError)
 		return
 	}
-	if err := tmpl.Execute(w, struct {
-		Project *Project
-		Cards   []SectionCard
-	}{
+	if err := tmpl.Execute(w, projectPageData{
 		Project: proj,
 		Cards:   cards,
 	}); err != nil {
 		log.Printf("template execute: %v", err)
 	}
-}
-
-type contextFieldVM struct {
-	Key   string
-	Field *config.ContextField
-	Value string
-}
-
-type contextPageData struct {
-	Project    *Project
-	SectionKey string
-	Section    *config.ContextSection
-	Fields     []contextFieldVM
-}
-
-func (h *Handler) ProjectContextPage(w http.ResponseWriter, r *http.Request) {
-	p, ok := auth.PrincipalFromContext(r.Context())
-	if !ok {
-		http.Redirect(w, r, "/login", http.StatusSeeOther)
-		return
-	}
-
-	slug := r.PathValue("slug")
-	sectionKey := r.PathValue("section")
-
-	proj, err := h.svc.GetBySlug(slug)
-	if err != nil {
-		http.Error(w, "Ошибка сервера", http.StatusInternalServerError)
-		return
-	}
-	if proj == nil || proj.OwnerID != p.ID {
-		http.NotFound(w, r)
-		return
-	}
-
-	schema, err := config.LoadProjectContextSchema()
-	if err != nil {
-		log.Printf("load context schema: %v", err)
-		http.Error(w, "Ошибка конфигурации", http.StatusInternalServerError)
-		return
-	}
-
-	sec, ok := schema.Sections[sectionKey]
-	if !ok {
-		http.NotFound(w, r)
-		return
-	}
-
-	ctx := ParseContext(proj.Context)
-	var fields []contextFieldVM
-	for _, fieldKey := range schema.FieldOrder[sectionKey] {
-		field, ok := sec.Fields[fieldKey]
-		if !ok {
-			continue
-		}
-		fields = append(fields, contextFieldVM{
-			Key:   fieldKey,
-			Field: field,
-			Value: GetFieldContext(ctx, sectionKey, fieldKey),
-		})
-	}
-
-	tmpl, err := template.ParseFiles("templates/project_context.html")
-	if err != nil {
-		log.Printf("template parse: %v", err)
-		http.Error(w, "Ошибка шаблона", http.StatusInternalServerError)
-		return
-	}
-	if err := tmpl.Execute(w, contextPageData{
-		Project:    proj,
-		SectionKey: sectionKey,
-		Section:    sec,
-		Fields:     fields,
-	}); err != nil {
-		log.Printf("template execute: %v", err)
-	}
-}
-
-func (h *Handler) SaveContextField(w http.ResponseWriter, r *http.Request) {
-	if r.Method != http.MethodPost {
-		writeJSON(w, http.StatusMethodNotAllowed, apiResponse{OK: false, Message: "Метод не поддерживается"})
-		return
-	}
-
-	p, ok := auth.PrincipalFromContext(r.Context())
-	if !ok {
-		writeJSON(w, http.StatusUnauthorized, apiResponse{OK: false, Message: "Требуется авторизация"})
-		return
-	}
-
-	slug := r.PathValue("slug")
-	sectionKey := r.PathValue("section")
-	fieldKey := r.PathValue("field")
-	value := r.FormValue("context")
-
-	schema, err := config.LoadProjectContextSchema()
-	if err != nil {
-		writeJSON(w, http.StatusInternalServerError, apiResponse{OK: false, Message: "Ошибка конфигурации"})
-		return
-	}
-
-	sec, ok := schema.Sections[sectionKey]
-	if !ok {
-		writeJSON(w, http.StatusNotFound, apiResponse{OK: false, Message: "Раздел не найден"})
-		return
-	}
-
-	field, ok := sec.Fields[fieldKey]
-	if !ok {
-		writeJSON(w, http.StatusNotFound, apiResponse{OK: false, Message: "Поле не найдено"})
-		return
-	}
-
-	if field.Require && strings.TrimSpace(value) == "" {
-		writeJSON(w, http.StatusBadRequest, apiResponse{OK: false, Message: "Поле обязательно для заполнения", Field: fieldKey})
-		return
-	}
-
-	if _, err := h.svc.UpdateSectionField(p.ID, slug, sectionKey, fieldKey, value); err != nil {
-		switch err.Error() {
-		case "not found":
-			writeJSON(w, http.StatusNotFound, apiResponse{OK: false, Message: "Проект не найден"})
-		default:
-			writeJSON(w, http.StatusInternalServerError, apiResponse{OK: false, Message: "Ошибка сервера"})
-		}
-		return
-	}
-
-	writeJSON(w, http.StatusOK, apiResponse{OK: true, Message: "Сохранено"})
 }

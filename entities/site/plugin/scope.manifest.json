@@ -1,0 +1,72 @@
+{
+    "id": "setting@scope",
+    "type": "setting",
+    "author": "bulatik205",
+    "name": "О проекте",
+    "description": "Базовые сведения о проекте: цель, аудитория, ограничения и критерии готовности.",
+    "version": "1.0.0",
+    "ui": {
+        "mode": "default",
+        "title": "О проекте",
+        "cardDescription": "Базовые сведения о проекте: цель, аудитория, ограничения и критерии готовности."
+    },
+    "dataSchema": {
+        "type": "object",
+        "required": [
+            "goal"
+        ],
+        "properties": {
+            "goal": {
+                "type": "string",
+                "minLength": 1
+            },
+            "targetAudience": {
+                "type": "string"
+            },
+            "borders": {
+                "type": "string"
+            },
+            "successCriteria": {
+                "type": "string"
+            },
+            "other": {
+                "type": "string"
+            }
+        }
+    },
+    "fields": {
+        "goal": {
+            "require": true,
+            "label": "Краткое описание фишек проекта, смысла проекта",
+            "description": "Опишите кратко идею проекта. Не бросайтесь в конкретику. Нейросеть должна понять основную мысль",
+            "placeholder": "Хочу сайт визитку с цветочками и пони 🌷💐🌼"
+        },
+        "targetAudience": {
+            "require": false,
+            "label": "Целевая аудитория",
+            "description": "Опишите кто конечный потребитель продукта",
+            "placeholder": "Парни и девушки с амбициями"
+        },
+        "borders": {
+            "require": false,
+            "label": "Ограничения в функционале",
+            "description": "Нейросети любят добавлять много лишнего. Лучше указать чётко что должно быть, а чего быть не должно",
+            "placeholder": "Нужно: форма входа, дашборд. Не делать: аудит, мониторинг"
+        },
+        "successCriteria": {
+            "require": false,
+            "label": "Критерии успеха",
+            "description": "Опишите критерии, когда проект считается готовым",
+            "placeholder": "Пользователь зарегистрировался на /reg, вошел на /login, открыл /blog и написал пост"
+        },
+        "other": {
+            "require": false,
+            "label": "Остальное",
+            "description": "Если необходимо добавить что-то ещё...",
+            "placeholder": "Делай в мотивационном ключе..."
+        }
+    },
+    "extract": {
+        "mode": "plugin"
+    }
+}
