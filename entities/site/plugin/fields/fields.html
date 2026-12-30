@@ -31,6 +31,7 @@
             line-height: 1.5;
         }
 
+        /* ===== Кнопки ===== */
         .btn-add {
             display: flex;
             align-items: center;
@@ -56,6 +57,35 @@
             background: rgba(131, 166, 206, 0.05);
         }
 
+        /* ===== Иконки (SVG) ===== */
+        .db-card__icon,
+        .table-card__icon {
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--fg);
+            opacity: 0.75;
+            transition: opacity 0.2s, color 0.2s;
+        }
+
+        .db-card__icon svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        .table-card__icon svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .db-card__header:hover .db-card__icon,
+        .table-card__header:hover .table-card__icon {
+            opacity: 1;
+            color: var(--accent);
+        }
+
+        /* ===== Карточка БД ===== */
         .db-card {
             border: 1px solid var(--border);
             border-radius: 16px;
@@ -75,11 +105,6 @@
 
         .db-card__header:hover {
             background: rgba(131, 166, 206, 0.06);
-        }
-
-        .db-card__icon {
-            font-size: 20px;
-            flex-shrink: 0;
         }
 
         .db-card__title-group {
@@ -154,6 +179,7 @@
             display: none;
         }
 
+        /* ===== Карточка таблицы ===== */
         .table-card {
             border: 1px solid var(--border);
             border-radius: 12px;
@@ -173,11 +199,6 @@
 
         .table-card__header:hover {
             background: rgba(131, 166, 206, 0.06);
-        }
-
-        .table-card__icon {
-            font-size: 16px;
-            flex-shrink: 0;
         }
 
         .table-card__title-group {
@@ -252,6 +273,7 @@
             display: none;
         }
 
+        /* ===== Кнопки внутри ===== */
         .btn-add-table {
             display: flex;
             align-items: center;
@@ -276,6 +298,7 @@
             opacity: 1;
         }
 
+        /* ===== Таблица полей ===== */
         .fields-table {
             width: 100%;
             border-collapse: collapse;
@@ -439,6 +462,22 @@
 
         function uid() { return Math.random().toString(36).slice(2, 10); }
 
+        const ICON_DB = `
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <ellipse cx="12" cy="5.5" rx="7.5" ry="3"/>
+    <path d="M4.5 5.5v13c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3v-13"/>
+    <path d="M4.5 12c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3"/>
+</svg>`;
+
+        const ICON_TABLE = `
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <rect x="3" y="4" width="18" height="16" rx="2"/>
+    <path d="M3 9h18"/>
+    <path d="M3 14h18"/>
+    <path d="M9 4v16"/>
+    <path d="M15 4v16"/>
+</svg>`;
+
         function isDbCollapsed(db) { return db.isCollapsed !== false; }
         function isTableCollapsed(table) { return table.isCollapsed !== false; }
 
@@ -457,7 +496,7 @@
                 const header = document.createElement('div');
                 header.className = 'db-card__header';
                 header.innerHTML = `
-            <span class="db-card__icon">🗄️</span>
+            <span class="db-card__icon">${ICON_DB}</span>
             <div class="db-card__title-group">
                 <input class="db-card__name" type="text" placeholder="Имя базы данных" value="${esc(db.name)}" />
                 <input class="db-card__desc" type="text" placeholder="Описание (зачем нужна эта БД)" value="${esc(db.description)}" />
@@ -519,7 +558,7 @@
             const header = document.createElement('div');
             header.className = 'table-card__header';
             header.innerHTML = `
-        <span class="table-card__icon">📋</span>
+        <span class="table-card__icon">${ICON_TABLE}</span>
         <div class="table-card__title-group">
             <input class="table-card__name" type="text" placeholder="Имя таблицы" value="${esc(table.name)}" />
             <input class="table-card__desc" type="text" placeholder="О чем таблица, с чем связана" value="${esc(table.description)}" />
@@ -605,8 +644,7 @@
             typeSelect.className = 'field-select';
             FIELD_TYPES.forEach(t => {
                 const opt = document.createElement('option');
-                opt.value = t;
-                opt.textContent = t;
+                opt.value = t; opt.textContent = t;
                 if (field.type === t) opt.selected = true;
                 typeSelect.appendChild(opt);
             });
@@ -647,12 +685,8 @@
             removeBtn.addEventListener('click', () => removeField(dbIdx, tableIdx, fieldIdx));
             actionTd.appendChild(removeBtn);
 
-            tr.appendChild(nameTd);
-            tr.appendChild(typeTd);
-            tr.appendChild(sizeTd);
-            tr.appendChild(defaultTd);
-            tr.appendChild(nullTd);
-            tr.appendChild(actionTd);
+            tr.appendChild(nameTd); tr.appendChild(typeTd); tr.appendChild(sizeTd);
+            tr.appendChild(defaultTd); tr.appendChild(nullTd); tr.appendChild(actionTd);
             return tr;
         }
 
@@ -662,12 +696,14 @@
             if (!blob.databases) blob.databases = [];
             blob.databases.push({
                 id: uid(), name: '', description: '',
-                isCollapsed: false,  
-                tables: []
+                isCollapsed: false, tables: []
             });
             debouncedChange();
             render();
-            focusLastDbName();
+            requestAnimationFrame(() => {
+                const names = app.querySelectorAll('.db-card__name');
+                if (names.length > 0) names[names.length - 1].focus();
+            });
         }
 
         function removeDb(idx) {
@@ -681,13 +717,17 @@
             if (!db.tables) db.tables = [];
             db.tables.push({
                 id: uid(), name: '', description: '',
-                isCollapsed: false,  
-                fields: []
+                isCollapsed: false, fields: []
             });
             db.isCollapsed = false;
             debouncedChange();
             render();
-            focusLastTableName(dbIdx);
+            requestAnimationFrame(() => {
+                const dbCard = app.querySelectorAll('.db-card')[dbIdx];
+                if (!dbCard) return;
+                const names = dbCard.querySelectorAll('.table-card__name');
+                if (names.length > 0) names[names.length - 1].focus();
+            });
         }
 
         function removeTable(dbIdx, tableIdx) {
@@ -702,36 +742,10 @@
             table.fields.push({
                 id: uid(), name: '', type: 'VARCHAR', size: '', default: '', nullable: true
             });
-            table.isCollapsed = false; 
-            blob.databases[dbIdx].isCollapsed = false;   
+            table.isCollapsed = false;
+            blob.databases[dbIdx].isCollapsed = false;
             debouncedChange();
             render();
-            focusLastFieldName(dbIdx, tableIdx);
-        }
-
-        function removeField(dbIdx, tableIdx, fieldIdx) {
-            blob.databases[dbIdx].tables[tableIdx].fields.splice(fieldIdx, 1);
-            debouncedChange();
-            render();
-        }
-
-        function focusLastDbName() {
-            requestAnimationFrame(() => {
-                const names = app.querySelectorAll('.db-card__name');
-                if (names.length > 0) names[names.length - 1].focus();
-            });
-        }
-
-        function focusLastTableName(dbIdx) {
-            requestAnimationFrame(() => {
-                const dbCard = app.querySelectorAll('.db-card')[dbIdx];
-                if (!dbCard) return;
-                const names = dbCard.querySelectorAll('.table-card__name');
-                if (names.length > 0) names[names.length - 1].focus();
-            });
-        }
-
-        function focusLastFieldName(dbIdx, tableIdx) {
             requestAnimationFrame(() => {
                 const dbCard = app.querySelectorAll('.db-card')[dbIdx];
                 if (!dbCard) return;
@@ -740,6 +754,12 @@
                 const names = tableCard.querySelectorAll('.field-input--name');
                 if (names.length > 0) names[names.length - 1].focus();
             });
+        }
+
+        function removeField(dbIdx, tableIdx, fieldIdx) {
+            blob.databases[dbIdx].tables[tableIdx].fields.splice(fieldIdx, 1);
+            debouncedChange();
+            render();
         }
 
         function recompute() {
