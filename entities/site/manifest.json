@@ -4,7 +4,8 @@
     "plugins": {
         "scope": "plugin/scope.manifest.json",
         "stack": "plugin/stack.manifest.json",
-        "experience": "plugin/experience.manifest.json"
+        "experience": "plugin/experience.manifest.json",
+        "security": "plugin/security.manifest.json"
     },
     "entities": {
         "stack:": "entities/stack.json"
