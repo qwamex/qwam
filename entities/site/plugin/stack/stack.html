@@ -32,12 +32,38 @@
 
         .section {
             margin-bottom: 32px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .section-header {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            text-align: left;
+            transition: background 0.2s;
+        }
+
+        .section-header:hover {
+            background: rgba(131, 166, 206, 0.08);
+        }
+
+        .section-title-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
         }
 
         .section-title {
             font-size: 18px;
             font-weight: 700;
-            margin-bottom: 12px;
             color: var(--fg);
         }
 
@@ -45,7 +71,26 @@
             font-size: 13px;
             color: var(--fg);
             opacity: 0.7;
-            margin-bottom: 16px;
+        }
+
+        .toggle-icon {
+            font-size: 18px;
+            transition: transform 0.3s;
+            opacity: 0.6;
+        }
+
+        .section.is-collapsed .toggle-icon {
+            transform: rotate(-90deg);
+        }
+
+        .section-content {
+            padding: 0 20px 24px;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .section.is-collapsed .section-content {
+            display: none;
         }
 
         .field-group {
@@ -97,7 +142,6 @@
             margin-left: 4px;
         }
 
-        /* Carousel */
         .carousel {
             position: relative;
             margin-bottom: 24px;
@@ -227,7 +271,6 @@
             cursor: not-allowed;
         }
 
-        /* Chips */
         .chips-container {
             display: flex;
             flex-wrap: wrap;
@@ -401,41 +444,48 @@
 
             const fieldConfig = manifest.fields?.backend || {};
 
-            app.innerHTML = `
-    <div class="section">
-      <div class="section-title">${fieldConfig.label || 'Бэкенд'}</div>
-      <div class="section-desc">${fieldConfig.description || ''}</div>
+              app.innerHTML = `
+    <div class="section is-collapsed" id="section-backend">
+      <button class="section-header" onclick="toggleSection('section-backend')">
+        <div class="section-title-group">
+          <div class="section-title">${fieldConfig.label || 'Бэкенд'}</div>
+          <div class="section-desc">${fieldConfig.description || ''}</div>
+        </div>
+        <div class="toggle-icon">▼</div>
+      </button>
       
-      <div class="field-group">
-        <label>Описание${fieldConfig.require ? '<span class="req-mark">*</span>' : ''}</label>
-        <textarea id="backend-desc" placeholder="${fieldConfig.placeholder || ''}">${blob.backend?.description || ''}</textarea>
+      <div class="section-content">
+        <div class="field-group">
+          <label>Описание${fieldConfig.require ? '<span class="req-mark">*</span>' : ''}</label>
+          <textarea id="backend-desc" placeholder="${fieldConfig.placeholder || ''}">${blob.backend?.description || ''}</textarea>
+        </div>
+
+        <div class="carousel" id="languages-carousel">
+          <div class="carousel-label">Выберите языки программирования</div>
+          <div class="carousel-viewport">
+            <div class="carousel-track" id="languages-track"></div>
+          </div>
+          <div class="carousel-controls">
+            <button class="carousel-btn" id="lang-prev">←</button>
+            <button class="carousel-btn" id="lang-next">→</button>
+          </div>
+        </div>
+
+        <div id="selected-languages"></div>
+
+        <div class="carousel" id="libraries-carousel" style="display: none;">
+          <div class="carousel-label">Выберите библиотеки и фреймворки</div>
+          <div class="carousel-viewport">
+            <div class="carousel-track" id="libraries-track"></div>
+          </div>
+          <div class="carousel-controls">
+            <button class="carousel-btn" id="lib-prev">←</button>
+            <button class="carousel-btn" id="lib-next">→</button>
+          </div>
+        </div>
+
+        <div id="selected-libraries"></div>
       </div>
-
-      <div class="carousel" id="languages-carousel">
-        <div class="carousel-label">Выберите языки программирования</div>
-        <div class="carousel-viewport">
-          <div class="carousel-track" id="languages-track"></div>
-        </div>
-        <div class="carousel-controls">
-          <button class="carousel-btn" id="lang-prev">←</button>
-          <button class="carousel-btn" id="lang-next">→</button>
-        </div>
-      </div>
-
-      <div id="selected-languages"></div>
-
-      <div class="carousel" id="libraries-carousel" style="display: none;">
-        <div class="carousel-label">Выберите библиотеки и фреймворки</div>
-        <div class="carousel-viewport">
-          <div class="carousel-track" id="libraries-track"></div>
-        </div>
-        <div class="carousel-controls">
-          <button class="carousel-btn" id="lib-prev">←</button>
-          <button class="carousel-btn" id="lib-next">→</button>
-        </div>
-      </div>
-
-      <div id="selected-libraries"></div>
     </div>
   `;
 
@@ -443,6 +493,13 @@
             renderSelectedLanguages();
             renderLibrariesCarousel();
             renderSelectedLibraries();
+        }
+
+        function toggleSection(id) {
+            const section = document.getElementById(id);
+            if (section) {
+                section.classList.toggle('is-collapsed');
+            }
         }
 
         function renderLanguagesCarousel() {
