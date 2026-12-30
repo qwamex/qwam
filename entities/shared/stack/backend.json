@@ -1,0 +1,467 @@
+{
+    "id": "stack@backend",
+    "type": "backend",
+    "name": "Бэкенд",
+    "description": "Языки программирования и фреймворки для серверной части",
+    "languages": [
+        {
+            "id": "go",
+            "name": "Go",
+            "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/go/go-original.svg",
+            "color": "#00ADD8",
+            "description": "Высокопроизводительный язык для микросервисов и API",
+            "libraries": [
+                {
+                    "id": "chi",
+                    "name": "go-chi/chi",
+                    "icon": "",
+                    "color": "#375EAB",
+                    "description": "Легковесный HTTP роутер"
+                },
+                {
+                    "id": "gin",
+                    "name": "Gin",
+                    "icon": "",
+                    "color": "#008FFF",
+                    "description": "Быстрый HTTP веб-фреймворк"
+                },
+                {
+                    "id": "echo",
+                    "name": "Echo",
+                    "icon": "",
+                    "color": "#135B7D",
+                    "description": "Минималистичный веб-фреймворк"
+                },
+                {
+                    "id": "fiber",
+                    "name": "Fiber",
+                    "icon": "",
+                    "color": "#00ACD7",
+                    "description": "Фреймворк вдохновленный Express"
+                },
+                {
+                    "id": "gorm",
+                    "name": "GORM",
+                    "icon": "",
+                    "color": "#375EAB",
+                    "description": "ORM библиотека для Go"
+                },
+                {
+                    "id": "sqlx",
+                    "name": "sqlx",
+                    "icon": "",
+                    "color": "#375EAB",
+                    "description": "Расширения для database/sql"
+                }
+            ]
+        },
+        {
+            "id": "nodejs",
+            "name": "Node.js",
+            "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg",
+            "color": "#339933",
+            "description": "JavaScript runtime для серверной разработки",
+            "libraries": [
+                {
+                    "id": "express",
+                    "name": "Express",
+                    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg",
+                    "color": "#000000",
+                    "description": "Минималистичный веб-фреймворк"
+                },
+                {
+                    "id": "nestjs",
+                    "name": "NestJS",
+                    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nestjs/nestjs-original.svg",
+                    "color": "#E0234E",
+                    "description": "Progressive Node.js фреймворк"
+                },
+                {
+                    "id": "fastify",
+                    "name": "Fastify",
+                    "icon": "",
+                    "color": "#000000",
+                    "description": "Быстрый и низкооверхедный фреймворк"
+                },
+                {
+                    "id": "koa",
+                    "name": "Koa",
+                    "icon": "",
+                    "color": "#333333",
+                    "description": "Фреймворк от создателей Express"
+                },
+                {
+                    "id": "prisma",
+                    "name": "Prisma",
+                    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/prisma/prisma-original.svg",
+                    "color": "#2D3748",
+                    "description": "Next-generation ORM"
+                },
+                {
+                    "id": "sequelize",
+                    "name": "Sequelize",
+                    "icon": "",
+                    "color": "#5468FF",
+                    "description": "ORM для Node.js"
+                }
+            ]
+        },
+        {
+            "id": "python",
+            "name": "Python",
+            "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg",
+            "color": "#3776AB",
+            "description": "Универсальный язык для веб-разработки и ML",
+            "libraries": [
+                {
+                    "id": "fastapi",
+                    "name": "FastAPI",
+                    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg",
+                    "color": "#009688",
+                    "description": "Современный быстрый веб-фреймворк"
+                },
+                {
+                    "id": "django",
+                    "name": "Django",
+                    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/django/django-plain.svg",
+                    "color": "#092E20",
+                    "description": "Высокоуровневый Python веб-фреймворк"
+                },
+                {
+                    "id": "flask",
+                    "name": "Flask",
+                    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flask/flask-original.svg",
+                    "color": "#000000",
+                    "description": "Микрофреймворк для Python"
+                },
+                {
+                    "id": "sqlalchemy",
+                    "name": "SQLAlchemy",
+                    "icon": "",
+                    "color": "#D71F00",
+                    "description": "SQL toolkit и ORM"
+                },
+                {
+                    "id": "celery",
+                    "name": "Celery",
+                    "icon": "",
+                    "color": "#37881A",
+                    "description": "Распределенная очередь задач"
+                },
+                {
+                    "id": "pydantic",
+                    "name": "Pydantic",
+                    "icon": "",
+                    "color": "#FF6F00",
+                    "description": "Валидация данных"
+                }
+            ]
+        },
+        {
+            "id": "php",
+            "name": "PHP",
+            "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg",
+            "color": "#777BB4",
+            "description": "Популярный язык для веб-разработки",
+            "libraries": [
+                {
+                    "id": "laravel",
+                    "name": "Laravel",
+                    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg",
+                    "color": "#FF2D20",
+                    "description": "Элегантный PHP фреймворк"
+                },
+                {
+                    "id": "symfony",
+                    "name": "Symfony",
+                    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/symfony/symfony-original.svg",
+                    "color": "#000000",
+                    "description": "Мощный PHP фреймворк"
+                },
+                {
+                    "id": "slim",
+                    "name": "Slim",
+                    "icon": "",
+                    "color": "#FF7F3E",
+                    "description": "Микрофреймворк для PHP"
+                },
+                {
+                    "id": "lumen",
+                    "name": "Lumen",
+                    "icon": "",
+                    "color": "#FF2D20",
+                    "description": "Микросервисный фреймворк от Laravel"
+                },
+                {
+                    "id": "doctrine",
+                    "name": "Doctrine",
+                    "icon": "",
+                    "color": "#FC6A31",
+                    "description": "ORM для PHP"
+                },
+                {
+                    "id": "composer",
+                    "name": "Composer",
+                    "icon": "",
+                    "color": "#885630",
+                    "description": "Менеджер зависимостей"
+                }
+            ]
+        },
+        {
+            "id": "java",
+            "name": "Java",
+            "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg",
+            "color": "#ED8B00",
+            "description": "Корпоративный стандарт для enterprise приложений",
+            "libraries": [
+                {
+                    "id": "spring-boot",
+                    "name": "Spring Boot",
+                    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg",
+                    "color": "#6DB33F",
+                    "description": "Фреймворк для создания приложений"
+                },
+                {
+                    "id": "quarkus",
+                    "name": "Quarkus",
+                    "icon": "",
+                    "color": "#4695EB",
+                    "description": "Supersonic Subatomic Java"
+                },
+                {
+                    "id": "micronaut",
+                    "name": "Micronaut",
+                    "icon": "",
+                    "color": "#1F816B",
+                    "description": "Современный JVM фреймворк"
+                },
+                {
+                    "id": "hibernate",
+                    "name": "Hibernate",
+                    "icon": "",
+                    "color": "#59666C",
+                    "description": "ORM фреймворк для Java"
+                },
+                {
+                    "id": "maven",
+                    "name": "Maven",
+                    "icon": "",
+                    "color": "#C71A36",
+                    "description": "Система управления сборкой"
+                },
+                {
+                    "id": "gradle",
+                    "name": "Gradle",
+                    "icon": "",
+                    "color": "#02303A",
+                    "description": "Система автоматизации сборки"
+                }
+            ]
+        },
+        {
+            "id": "ruby",
+            "name": "Ruby",
+            "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/ruby/ruby-original.svg",
+            "color": "#CC342D",
+            "description": "Элегантный язык для быстрой разработки",
+            "libraries": [
+                {
+                    "id": "rails",
+                    "name": "Ruby on Rails",
+                    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/rails/rails-original.svg",
+                    "color": "#CC0000",
+                    "description": "Веб-фреймворк для Ruby"
+                },
+                {
+                    "id": "sinatra",
+                    "name": "Sinatra",
+                    "icon": "",
+                    "color": "#000000",
+                    "description": "Микрофреймворк для Ruby"
+                },
+                {
+                    "id": "hanami",
+                    "name": "Hanami",
+                    "icon": "",
+                    "color": "#E76F51",
+                    "description": "Современный Ruby фреймворк"
+                },
+                {
+                    "id": "activerecord",
+                    "name": "ActiveRecord",
+                    "icon": "",
+                    "color": "#CC0000",
+                    "description": "ORM от Rails"
+                },
+                {
+                    "id": "sidekiq",
+                    "name": "Sidekiq",
+                    "icon": "",
+                    "color": "#B1003E",
+                    "description": "Фоновая обработка задач"
+                },
+                {
+                    "id": "rspec",
+                    "name": "RSpec",
+                    "icon": "",
+                    "color": "#6DA13F",
+                    "description": "Тестирование для Ruby"
+                }
+            ]
+        },
+        {
+            "id": "rust",
+            "name": "Rust",
+            "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/rust/rust-original.svg",
+            "color": "#000000",
+            "description": "Безопасный и быстрый язык для системного программирования",
+            "libraries": [
+                {
+                    "id": "actix",
+                    "name": "Actix Web",
+                    "icon": "",
+                    "color": "#000000",
+                    "description": "Мощный Rust веб-фреймворк"
+                },
+                {
+                    "id": "rocket",
+                    "name": "Rocket",
+                    "icon": "",
+                    "color": "#FF4F00",
+                    "description": "Веб-фреймворк с фокусом на удобство"
+                },
+                {
+                    "id": "axum",
+                    "name": "Axum",
+                    "icon": "",
+                    "color": "#CE422B",
+                    "description": "Эргономичный модульный веб-фреймворк"
+                },
+                {
+                    "id": "diesel",
+                    "name": "Diesel",
+                    "icon": "",
+                    "color": "#000000",
+                    "description": "ORM и Query Builder для Rust"
+                },
+                {
+                    "id": "sqlx",
+                    "name": "SQLx",
+                    "icon": "",
+                    "color": "#000000",
+                    "description": "Async SQL toolkit"
+                },
+                {
+                    "id": "tokio",
+                    "name": "Tokio",
+                    "icon": "",
+                    "color": "#000000",
+                    "description": "Async runtime для Rust"
+                }
+            ]
+        },
+        {
+            "id": "csharp",
+            "name": "C#",
+            "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg",
+            "color": "#239120",
+            "description": "Современный объектно-ориентированный язык от Microsoft",
+            "libraries": [
+                {
+                    "id": "aspnet-core",
+                    "name": "ASP.NET Core",
+                    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dot-net/dot-net-original.svg",
+                    "color": "#512BD4",
+                    "description": "Кроссплатформенный фреймворк"
+                },
+                {
+                    "id": "entity-framework",
+                    "name": "Entity Framework",
+                    "icon": "",
+                    "color": "#512BD4",
+                    "description": "ORM для .NET"
+                },
+                {
+                    "id": "dapper",
+                    "name": "Dapper",
+                    "icon": "",
+                    "color": "#000000",
+                    "description": "Micro-ORM для .NET"
+                },
+                {
+                    "id": "mediatr",
+                    "name": "MediatR",
+                    "icon": "",
+                    "color": "#000000",
+                    "description": "Mediator pattern implementation"
+                },
+                {
+                    "id": "autofac",
+                    "name": "Autofac",
+                    "icon": "",
+                    "color": "#007FFF",
+                    "description": "IoC контейнер"
+                },
+                {
+                    "id": "serilog",
+                    "name": "Serilog",
+                    "icon": "",
+                    "color": "#000000",
+                    "description": "Структурированное логирование"
+                }
+            ]
+        },
+        {
+            "id": "typescript",
+            "name": "TypeScript",
+            "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg",
+            "color": "#3178C6",
+            "description": "JavaScript с типами для серверной разработки",
+            "libraries": [
+                {
+                    "id": "nestjs-ts",
+                    "name": "NestJS",
+                    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nestjs/nestjs-original.svg",
+                    "color": "#E0234E",
+                    "description": "Progressive Node.js фреймворк"
+                },
+                {
+                    "id": "fastify-ts",
+                    "name": "Fastify",
+                    "icon": "",
+                    "color": "#000000",
+                    "description": "Быстрый веб-фреймворк"
+                },
+                {
+                    "id": "tsoa",
+                    "name": "TSOA",
+                    "icon": "",
+                    "color": "#3178C6",
+                    "description": "OpenAPI + TypeScript"
+                },
+                {
+                    "id": "typeorm",
+                    "name": "TypeORM",
+                    "icon": "",
+                    "color": "#FF4F00",
+                    "description": "ORM для TypeScript"
+                },
+                {
+                    "id": "prisma-ts",
+                    "name": "Prisma",
+                    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/prisma/prisma-original.svg",
+                    "color": "#2D3748",
+                    "description": "Next-generation ORM"
+                },
+                {
+                    "id": "trpc",
+                    "name": "tRPC",
+                    "icon": "",
+                    "color": "#2596BE",
+                    "description": "End-to-end type-safe APIs"
+                }
+            ]
+        }
+    ]
+}
