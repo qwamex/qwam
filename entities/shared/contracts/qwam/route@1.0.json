@@ -1,0 +1,44 @@
+{
+    "id": "qwam:route@1.0",
+    "name": "Маршрут",
+    "description": "URL-путь приложения с привязкой к обработчику и правам доступа",
+    "version": "1.0.0",
+    "schema": {
+        "type": "object",
+        "required": [
+            "id",
+            "path",
+            "kind"
+        ],
+        "properties": {
+            "id": {
+                "type": "string",
+                "description": "Уникальный идентификатор роута (slug)"
+            },
+            "path": {
+                "type": "string",
+                "description": "URL-путь, начинается с /"
+            },
+            "kind": {
+                "type": "string",
+                "enum": [
+                    "page",
+                    "api"
+                ],
+                "description": "Тип роута: страница или API-эндпоинт"
+            },
+            "handler": {
+                "type": "string",
+                "description": "Обработчик, например intent:index_page"
+            },
+            "audience": {
+                "type": "string",
+                "description": "Кто может пользоваться: все / user / admin / ..."
+            },
+            "description": {
+                "type": "string",
+                "description": "Описание назначения роута"
+            }
+        }
+    }
+}
