@@ -5,11 +5,10 @@ import (
 	"html/template"
 	"log"
 	"net/http"
-	"strings"
-	"time"
-
 	config "qwam/configs"
 	"qwam/internal/shared/auth"
+	"strings"
+	"time"
 )
 
 type Handler struct {
@@ -107,6 +106,7 @@ func (h *Handler) List(w http.ResponseWriter, r *http.Request) {
 type pluginCardVM struct {
 	Key          string
 	PluginID     string
+	Type         string
 	Name         string
 	Description  string
 	Version      string
@@ -116,11 +116,16 @@ type pluginCardVM struct {
 	Missing      []string
 	HasEntry     bool
 	ContextReady bool
+	EntryURL     string
 }
 
 type projectPageData struct {
-	Project *Project
-	Cards   []pluginCardVM
+	Project        *Project
+	Cards          []pluginCardVM
+	PluginCards    []pluginCardVM
+	ActivePlugin   string
+	ActiveEntryURL string
+	ActiveInitJSON template.JS
 }
 
 func (h *Handler) ProjectPage(w http.ResponseWriter, r *http.Request) {
@@ -145,18 +150,22 @@ func (h *Handler) ProjectPage(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Ошибка конфигурации", http.StatusInternalServerError)
 		return
 	}
-	cards := make([]pluginCardVM, 0, len(reg.Order))
+
+	settingCards := make([]pluginCardVM, 0, len(reg.Order))
+	pluginCards := make([]pluginCardVM, 0)
 	for _, key := range reg.Order {
 		manifest := reg.Manifests[key]
-		if manifest == nil || manifest.Type != "setting" {
+		if manifest == nil {
 			continue
 		}
 		card := pluginCardVM{
 			Key:         key,
 			PluginID:    manifest.ID,
+			Type:        manifest.Type,
 			Name:        manifest.Name,
 			Description: manifest.Description,
 			Version:     manifest.Version,
+			EntryURL:    reg.EntryURL(key),
 		}
 		if entry, ok := state.Plugins[key]; ok {
 			card.HasEntry = true
@@ -166,8 +175,32 @@ func (h *Handler) ProjectPage(w http.ResponseWriter, r *http.Request) {
 			card.Missing = entry.Cache.Status.Missing
 			card.ContextReady = entry.Cache.Context != ""
 		}
-		cards = append(cards, card)
+		if manifest.Type == "setting" {
+			settingCards = append(settingCards, card)
+		} else if manifest.Type == "plugin" {
+			pluginCards = append(pluginCards, card)
+		}
 	}
+
+	activePlugin := strings.TrimSpace(r.URL.Query().Get("plugin"))
+	var activeEntryURL string
+	var activeInitJSON template.JS
+	if activePlugin != "" {
+		if manifest, ok := reg.Manifests[activePlugin]; ok && manifest != nil && manifest.Type == "plugin" {
+			activeEntryURL = reg.EntryURL(activePlugin)
+			if _, err := h.svc.EnsurePluginEntry(p.ID, slug, activePlugin, manifest.ID, manifest.Version); err == nil {
+				if _, entry, err := h.svc.GetPluginState(p.ID, slug, activePlugin); err == nil {
+					payload := h.buildInitPayload(activePlugin, manifest, entry, state.Shared)
+					if raw, err := json.Marshal(payload); err == nil {
+						activeInitJSON = template.JS(raw)
+					}
+				}
+			}
+		} else {
+			activePlugin = ""
+		}
+	}
+
 	tmpl, err := template.ParseFiles("templates/project.html")
 	if err != nil {
 		log.Printf("template parse: %v", err)
@@ -175,8 +208,12 @@ func (h *Handler) ProjectPage(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if err := tmpl.Execute(w, projectPageData{
-		Project: proj,
-		Cards:   cards,
+		Project:        proj,
+		Cards:          settingCards,
+		PluginCards:    pluginCards,
+		ActivePlugin:   activePlugin,
+		ActiveEntryURL: activeEntryURL,
+		ActiveInitJSON: activeInitJSON,
 	}); err != nil {
 		log.Printf("template execute: %v", err)
 	}
@@ -200,11 +237,9 @@ func (h *Handler) PluginPage(w http.ResponseWriter, r *http.Request) {
 	}
 	slug := r.PathValue("slug")
 	key := r.PathValue("key")
-
 	if _, ok := h.mustOwn(w, r, p.ID, slug); !ok {
 		return
 	}
-
 	reg, err := config.LoadPluginRegistry()
 	if err != nil {
 		log.Printf("load plugin registry: %v", err)
@@ -212,11 +247,10 @@ func (h *Handler) PluginPage(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	manifest := reg.Manifests[key]
-	if manifest == nil || manifest.Type != "setting" {
+	if manifest == nil {
 		http.NotFound(w, r)
 		return
 	}
-
 	proj, err := h.svc.EnsurePluginEntry(p.ID, slug, key, manifest.ID, manifest.Version)
 	if err != nil {
 		http.Error(w, "Ошибка сервера", http.StatusInternalServerError)
@@ -227,14 +261,13 @@ func (h *Handler) PluginPage(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Ошибка сервера", http.StatusInternalServerError)
 		return
 	}
-
-	initPayload := h.buildInitPayload(key, manifest, entry)
+	shared, _ := h.svc.GetAllShared(p.ID, slug)
+	initPayload := h.buildInitPayload(key, manifest, entry, shared)
 	rawInit, err := json.Marshal(initPayload)
 	if err != nil {
 		http.Error(w, "Ошибка сервера", http.StatusInternalServerError)
 		return
 	}
-
 	data := pluginPageData{
 		Project:     proj,
 		PluginKey:   key,
@@ -244,7 +277,6 @@ func (h *Handler) PluginPage(w http.ResponseWriter, r *http.Request) {
 		Theme:       DefaultTheme(),
 		InitialJSON: template.JS(rawInit),
 	}
-
 	tmpl, err := template.ParseFiles("templates/project_plugin.html")
 	if err != nil {
 		log.Printf("template parse: %v", err)
@@ -269,7 +301,7 @@ func (h *Handler) mustOwn(w http.ResponseWriter, r *http.Request, ownerID int, s
 	return proj, true
 }
 
-func (h *Handler) buildInitPayload(key string, manifest *config.PluginManifest, entry PluginEntry) PluginInitPayload {
+func (h *Handler) buildInitPayload(key string, manifest *config.PluginManifest, entry PluginEntry, shared map[string]json.RawMessage) PluginInitPayload {
 	reqID := newRequestID()
 	blob := entry.Blob
 	if len(blob) == 0 {
@@ -283,9 +315,10 @@ func (h *Handler) buildInitPayload(key string, manifest *config.PluginManifest, 
 		PluginID:      manifest.ID,
 		PluginVersion: manifest.Version,
 		Blob:          blob,
+		Shared:        shared,
 		Theme:         DefaultTheme(),
 		Locale:        "ru",
-		Capabilities:  []string{"ui", "storage:scratch"},
+		Capabilities:  []string{"ui", "storage:scratch", "shared:read", "shared:write"},
 		Manifest:      manifestRaw,
 	}
 }
@@ -298,22 +331,19 @@ func (h *Handler) PluginInit(w http.ResponseWriter, r *http.Request) {
 	}
 	slug := r.PathValue("slug")
 	key := r.PathValue("key")
-
 	if _, ok := h.mustOwn(w, r, p.ID, slug); !ok {
 		return
 	}
-
 	reg, err := config.LoadPluginRegistry()
 	if err != nil {
 		writeJSON(w, http.StatusInternalServerError, apiResponse{OK: false, Message: "Ошибка конфигурации"})
 		return
 	}
 	manifest := reg.Manifests[key]
-	if manifest == nil || manifest.Type != "setting" {
+	if manifest == nil {
 		writeJSON(w, http.StatusNotFound, apiResponse{OK: false, Message: "Плагин не найден"})
 		return
 	}
-
 	if _, err := h.svc.EnsurePluginEntry(p.ID, slug, key, manifest.ID, manifest.Version); err != nil {
 		writeJSON(w, http.StatusInternalServerError, apiResponse{OK: false, Message: "Ошибка сервера"})
 		return
@@ -323,8 +353,8 @@ func (h *Handler) PluginInit(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, http.StatusInternalServerError, apiResponse{OK: false, Message: "Ошибка сервера"})
 		return
 	}
-
-	payload := h.buildInitPayload(key, manifest, entry)
+	shared, _ := h.svc.GetAllShared(p.ID, slug)
+	payload := h.buildInitPayload(key, manifest, entry, shared)
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	_ = json.NewEncoder(w).Encode(payload)
 }
@@ -351,11 +381,9 @@ func (h *Handler) PluginBlob(w http.ResponseWriter, r *http.Request) {
 	}
 	slug := r.PathValue("slug")
 	key := r.PathValue("key")
-
 	if _, ok := h.mustOwn(w, r, p.ID, slug); !ok {
 		return
 	}
-
 	var req blobRequest
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 		writeJSON(w, http.StatusBadRequest, apiResponse{OK: false, Message: "Некорректный JSON"})
@@ -364,7 +392,6 @@ func (h *Handler) PluginBlob(w http.ResponseWriter, r *http.Request) {
 	if len(req.Blob) == 0 {
 		req.Blob = json.RawMessage(`{}`)
 	}
-
 	if _, err := h.svc.SavePluginBlob(p.ID, slug, key, req.Blob); err != nil {
 		if err.Error() == "plugin not found" {
 			writeJSON(w, http.StatusNotFound, apiResponse{OK: false, Message: "Плагин не найден"})
@@ -373,7 +400,6 @@ func (h *Handler) PluginBlob(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, http.StatusInternalServerError, apiResponse{OK: false, Message: "Ошибка сервера"})
 		return
 	}
-
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	_ = json.NewEncoder(w).Encode(blobResponse{
 		OK:       true,
@@ -398,11 +424,9 @@ func (h *Handler) PluginStatus(w http.ResponseWriter, r *http.Request) {
 	}
 	slug := r.PathValue("slug")
 	key := r.PathValue("key")
-
 	if _, ok := h.mustOwn(w, r, p.ID, slug); !ok {
 		return
 	}
-
 	var req statusRequest
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 		writeJSON(w, http.StatusBadRequest, apiResponse{OK: false, Message: "Некорректный JSON"})
@@ -411,7 +435,6 @@ func (h *Handler) PluginStatus(w http.ResponseWriter, r *http.Request) {
 	if req.Status.Missing == nil {
 		req.Status.Missing = []string{}
 	}
-
 	if _, err := h.svc.SetPluginCache(p.ID, slug, key, req.Status, req.Context, ""); err != nil {
 		if err.Error() == "plugin not found" {
 			writeJSON(w, http.StatusNotFound, apiResponse{OK: false, Message: "Плагин не найден"})
@@ -420,7 +443,6 @@ func (h *Handler) PluginStatus(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, http.StatusInternalServerError, apiResponse{OK: false, Message: "Ошибка сервера"})
 		return
 	}
-
 	writeJSON(w, http.StatusOK, apiResponse{OK: true})
 }
 
@@ -436,11 +458,9 @@ func (h *Handler) PluginReset(w http.ResponseWriter, r *http.Request) {
 	}
 	slug := r.PathValue("slug")
 	key := r.PathValue("key")
-
 	if _, ok := h.mustOwn(w, r, p.ID, slug); !ok {
 		return
 	}
-
 	if _, err := h.svc.ResetPlugin(p.ID, slug, key); err != nil {
 		if err.Error() == "plugin not found" {
 			writeJSON(w, http.StatusNotFound, apiResponse{OK: false, Message: "Плагин не найден"})
@@ -449,7 +469,6 @@ func (h *Handler) PluginReset(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, http.StatusInternalServerError, apiResponse{OK: false, Message: "Ошибка сервера"})
 		return
 	}
-
 	writeJSON(w, http.StatusOK, apiResponse{OK: true, Message: "Сброшено"})
 }
 
@@ -461,11 +480,9 @@ func (h *Handler) PluginState(w http.ResponseWriter, r *http.Request) {
 	}
 	slug := r.PathValue("slug")
 	key := r.PathValue("key")
-
 	if _, ok := h.mustOwn(w, r, p.ID, slug); !ok {
 		return
 	}
-
 	_, entry, err := h.svc.GetPluginState(p.ID, slug, key)
 	if err != nil {
 		if err.Error() == "plugin not found" {
@@ -475,12 +492,71 @@ func (h *Handler) PluginState(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, http.StatusInternalServerError, apiResponse{OK: false, Message: "Ошибка сервера"})
 		return
 	}
-
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	_ = json.NewEncoder(w).Encode(map[string]any{
 		"ok":    true,
 		"entry": entry,
 	})
+}
+
+func (h *Handler) SharedGet(w http.ResponseWriter, r *http.Request) {
+	p, ok := auth.PrincipalFromContext(r.Context())
+	if !ok {
+		writeJSON(w, http.StatusUnauthorized, apiResponse{OK: false, Message: "Требуется авторизация"})
+		return
+	}
+	slug := r.PathValue("slug")
+	entity := r.PathValue("entity")
+	if entity == "" {
+		writeJSON(w, http.StatusBadRequest, apiResponse{OK: false, Message: "entity required"})
+		return
+	}
+	data, err := h.svc.GetShared(p.ID, slug, entity)
+	if err != nil {
+		writeJSON(w, http.StatusInternalServerError, apiResponse{OK: false, Message: "Ошибка сервера"})
+		return
+	}
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	_ = json.NewEncoder(w).Encode(map[string]any{
+		"ok":     true,
+		"entity": entity,
+		"data":   json.RawMessage(data),
+	})
+}
+
+type sharedSetRequest struct {
+	Data json.RawMessage `json:"data"`
+}
+
+func (h *Handler) SharedSet(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		writeJSON(w, http.StatusMethodNotAllowed, apiResponse{OK: false, Message: "Метод не поддерживается"})
+		return
+	}
+	p, ok := auth.PrincipalFromContext(r.Context())
+	if !ok {
+		writeJSON(w, http.StatusUnauthorized, apiResponse{OK: false, Message: "Требуется авторизация"})
+		return
+	}
+	slug := r.PathValue("slug")
+	entity := r.PathValue("entity")
+	if entity == "" {
+		writeJSON(w, http.StatusBadRequest, apiResponse{OK: false, Message: "entity required"})
+		return
+	}
+	var req sharedSetRequest
+	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+		writeJSON(w, http.StatusBadRequest, apiResponse{OK: false, Message: "Некорректный JSON"})
+		return
+	}
+	if len(req.Data) == 0 {
+		req.Data = json.RawMessage(`[]`)
+	}
+	if err := h.svc.SetShared(p.ID, slug, entity, req.Data); err != nil {
+		writeJSON(w, http.StatusInternalServerError, apiResponse{OK: false, Message: "Ошибка сервера"})
+		return
+	}
+	writeJSON(w, http.StatusOK, apiResponse{OK: true})
 }
 
 func newRequestID() string {

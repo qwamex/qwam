@@ -11,8 +11,26 @@
 <body>
     <div class="proj">
         <aside class="proj__sidebar">
-            <button class="proj__new-block" type="button">+ новый блок</button>
+            <!-- Ссылка на обзор (если активен plugin-плагин) -->
+            {{if .ActivePlugin}}
+            <a class="proj__back" href="/project/{{.Project.Slug}}">← Обзор проекта</a>
+            {{end}}
 
+            <!-- Плагин-плагины (routes и т.д.) сверху -->
+            {{if .PluginCards}}
+            <div class="proj__plugin-nav">
+                {{range .PluginCards}}
+                <a class="plugin-nav-item{{if eq $.ActivePlugin .Key}} plugin-nav-item--active{{end}}"
+                    href="/project/{{$.Project.Slug}}?plugin={{.Key}}">
+                    <span class="plugin-nav-item__name">{{.Name}}</span>
+                    <span class="plugin-nav-item__desc">{{.Description}}</span>
+                </a>
+                {{end}}
+            </div>
+            {{end}}
+
+            <!-- Заглушки блоков снизу -->
+            <button class="proj__new-block" type="button">+ новый блок</button>
             <div class="proj__blocks" id="blocks-list">
                 <button class="block-stub" type="button">Блок 1</button>
                 <button class="block-stub" type="button">Блок 2</button>
@@ -23,12 +41,28 @@
 
         <main class="proj__main">
             <header class="proj__header">
-                <h1 class="proj__title">{{.Project.Name}}</h1>
+                <h1 class="proj__title">
+                    {{if .ActivePlugin}}
+                    {{range .PluginCards}}{{if eq .Key $.ActivePlugin}}{{.Name}}{{end}}{{end}}
+                    {{else}}
+                    {{.Project.Name}}
+                    {{end}}
+                </h1>
             </header>
-
             <div class="proj__divider" role="separator"></div>
 
-            <section class="proj__content">
+            <section class="proj__content{{if .ActivePlugin}} proj__content--plugin{{end}}">
+                {{if .ActivePlugin}}
+                <!-- Iframe активного plugin-плагина -->
+                <div class="plugin-shell" id="plugin-shell" data-plugin-key="{{.ActivePlugin}}"
+                    data-slug="{{.Project.Slug}}">
+                    <div class="plugin-shell__notifications" id="plugin-notifications"></div>
+                    <iframe class="plugin-frame" id="plugin-frame" src="{{.ActiveEntryURL}}"
+                        title="{{.ActivePlugin}}"></iframe>
+                </div>
+                <script id="plugin-init" type="application/json">{{.ActiveInitJSON}}</script>
+                {{else}}
+                <!-- Карточки setting-плагинов -->
                 <div class="section-cards">
                     {{range .Cards}}
                     <a class="section-card{{if and .HasEntry (not .Valid)}} section-card--need{{end}}"
@@ -39,9 +73,14 @@
                     </a>
                     {{end}}
                 </div>
+                {{end}}
             </section>
         </main>
     </div>
+
+    {{if .ActivePlugin}}
+    <script src="/static/js/project/plugin_frame.js"></script>
+    {{end}}
 </body>
 
 </html>

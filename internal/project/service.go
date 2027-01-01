@@ -218,6 +218,50 @@ func (s *Service) EnsurePluginEntry(ownerID int, slug, pluginKey, pluginID, plug
 	return s.repo.SaveContext(p.ID, raw)
 }
 
+func (s *Service) GetAllShared(ownerID int, slug string) (map[string]json.RawMessage, error) {
+	_, state, err := s.GetState(ownerID, slug)
+	if err != nil {
+		return nil, err
+	}
+	if state.Shared == nil {
+		return map[string]json.RawMessage{}, nil
+	}
+	return state.Shared, nil
+}
+
+func (s *Service) GetShared(ownerID int, slug, entity string) (json.RawMessage, error) {
+	_, state, err := s.GetState(ownerID, slug)
+	if err != nil {
+		return nil, err
+	}
+	data, ok := state.Shared[entity]
+	if !ok || len(data) == 0 {
+		return json.RawMessage(`[]`), nil
+	}
+	return data, nil
+}
+
+func (s *Service) SetShared(ownerID int, slug, entity string, data json.RawMessage) error {
+	p, state, err := s.GetState(ownerID, slug)
+	if err != nil {
+		return err
+	}
+	if state.Shared == nil {
+		state.Shared = map[string]json.RawMessage{}
+	}
+	if len(data) == 0 {
+		data = json.RawMessage(`[]`)
+	}
+	state.Shared[entity] = data
+	raw, err := state.Marshal()
+	if err != nil {
+		return err
+	}
+	p.Context = json.RawMessage(raw)
+	_, err = s.repo.SaveContext(p.ID, raw)
+	return err
+}
+
 func HashBlob(blob json.RawMessage) string {
 	sum := sha256.Sum256(blob)
 	return "sha256:" + hex.EncodeToString(sum[:])

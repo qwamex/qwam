@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Роуты</title>
+    <style>
+        :root {
+            --bg: #ffffff;
+            --fg: #0D1E4C;
+            --border: rgba(13, 30, 76, 0.10);
+            --border-soft: rgba(13, 30, 76, 0.06);
+            --radius: 14px;
+            --font: system-ui, sans-serif;
+            --accent: #83A6CE;
+            --accent-strong: #C48CB3;
+            --danger: #A21F45;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font);
+            padding: 24px;
+            color: var(--fg);
+            background: var(--bg);
+            line-height: 1.5;
+        }
+
+        .routes-plugin {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        .route-section {
+            border-radius: 16px;
+        }
+
+        .route-section__header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 4px 12px;
+        }
+
+        .route-section__toggle {
+            width: 24px;
+            height: 24px;
+            border: none;
+            background: transparent;
+            color: var(--fg);
+            font-size: 12px;
+            cursor: pointer;
+            opacity: 0.6;
+            transition: transform 0.2s, opacity 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .route-section__toggle:hover {
+            opacity: 1;
+        }
+
+        .route-section.is-collapsed .route-section__toggle {
+            transform: rotate(-90deg);
+        }
+
+        .route-section__title {
+            flex: 1;
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+        }
+
+        .route-section__count {
+            font-size: 12px;
+            opacity: 0.5;
+            font-weight: 500;
+            margin-right: 8px;
+        }
+
+        .route-section__add {
+            padding: 6px 14px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border);
+            background: transparent;
+            color: var(--fg);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .route-section__add:hover {
+            border-color: var(--accent);
+            background: rgba(131, 166, 206, 0.08);
+        }
+
+        .route-section__body {
+            padding: 0 4px;
+        }
+
+        .route-section.is-collapsed .route-section__body {
+            display: none;
+        }
+
+        .route-head {
+            display: grid;
+            grid-template-columns: 1.3fr 1.5fr 1fr 2.2fr 28px;
+            gap: 14px;
+            padding: 6px 8px 10px;
+            font-size: 10.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--fg);
+            opacity: 0.45;
+            border-bottom: 1px solid transparent;
+            box-shadow: 0 1px 0 0 rgba(13, 30, 76, 0.08);
+            margin-bottom: 2px;
+        }
+
+        .route-rows {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .route-row {
+            display: grid;
+            grid-template-columns: 1.3fr 1.5fr 1fr 2.2fr 28px;
+            gap: 14px;
+            padding: 10px 8px;
+            align-items: center;
+            border-radius: 8px;
+            transition: background 0.15s;
+            border-bottom: 1px solid transparent;
+            box-shadow: 0 1px 0 0 var(--border-soft);
+        }
+
+        .route-row:hover {
+            background: rgba(131, 166, 206, 0.05);
+        }
+
+        .route-row:last-child {
+            box-shadow: none;
+        }
+
+        .route-cell {
+            min-width: 0;
+            font-size: 13.5px;
+        }
+
+        .route-cell--path {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .route-input {
+            width: 100%;
+            padding: 5px 8px;
+            border-radius: 7px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--fg);
+            font-family: inherit;
+            font-size: 13.5px;
+            outline: none;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .route-input:hover {
+            background: rgba(131, 166, 206, 0.04);
+        }
+
+        .route-input:focus {
+            border-color: var(--accent);
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(131, 166, 206, 0.12);
+        }
+
+        .route-input--path {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .route-remove {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: none;
+            background: transparent;
+            color: var(--danger);
+            font-size: 16px;
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 0.2s, background 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .route-row:hover .route-remove {
+            opacity: 0.6;
+        }
+
+        .route-remove:hover {
+            opacity: 1 !important;
+            background: rgba(162, 31, 69, 0.1);
+        }
+
+        .empty-state {
+            padding: 18px 12px;
+            text-align: center;
+            color: var(--fg);
+            opacity: 0.4;
+            font-size: 13px;
+            font-style: italic;
+        }
+
+        .routes-plugin__footer {
+            padding: 12px 4px;
+            font-size: 11.5px;
+            color: var(--fg);
+            opacity: 0.45;
+            text-align: center;
+            border-top: 1px solid var(--border-soft);
+            margin-top: 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="app" class="routes-plugin"></div>
+
+    <script>
+        const app = document.getElementById('app');
+        let manifest = {};
+        let blob = {};
+        let routes = [];
+        let initialized = false;
+        let debounceTimer = null;
+        let collapsed = { page: false, api: false };
+
+        function send(msg) { parent.postMessage(msg, '*'); }
+        function uid() { return Math.random().toString(36).slice(2, 10); }
+
+        function slugifyPath(path) {
+            if (!path) return '';
+            return path.replace(/^\/+/, '').replace(/[^a-z0-9]+/gi, '-').replace(/^-+|-+$/g, '').toLowerCase();
+        }
+
+        function saveRoutes() {
+            if (!initialized) return;
+            if (debounceTimer) clearTimeout(debounceTimer);
+            debounceTimer = setTimeout(() => {
+                send({
+                    type: 'shared-write',
+                    entity: 'routes',
+                    data: routes,
+                });
+            }, 250);
+        }
+
+        function esc(s) { return (s || '').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
+
+        function render() {
+            app.innerHTML = '';
+            const pageRoutes = routes.filter(r => r.kind === 'page');
+            const apiRoutes = routes.filter(r => r.kind === 'api');
+
+            app.appendChild(renderSection({
+                title: 'Все роуты',
+                kind: 'page',
+                items: pageRoutes,
+                addLabel: '+ Создать роут',
+            }));
+
+            app.appendChild(renderSection({
+                title: 'API',
+                kind: 'api',
+                items: apiRoutes,
+                addLabel: '+ Создать API',
+            }));
+
+            const footer = document.createElement('div');
+            footer.className = 'routes-plugin__footer';
+            footer.textContent = `Всего маршрутов: ${routes.length}`;
+            app.appendChild(footer);
+
+            setTimeout(() => send({ type: 'resize', height: document.body.scrollHeight + 40 }), 50);
+        }
+
+        function renderSection({ title, kind, items, addLabel }) {
+            const section = document.createElement('div');
+            section.className = 'route-section' + (collapsed[kind] ? ' is-collapsed' : '');
+            section.dataset.kind = kind;
+
+            const header = document.createElement('div');
+            header.className = 'route-section__header';
+            header.innerHTML = `
+    <button class="route-section__toggle" type="button" title="Свернуть/развернуть">▼</button>
+    <div class="route-section__title">${title}</div>
+    <span class="route-section__count">${items.length}</span>
+    <button class="route-section__add" type="button">${addLabel}</button>
+  `;
+            header.querySelector('.route-section__toggle').addEventListener('click', () => {
+                collapsed[kind] = !collapsed[kind];
+                section.classList.toggle('is-collapsed');
+            });
+            header.querySelector('.route-section__add').addEventListener('click', () => addRoute(kind));
+            section.appendChild(header);
+
+            const body = document.createElement('div');
+            body.className = 'route-section__body';
+
+            const head = document.createElement('div');
+            head.className = 'route-head';
+            head.innerHTML = `
+    <span>Путь</span>
+    <span>Обработчик</span>
+    <span>Кто может</span>
+    <span>Описание</span>
+    <span></span>
+  `;
+            body.appendChild(head);
+
+            const rows = document.createElement('div');
+            rows.className = 'route-rows';
+            if (items.length === 0) {
+                const empty = document.createElement('div');
+                empty.className = 'empty-state';
+                empty.textContent = 'Пока нет маршрутов';
+                rows.appendChild(empty);
+            } else {
+                items.forEach(r => rows.appendChild(renderRow(r)));
+            }
+            body.appendChild(rows);
+
+            section.appendChild(body);
+            return section;
+        }
+
+        function renderRow(route) {
+            const row = document.createElement('div');
+            row.className = 'route-row';
+            row.dataset.id = route.id;
+
+            const pathCell = document.createElement('div');
+            pathCell.className = 'route-cell';
+            const pathInput = document.createElement('input');
+            pathInput.type = 'text';
+            pathInput.className = 'route-input route-input--path';
+            pathInput.placeholder = '/path';
+            pathInput.value = route.path || '';
+            pathInput.addEventListener('input', e => updateRoute(route.id, 'path', e.target.value));
+            pathCell.appendChild(pathInput);
+
+            const handlerCell = document.createElement('div');
+            handlerCell.className = 'route-cell';
+            const handlerInput = document.createElement('input');
+            handlerInput.type = 'text';
+            handlerInput.className = 'route-input';
+            handlerInput.placeholder = 'intent:...';
+            handlerInput.value = route.handler || '';
+            handlerInput.addEventListener('input', e => updateRoute(route.id, 'handler', e.target.value));
+            handlerCell.appendChild(handlerInput);
+
+            const audCell = document.createElement('div');
+            audCell.className = 'route-cell';
+            const audInput = document.createElement('input');
+            audInput.type = 'text';
+            audInput.className = 'route-input';
+            audInput.placeholder = 'все';
+            audInput.value = route.audience || '';
+            audInput.addEventListener('input', e => updateRoute(route.id, 'audience', e.target.value));
+            audCell.appendChild(audInput);
+
+            const descCell = document.createElement('div');
+            descCell.className = 'route-cell';
+            const descInput = document.createElement('input');
+            descInput.type = 'text';
+            descInput.className = 'route-input';
+            descInput.placeholder = 'описание...';
+            descInput.value = route.description || '';
+            descInput.addEventListener('input', e => updateRoute(route.id, 'description', e.target.value));
+            descCell.appendChild(descInput);
+
+            const removeBtn = document.createElement('button');
+            removeBtn.type = 'button';
+            removeBtn.className = 'route-remove';
+            removeBtn.innerHTML = '×';
+            removeBtn.title = 'Удалить маршрут';
+            removeBtn.addEventListener('click', () => removeRoute(route.id));
+
+            row.appendChild(pathCell);
+            row.appendChild(handlerCell);
+            row.appendChild(audCell);
+            row.appendChild(descCell);
+            row.appendChild(removeBtn);
+            return row;
+        }
+
+        function addRoute(kind) {
+            const newRoute = {
+                id: uid(),
+                path: '',
+                kind: kind,
+                handler: '',
+                audience: 'все',
+                description: '',
+            };
+            routes.push(newRoute);
+            saveRoutes();
+            render();
+            requestAnimationFrame(() => {
+                const sections = app.querySelectorAll('.route-section');
+                sections.forEach(s => {
+                    if (s.dataset.kind === kind) {
+                        const inputs = s.querySelectorAll('.route-input--path');
+                        if (inputs.length > 0) inputs[inputs.length - 1].focus();
+                    }
+                });
+            });
+        }
+
+        function updateRoute(id, field, value) {
+            const route = routes.find(r => r.id === id);
+            if (!route) return;
+            route[field] = value;
+            saveRoutes();
+        }
+
+        function removeRoute(id) {
+            routes = routes.filter(r => r.id !== id);
+            saveRoutes();
+            render();
+        }
+
+        function recompute() {
+            const contextParts = [];
+            routes.forEach(r => {
+                if (!r.path) return;
+                const parts = [r.path];
+                if (r.handler) parts.push(`→ ${r.handler}`);
+                if (r.audience) parts.push(`[${r.audience}]`);
+                let line = parts.join(' ');
+                if (r.description) line += ` — ${r.description}`;
+                contextParts.push(line);
+            });
+            const valid = routes.length > 0 && routes.every(r => r.path && r.handler);
+            send({
+                type: 'status',
+                status: {
+                    valid,
+                    filled: routes.filter(r => r.path && r.handler).length,
+                    total: Math.max(routes.length, 1),
+                    missing: [],
+                },
+                context: contextParts.join('\n'),
+            });
+        }
+
+        window.addEventListener('message', (e) => {
+            const msg = e.data;
+            if (!msg || typeof msg !== 'object') return;
+            switch (msg.type) {
+                case 'init':
+                    if (typeof msg.manifest === 'string') {
+                        try { manifest = JSON.parse(msg.manifest); } catch { manifest = {}; }
+                    } else if (typeof msg.manifest === 'object') {
+                        manifest = msg.manifest || {};
+                    }
+                    blob = msg.blob || {};
+                    const sharedRoutes = msg.shared && msg.shared.routes;
+                    if (Array.isArray(sharedRoutes)) {
+                        routes = sharedRoutes;
+                    } else {
+                        routes = [];
+                    }
+                    initialized = true;
+                    render();
+                    recompute();
+                    break;
+                case 'theme-change':
+                    const root = document.documentElement;
+                    if (msg.theme) {
+                        root.style.setProperty('--bg', msg.theme.bg || '#fff');
+                        root.style.setProperty('--fg', msg.theme.fg || '#0D1E4C');
+                        root.style.setProperty('--radius', msg.theme.radius || '14px');
+                    }
+                    break;
+                case 'request-status':
+                    recompute();
+                    break;
+                case 'reset':
+                    blob = {};
+                    routes = [];
+                    saveRoutes();
+                    render();
+                    send({ type: 'reset-ack', requestId: msg.requestId });
+                    break;
+            }
+        });
+
+        send({ type: 'ready', protocolVersion: 2 });
+    </script>
+</body>
+
+</html>

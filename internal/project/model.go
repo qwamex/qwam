@@ -42,17 +42,24 @@ type PluginEntry struct {
 }
 
 type PluginsState struct {
-	Plugins map[string]PluginEntry `json:"plugins"`
+	Shared  map[string]json.RawMessage `json:"shared,omitempty"`
+	Plugins map[string]PluginEntry     `json:"plugins"`
 }
 
 func ParsePluginsState(raw json.RawMessage) PluginsState {
-	state := PluginsState{Plugins: map[string]PluginEntry{}}
+	state := PluginsState{
+		Shared:  map[string]json.RawMessage{},
+		Plugins: map[string]PluginEntry{},
+	}
 	if len(raw) == 0 {
 		return state
 	}
 	var parsed PluginsState
 	if err := json.Unmarshal(raw, &parsed); err != nil || parsed.Plugins == nil {
 		return state
+	}
+	if parsed.Shared == nil {
+		parsed.Shared = map[string]json.RawMessage{}
 	}
 	return parsed
 }
@@ -61,20 +68,24 @@ func (s PluginsState) Marshal() ([]byte, error) {
 	if s.Plugins == nil {
 		s.Plugins = map[string]PluginEntry{}
 	}
+	if s.Shared == nil {
+		s.Shared = map[string]json.RawMessage{}
+	}
 	return json.Marshal(s)
 }
 
 type PluginInitPayload struct {
-	Type          string          `json:"type"`
-	RequestID     string          `json:"requestId"`
-	PluginKey     string          `json:"pluginKey"`
-	PluginID      string          `json:"pluginId"`
-	PluginVersion string          `json:"pluginVersion"`
-	Blob          json.RawMessage `json:"blob"`
-	Theme         ThemePayload    `json:"theme"`
-	Locale        string          `json:"locale"`
-	Capabilities  []string        `json:"capabilities"`
-	Manifest      json.RawMessage `json:"manifest,omitempty"`
+	Type          string                     `json:"type"`
+	RequestID     string                     `json:"requestId"`
+	PluginKey     string                     `json:"pluginKey"`
+	PluginID      string                     `json:"pluginId"`
+	PluginVersion string                     `json:"pluginVersion"`
+	Blob          json.RawMessage            `json:"blob"`
+	Shared        map[string]json.RawMessage `json:"shared,omitempty"`
+	Theme         ThemePayload               `json:"theme"`
+	Locale        string                     `json:"locale"`
+	Capabilities  []string                   `json:"capabilities"`
+	Manifest      json.RawMessage            `json:"manifest,omitempty"`
 }
 
 type ThemePayload struct {

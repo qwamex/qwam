@@ -3,17 +3,18 @@
     const frame = document.getElementById('plugin-frame');
     const initEl = document.getElementById('plugin-init');
     const notifications = document.getElementById('plugin-notifications');
-
-    if (!shell || !frame || !initEl) return;
+    if (!shell || !frame) return;
 
     const pluginKey = shell.dataset.pluginKey;
     const slug = shell.dataset.slug || (window.location.pathname.split('/')[2] || '');
 
     let initialPayload = null;
-    try {
-        initialPayload = JSON.parse(initEl.textContent || '{}');
-    } catch {
-        initialPayload = null;
+    if (initEl) {
+        try {
+            initialPayload = JSON.parse(initEl.textContent || '{}');
+        } catch {
+            initialPayload = null;
+        }
     }
 
     let initSent = false;
@@ -26,6 +27,28 @@
 
     function api(path, options = {}) {
         const url = `/api/project/${encodeURIComponent(slug)}/plugin/${encodeURIComponent(pluginKey)}${path}`;
+        return fetch(url, {
+            credentials: 'same-origin',
+            headers: Object.assign(
+                { 'X-Requested-With': 'XMLHttpRequest', 'Content-Type': 'application/json' },
+                options.headers || {}
+            ),
+            ...options,
+        }).then(async (res) => {
+            let data = null;
+            try { data = await res.json(); } catch { }
+            if (!res.ok) {
+                const err = new Error((data && data.message) || `HTTP ${res.status}`);
+                err.status = res.status;
+                err.data = data;
+                throw err;
+            }
+            return data;
+        });
+    }
+
+    function sharedApi(entity, options = {}) {
+        const url = `/api/project/${encodeURIComponent(slug)}/shared/${encodeURIComponent(entity)}`;
         return fetch(url, {
             credentials: 'same-origin',
             headers: Object.assign(
@@ -66,7 +89,7 @@
     function sendInitOnce() {
         if (initSent) return;
         initSent = true;
-        postToPlugin(initialPayload || { type: 'init', pluginKey, blob: {} });
+        postToPlugin(initialPayload || { type: 'init', pluginKey, blob: {}, shared: {} });
     }
 
     function enqueueSave(task) {
@@ -82,7 +105,6 @@
                 method: 'POST',
                 body: JSON.stringify({ blob: msg.blob ?? {} }),
             });
-
             if (msg.requestId) {
                 postToPlugin({ type: 'change-ack', requestId: msg.requestId, blobHash: res.blobHash });
             }
@@ -101,11 +123,25 @@
         });
     }
 
+    async function handleSharedWrite(msg) {
+        if (!msg.entity) return;
+        enqueueSave(async () => {
+            await sharedApi(msg.entity, {
+                method: 'POST',
+                body: JSON.stringify({ data: msg.data ?? [] }),
+            });
+            if (msg.requestId) {
+                postToPlugin({ type: 'shared-write-ack', requestId: msg.requestId, entity: msg.entity });
+            }
+        });
+    }
+
     async function handleReset(msg) {
         try {
             await api('/reset', { method: 'POST', body: '{}' });
             initSent = false;
             const fresh = await api('/init');
+            initialPayload = fresh;
             initSent = true;
             postToPlugin(fresh);
             if (msg.requestId) {
@@ -120,7 +156,6 @@
         if (!frame.contentWindow || event.source !== frame.contentWindow) return;
         const msg = event.data;
         if (!msg || typeof msg !== 'object' || typeof msg.type !== 'string') return;
-
         switch (msg.type) {
             case 'ready':
                 sendInitOnce();
@@ -130,6 +165,9 @@
                 break;
             case 'status':
                 handleStatus(msg);
+                break;
+            case 'shared-write':
+                handleSharedWrite(msg);
                 break;
             case 'reset':
                 handleReset(msg);
@@ -162,7 +200,6 @@
     frame.addEventListener('load', () => {
         if (!initSent) sendInitOnce();
     });
-
     window.addEventListener('beforeunload', () => {
         window.removeEventListener('message', onMessage);
     });

@@ -450,6 +450,56 @@ body {
   background: linear-gradient(160deg, rgba(255, 255, 255, 0.9), rgba(196, 140, 179, 0.18));
 }
 
+.proj__plugin-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 8px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.plugin-nav-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border-soft);
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--ink-secondary);
+  text-decoration: none;
+  transition: background 0.2s, border-color 0.2s, transform 0.15s;
+}
+
+.plugin-nav-item:hover {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: var(--accent);
+  transform: translateX(2px);
+}
+
+.plugin-nav-item--active {
+  border-color: var(--accent-strong);
+  background: rgba(196, 140, 179, 0.12);
+  color: var(--ink-deep);
+}
+
+.plugin-nav-item--active:hover {
+  border-color: var(--accent-strong);
+}
+
+.plugin-nav-item__name {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.plugin-nav-item__desc {
+  font-size: 11.5px;
+  opacity: 0.7;
+  line-height: 1.3;
+}
+
 @media (max-width: 900px) {
   html,
   body {
