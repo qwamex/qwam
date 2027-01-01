@@ -1,0 +1,20 @@
+{
+    "id": "plugin@routes",
+    "type": "plugin",
+    "author": "bulatik205",
+    "name": "Роуты",
+    "description": "Маршруты приложения: страницы и API-эндпоинты",
+    "version": "1.0.0",
+    "entry": "routes.html",
+    "consumes": [
+        "qwam:route@^1.0"
+    ],
+    "produces": [
+        "qwam:route@^1.0"
+    ],
+    "ui": {
+        "mode": "default",
+        "title": "Роуты",
+        "cardDescription": "Маршруты приложения: страницы и API"
+    }
+}
