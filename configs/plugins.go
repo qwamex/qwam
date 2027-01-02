@@ -10,16 +10,23 @@ import (
 type PluginManifest struct {
 	ID          string          `json:"id"`
 	Type        string          `json:"type"`
-	Placement   string          `json:"placement,omitempty"`
 	Author      string          `json:"author"`
 	Name        string          `json:"name"`
 	Description string          `json:"description"`
 	Version     string          `json:"version"`
 	Entry       string          `json:"entry,omitempty"`
-	UI          json.RawMessage `json:"ui,omitempty"`
+	UI          PluginUIConfig  `json:"ui,omitempty"`
 	DataSchema  json.RawMessage `json:"dataSchema,omitempty"`
 	Fields      json.RawMessage `json:"fields,omitempty"`
 	Extract     json.RawMessage `json:"extract,omitempty"`
+}
+
+type PluginUIConfig struct {
+	Mode            string `json:"mode,omitempty"`
+	Title           string `json:"title,omitempty"`
+	CardDescription string `json:"cardDescription,omitempty"`
+	Placement       string `json:"placement,omitempty"`
+	PlaceName       string `json:"placeName,omitempty"`
 }
 
 type SiteManifest struct {

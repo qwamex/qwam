@@ -1,7 +1,6 @@
 {
     "id": "plugin@routes",
     "type": "plugin",
-    "placement": "general",
     "author": "bulatik205",
     "name": "Роуты",
     "description": "Маршруты приложения: страницы и API-эндпоинты",
@@ -15,6 +14,8 @@
     ],
     "ui": {
         "mode": "default",
+        "placement": "sidebar",
+        "placeName": "Главное",
         "title": "Роуты",
         "cardDescription": "Маршруты приложения: страницы и API"
     }

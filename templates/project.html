@@ -11,31 +11,32 @@
 <body>
     <div class="proj">
         <aside class="proj__sidebar">
-            <!-- Ссылка на обзор (если активен plugin-плагин) -->
             {{if .ActivePlugin}}
             <a class="proj__back" href="/project/{{.Project.Slug}}">← Обзор проекта</a>
             {{end}}
 
-            <!-- ПЛАГИНЫ С ПОЗИЦИЕЙ GENERAL -->
-            {{if .GeneralPlugins}}
-            <div class="proj__plugin-nav">
-                {{range .GeneralPlugins}}
-                <a class="plugin-nav-item{{if eq $.ActivePlugin .Key}} plugin-nav-item--active{{end}}"
-                    href="/project/{{$.Project.Slug}}?plugin={{.Key}}">
-                    <span class="plugin-nav-item__name">{{.Name}}</span>
-                    <span class="plugin-nav-item__desc">{{.Description}}</span>
-                </a>
+            {{range .PluginGroups}}
+            <div class="proj__plugin-group">
+                {{if .PlaceName}}
+                <div class="proj__plugin-group-title">{{.PlaceName}}</div>
                 {{end}}
+                <div class="proj__plugin-nav">
+                    {{range .Plugins}}
+                    <a class="plugin-nav-item{{if eq $.ActivePlugin .Key}} plugin-nav-item--active{{end}}"
+                        href="/project/{{$.Project.Slug}}?plugin={{.Key}}">
+                        <span class="plugin-nav-item__name">{{.Name}}</span>
+                        <span class="plugin-nav-item__desc">{{.Description}}</span>
+                    </a>
+                    {{end}}
+                </div>
             </div>
             {{end}}
 
-            <!-- Заглушки блоков снизу -->
-            <button class="proj__new-block" type="button">+ новый блок</button>
+            <a class="proj__new-block" href="/project/{{.Project.Slug}}?plugin=blocks">+ новый блок</a>
+
             <div class="proj__blocks" id="blocks-list">
                 <button class="block-stub" type="button">Блок 1</button>
                 <button class="block-stub" type="button">Блок 2</button>
-                <button class="block-stub" type="button">Блок 3</button>
-                <button class="block-stub" type="button">Блок 4</button>
             </div>
         </aside>
 
@@ -43,17 +44,21 @@
             <header class="proj__header">
                 <h1 class="proj__title">
                     {{if .ActivePlugin}}
-                    {{range .PluginCards}}{{if eq .Key $.ActivePlugin}}{{.Name}}{{end}}{{end}}
+                    {{range .PluginGroups}}
+                    {{range .Plugins}}
+                    {{if eq .Key $.ActivePlugin}}{{.Name}}{{end}}
+                    {{end}}
+                    {{end}}
                     {{else}}
                     {{.Project.Name}}
                     {{end}}
                 </h1>
             </header>
+
             <div class="proj__divider" role="separator"></div>
 
             <section class="proj__content{{if .ActivePlugin}} proj__content--plugin{{end}}">
                 {{if .ActivePlugin}}
-                <!-- Iframe активного plugin-плагина -->
                 <div class="plugin-shell" id="plugin-shell" data-plugin-key="{{.ActivePlugin}}"
                     data-slug="{{.Project.Slug}}">
                     <div class="plugin-shell__notifications" id="plugin-notifications"></div>
@@ -62,7 +67,6 @@
                 </div>
                 <script id="plugin-init" type="application/json">{{.ActiveInitJSON}}</script>
                 {{else}}
-                <!-- Карточки setting-плагинов -->
                 <div class="section-cards">
                     {{range .Cards}}
                     <a class="section-card{{if and .HasEntry (not .Valid)}} section-card--need{{end}}"

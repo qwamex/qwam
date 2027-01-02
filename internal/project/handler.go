@@ -120,11 +120,15 @@ type pluginCardVM struct {
 	EntryURL     string
 }
 
+type pluginGroupVM struct {
+	PlaceName string
+	Plugins   []pluginCardVM
+}
+
 type projectPageData struct {
 	Project        *Project
 	Cards          []pluginCardVM
-	PluginCards    []pluginCardVM
-	GeneralPlugins []pluginCardVM
+	PluginGroups   []pluginGroupVM
 	ActivePlugin   string
 	ActiveEntryURL string
 	ActiveInitJSON template.JS
@@ -154,19 +158,19 @@ func (h *Handler) ProjectPage(w http.ResponseWriter, r *http.Request) {
 	}
 
 	settingCards := make([]pluginCardVM, 0, len(reg.Order))
-	pluginCards := make([]pluginCardVM, 0)
-	generalPlugins := make([]pluginCardVM, 0)
+	groups := make(map[string]*pluginGroupVM)
+	groupOrder := make([]string, 0)
 
 	for _, key := range reg.Order {
 		manifest := reg.Manifests[key]
 		if manifest == nil {
 			continue
 		}
+
 		card := pluginCardVM{
 			Key:         key,
 			PluginID:    manifest.ID,
 			Type:        manifest.Type,
-			Placement:   manifest.Placement,
 			Name:        manifest.Name,
 			Description: manifest.Description,
 			Version:     manifest.Version,
@@ -180,14 +184,35 @@ func (h *Handler) ProjectPage(w http.ResponseWriter, r *http.Request) {
 			card.Missing = entry.Cache.Status.Missing
 			card.ContextReady = entry.Cache.Context != ""
 		}
+
 		if manifest.Type == "setting" {
 			settingCards = append(settingCards, card)
 		} else if manifest.Type == "plugin" {
-			pluginCards = append(pluginCards, card)
-			if manifest.Placement == "general" {
-				generalPlugins = append(generalPlugins, card)
+			placement := manifest.UI.Placement
+			placeName := manifest.UI.PlaceName
+
+			if placement == "" {
+				placement = "default"
 			}
+			if placeName == "" {
+				placeName = "Плагины"
+			}
+
+			if _, exists := groups[placement]; !exists {
+				groups[placement] = &pluginGroupVM{
+					PlaceName: placeName,
+					Plugins:   []pluginCardVM{},
+				}
+				groupOrder = append(groupOrder, placement)
+			}
+
+			groups[placement].Plugins = append(groups[placement].Plugins, card)
 		}
+	}
+
+	pluginGroups := make([]pluginGroupVM, 0, len(groupOrder))
+	for _, key := range groupOrder {
+		pluginGroups = append(pluginGroups, *groups[key])
 	}
 
 	activePlugin := strings.TrimSpace(r.URL.Query().Get("plugin"))
@@ -218,8 +243,7 @@ func (h *Handler) ProjectPage(w http.ResponseWriter, r *http.Request) {
 	if err := tmpl.Execute(w, projectPageData{
 		Project:        proj,
 		Cards:          settingCards,
-		PluginCards:    pluginCards,
-		GeneralPlugins: generalPlugins,
+		PluginGroups:   pluginGroups,
 		ActivePlugin:   activePlugin,
 		ActiveEntryURL: activeEntryURL,
 		ActiveInitJSON: activeInitJSON,

@@ -496,6 +496,22 @@ body {
     line-height: 1.3;
 }
 
+.proj__plugin-group {
+    margin-bottom: 16px;
+}
+
+.proj__plugin-group-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-secondary);
+    opacity: 0.6;
+    padding: 0 14px 6px;
+    margin-bottom: 4px;
+    border-bottom: 1px solid var(--border-soft);
+}
+
 @media (max-width: 900px) {
 
     html,
