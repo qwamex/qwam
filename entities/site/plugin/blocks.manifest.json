@@ -1,0 +1,22 @@
+{
+    "id": "plugin@blocks",
+    "type": "plugin",
+    "author": "bulatik205",
+    "name": "Блоки",
+    "description": "Снимки системы: набор UX-элементов с привязками к данным и интентам",
+    "version": "1.0.0",
+    "entry": "blocks.html",
+    "consumes": [
+        "qwam:block@^1.0"
+    ],
+    "produces": [
+        "qwam:block@^1.0"
+    ],
+    "ui": {
+        "mode": "default",
+        "placement": "blocks",
+        "place": "proj__sidebar",
+        "title": "Блоки",
+        "cardDescription": "Снимки системы: UX-элементы, логика и привязки"
+    }
+}

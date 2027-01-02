@@ -7,7 +7,8 @@
         "experience": "plugin/experience.manifest.json",
         "security": "plugin/security.manifest.json",
         "fields": "plugin/fields.manifest.json",
-        "routes": "plugin/routes.manifest.json"
+        "routes": "plugin/routes.manifest.json",
+        "blocks": "plugin/blocks.manifest.json"
     },
     "entities": {
         "stack:": "entities/stack.json"

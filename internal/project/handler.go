@@ -156,6 +156,7 @@ func (h *Handler) ProjectPage(w http.ResponseWriter, r *http.Request) {
 	settingCards := make([]pluginCardVM, 0, len(reg.Order))
 	pluginCards := make([]pluginCardVM, 0)
 	generalPlugins := make([]pluginCardVM, 0)
+	blocksPlugins := make([]pluginCardVM, 0)
 
 	for _, key := range reg.Order {
 		manifest := reg.Manifests[key]
@@ -183,9 +184,10 @@ func (h *Handler) ProjectPage(w http.ResponseWriter, r *http.Request) {
 		if manifest.Type == "setting" {
 			settingCards = append(settingCards, card)
 		} else if manifest.Type == "plugin" {
-			pluginCards = append(pluginCards, card)
-			if manifest.Placement == "general" {
-				generalPlugins = append(generalPlugins, card)
+			if manifest.Placement == "blocks" {
+				blocksPlugins = append(blocksPlugins, card)
+			} else {
+				pluginCards = append(pluginCards, card)
 			}
 		}
 	}
