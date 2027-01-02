@@ -16,10 +16,10 @@
             <a class="proj__back" href="/project/{{.Project.Slug}}">← Обзор проекта</a>
             {{end}}
 
-            <!-- Плагин-плагины (routes и т.д.) сверху -->
-            {{if .PluginCards}}
+            <!-- ПЛАГИНЫ С ПОЗИЦИЕЙ GENERAL -->
+            {{if .GeneralPlugins}}
             <div class="proj__plugin-nav">
-                {{range .PluginCards}}
+                {{range .GeneralPlugins}}
                 <a class="plugin-nav-item{{if eq $.ActivePlugin .Key}} plugin-nav-item--active{{end}}"
                     href="/project/{{$.Project.Slug}}?plugin={{.Key}}">
                     <span class="plugin-nav-item__name">{{.Name}}</span>

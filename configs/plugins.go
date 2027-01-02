@@ -10,6 +10,7 @@ import (
 type PluginManifest struct {
 	ID          string          `json:"id"`
 	Type        string          `json:"type"`
+	Placement   string          `json:"placement,omitempty"`
 	Author      string          `json:"author"`
 	Name        string          `json:"name"`
 	Description string          `json:"description"`

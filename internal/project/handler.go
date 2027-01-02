@@ -107,6 +107,7 @@ type pluginCardVM struct {
 	Key          string
 	PluginID     string
 	Type         string
+	Placement    string
 	Name         string
 	Description  string
 	Version      string
@@ -123,6 +124,7 @@ type projectPageData struct {
 	Project        *Project
 	Cards          []pluginCardVM
 	PluginCards    []pluginCardVM
+	GeneralPlugins []pluginCardVM
 	ActivePlugin   string
 	ActiveEntryURL string
 	ActiveInitJSON template.JS
@@ -153,6 +155,8 @@ func (h *Handler) ProjectPage(w http.ResponseWriter, r *http.Request) {
 
 	settingCards := make([]pluginCardVM, 0, len(reg.Order))
 	pluginCards := make([]pluginCardVM, 0)
+	generalPlugins := make([]pluginCardVM, 0)
+
 	for _, key := range reg.Order {
 		manifest := reg.Manifests[key]
 		if manifest == nil {
@@ -162,6 +166,7 @@ func (h *Handler) ProjectPage(w http.ResponseWriter, r *http.Request) {
 			Key:         key,
 			PluginID:    manifest.ID,
 			Type:        manifest.Type,
+			Placement:   manifest.Placement,
 			Name:        manifest.Name,
 			Description: manifest.Description,
 			Version:     manifest.Version,
@@ -179,6 +184,9 @@ func (h *Handler) ProjectPage(w http.ResponseWriter, r *http.Request) {
 			settingCards = append(settingCards, card)
 		} else if manifest.Type == "plugin" {
 			pluginCards = append(pluginCards, card)
+			if manifest.Placement == "general" {
+				generalPlugins = append(generalPlugins, card)
+			}
 		}
 	}
 
@@ -211,6 +219,7 @@ func (h *Handler) ProjectPage(w http.ResponseWriter, r *http.Request) {
 		Project:        proj,
 		Cards:          settingCards,
 		PluginCards:    pluginCards,
+		GeneralPlugins: generalPlugins,
 		ActivePlugin:   activePlugin,
 		ActiveEntryURL: activeEntryURL,
 		ActiveInitJSON: activeInitJSON,
