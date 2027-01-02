@@ -7,6 +7,14 @@ import (
 	"sort"
 )
 
+type PluginUIConfig struct {
+	Mode            string `json:"mode,omitempty"`
+	Title           string `json:"title,omitempty"`
+	CardDescription string `json:"cardDescription,omitempty"`
+	Placement       string `json:"placement,omitempty"`
+	PlaceName       string `json:"placeName,omitempty"`
+}
+
 type PluginManifest struct {
 	ID          string          `json:"id"`
 	Type        string          `json:"type"`
@@ -19,14 +27,6 @@ type PluginManifest struct {
 	DataSchema  json.RawMessage `json:"dataSchema,omitempty"`
 	Fields      json.RawMessage `json:"fields,omitempty"`
 	Extract     json.RawMessage `json:"extract,omitempty"`
-}
-
-type PluginUIConfig struct {
-	Mode            string `json:"mode,omitempty"`
-	Title           string `json:"title,omitempty"`
-	CardDescription string `json:"cardDescription,omitempty"`
-	Placement       string `json:"placement,omitempty"`
-	PlaceName       string `json:"placeName,omitempty"`
 }
 
 type SiteManifest struct {
@@ -67,19 +67,16 @@ func LoadPluginRegistry() (*PluginRegistry, error) {
 	if err != nil {
 		return nil, err
 	}
-
 	baseDir := filepath.Dir(siteManifestPath)
 	reg := &PluginRegistry{
 		Manifests: map[string]*PluginManifest{},
 		BaseDir:   baseDir,
 	}
-
 	keys := make([]string, 0, len(sm.Plugins))
 	for k := range sm.Plugins {
 		keys = append(keys, k)
 	}
 	sort.Strings(keys)
-
 	for _, k := range keys {
 		rel := sm.Plugins[k]
 		full := filepath.Join(baseDir, rel)

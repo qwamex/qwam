@@ -16,6 +16,7 @@
             {{end}}
 
             {{range .PluginGroups}}
+            {{if eq .Placement "sidebar"}}
             <div class="proj__plugin-group">
                 {{if .PlaceName}}
                 <div class="proj__plugin-group-title">{{.PlaceName}}</div>
@@ -31,13 +32,7 @@
                 </div>
             </div>
             {{end}}
-
-            <a class="proj__new-block" href="/project/{{.Project.Slug}}?plugin=blocks">+ новый блок</a>
-
-            <div class="proj__blocks" id="blocks-list">
-                <button class="block-stub" type="button">Блок 1</button>
-                <button class="block-stub" type="button">Блок 2</button>
-            </div>
+            {{end}}
         </aside>
 
         <main class="proj__main">

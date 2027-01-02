@@ -122,6 +122,7 @@ type pluginCardVM struct {
 
 type pluginGroupVM struct {
 	PlaceName string
+	Placement string
 	Plugins   []pluginCardVM
 }
 
@@ -188,25 +189,26 @@ func (h *Handler) ProjectPage(w http.ResponseWriter, r *http.Request) {
 		if manifest.Type == "setting" {
 			settingCards = append(settingCards, card)
 		} else if manifest.Type == "plugin" {
-			placement := manifest.UI.Placement
 			placeName := manifest.UI.PlaceName
+			placement := manifest.UI.Placement
 
-			if placement == "" {
-				placement = "default"
-			}
 			if placeName == "" {
 				placeName = "Плагины"
 			}
-
-			if _, exists := groups[placement]; !exists {
-				groups[placement] = &pluginGroupVM{
-					PlaceName: placeName,
-					Plugins:   []pluginCardVM{},
-				}
-				groupOrder = append(groupOrder, placement)
+			if placement == "" {
+				placement = "sidebar"
 			}
 
-			groups[placement].Plugins = append(groups[placement].Plugins, card)
+			if _, exists := groups[placeName]; !exists {
+				groups[placeName] = &pluginGroupVM{
+					PlaceName: placeName,
+					Placement: placement,
+					Plugins:   []pluginCardVM{},
+				}
+				groupOrder = append(groupOrder, placeName)
+			}
+
+			groups[placeName].Plugins = append(groups[placeName].Plugins, card)
 		}
 	}
 
