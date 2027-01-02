@@ -1,0 +1,55 @@
+{
+    "id": "qwam:block@1.0",
+    "name": "Блок",
+    "description": "Снимок системы: набор UX-элементов с привязками к данным и интентам",
+    "version": "1.0.0",
+    "schema": {
+        "type": "object",
+        "required": [
+            "id",
+            "name"
+        ],
+        "properties": {
+            "id": {
+                "type": "string",
+                "description": "Уникальный идентификатор блока"
+            },
+            "name": {
+                "type": "string",
+                "description": "Название блока (например: 'Главная страница')"
+            },
+            "description": {
+                "type": "string",
+                "description": "Описание назначения блока"
+            },
+            "elements": {
+                "type": "array",
+                "description": "UX-элементы внутри блока",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "id": {
+                            "type": "string"
+                        },
+                        "type": {
+                            "type": "string"
+                        },
+                        "label": {
+                            "type": "string"
+                        },
+                        "href": {
+                            "type": "string"
+                        },
+                        "intentId": {
+                            "type": "string"
+                        }
+                    }
+                }
+            },
+            "createdAt": {
+                "type": "string",
+                "format": "date-time"
+            }
+        }
+    }
+}
